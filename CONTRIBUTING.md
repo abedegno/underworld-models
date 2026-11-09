@@ -29,7 +29,7 @@ A maintainer then builds the port files from your model with `tools/pack.py` and
 - A creature's texture must keep its size and its UV layout, which is how the picture is laid over the model. The tools use the layout to tell apart the parts that change colour between creatures that share a body, e.g., the four goblins. If the size or layout changes, `tools/pack.py` refuses the model.
 - Creatures are edited as smooth models only. Their voxels are made from the smooth model for every frame of every animation.
 - An object's voxel model can be edited by hand. Once it has been, the voxel model is that object's master copy, and a later change to the smooth model no longer changes its voxels.
-- Never add a file from the game, or anything taken from one. The repo's checks fail on game files.
+- Never add a file from the game, or anything taken from one. The repo's checks fail on game files. The only exceptions are the original sprites in `site/sprites/` and the PlayStation creatures in `ps1/uw1/`, which the tools make.
 
 ## Building the port files yourself
 

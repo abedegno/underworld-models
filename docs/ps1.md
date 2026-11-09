@@ -2,7 +2,7 @@
 
 The creatures' animations in this repo come from the PlayStation version of Ultima Underworld (Victor, 1997, Japan only; translated into English by Gertius's fan patch). That version draws its creatures as jointed, textured 3D models instead of sprites. This page describes its model and animation format in full, and then how this project used it.
 
-Everything here was measured on the English disc's `DATA/AVATAR.` and read from the program, `SLPS_007.42`. The repo holds no data from the disc. The tools at the end of this page read it from your own copy.
+Everything here was measured on the English disc's `DATA/AVATAR.` and read from the program, `SLPS_007.42`. The tools at the end of this page read the disc from your own copy. The repo holds none of the disc's files, only the creatures converted to glTF in `ps1/uw1/`.
 
 ## The disc
 
@@ -211,7 +211,7 @@ Exactly one object in the DOS level data points at that slot: the special tmap o
 
 The bank models have no animations. Their textures come from the images and palettes listed under the static object bank above, and `index.json` gives the object ids that use each one, read from the program's tables.
 
-The output is the PlayStation game's own artwork, so it must stay out of this repo. The repo check refuses the disc's files, but it cannot tell a converted model from a fan-made one.
+The output is the PlayStation game's own artwork. A copy of it is in `ps1/uw1/`, outside the repo's licence (see its `NOTICE.md`). The repo check refuses the disc's own files.
 
 Two more tools move the PlayStation motion onto a model of this project, as the next section describes:
 

@@ -12,7 +12,7 @@ Usage:
 
 DISC is track 1 of the disc as a .bin (raw 2352-byte sectors) or .iso, or a folder holding SLPS_007.42 and
 DATA/AVATAR.. UW1 is your DOS UW1 folder, read only for the creatures' names. The output is made from the disc, so it
-is the game's own artwork: keep it out of this repo (see docs/ps1.md).
+is the game's own artwork (see docs/ps1.md).
 """
 import argparse
 import hashlib

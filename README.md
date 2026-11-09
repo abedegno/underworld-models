@@ -12,6 +12,7 @@ The repo holds 26 creature bodies with their animations and 185 floor object mod
 - `models/uw1/voxels/` has the objects' voxel models, for editing in MagicaVoxel.
 - `port/uw1/` has the files the UnderworldGodot port loads (see [docs/port.md](docs/port.md)).
 - `variants/uw1/` is for more detailed or reimagined versions (see below).
+- `ps1/uw1/` has the PlayStation version's 3D creatures, converted to glTF (see the licence section).
 - `site/sprites/uw1/` has the original sprites: every view and animation frame of each creature, in each creature's colours, and each object's icon. The site shows them beside the models (see the licence section).
 - `shots/uw1/` has a picture of each original sprite, taken in the game, to judge the models against.
 - `tools/` has the scripts that turn the editable models into port files and back, and the ones that read the PlayStation version's creatures from your own disc (see [docs/ps1.md](docs/ps1.md)).
@@ -35,7 +36,9 @@ The licence covers only this project's own work. Ultima Underworld, its creature
 
 The original sprites in `site/sprites/` are the game's own artwork, and the licence does not cover them. They are shown only so that people can compare the models with the original (see [site/sprites/NOTICE.md](site/sprites/NOTICE.md)).
 
-The repo holds no files from the game. The tools read the game's colours and sprites from your own copy of the game when you run them, and never copy the game's files into the repo.
+The PlayStation creatures in `ps1/uw1/` are that version's own models and belong to its owners too. The licence does not cover them (see [ps1/uw1/NOTICE.md](ps1/uw1/NOTICE.md)).
+
+Apart from those two folders, the repo holds no artwork from the game, and it holds no game files. The tools read the game's colours and sprites from your own copy of the game when you run them, and never copy the game's files into the repo.
 
 ## How the models were made
 
