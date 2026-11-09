@@ -67,6 +67,10 @@ def make_disc():
     for k in range(18):
         blobs[ps1.TEXTURE_ENTRY + k] = tim
     blobs[ps1.LEVEL7_EXTRA] = tim
+    for e in (ps1.BANK_TEXTURE, *ps1.BANK_TEXTURES):
+        blobs[e] = tim
+    item = struct.pack("<3I", 1, 12, 12 + len(model_bytes()) + 4) + model_bytes() + b"\0" * 4
+    blobs[ps1.BANK_ENTRY] = struct.pack("<3I", 2, 12, 12 + len(item)) + item
     n = ps1.LEVEL7_EXTRA + 1
     avatar, offs = bytearray(4 * (n + 1)), []
     for e in range(n):
@@ -74,7 +78,7 @@ def make_disc():
         avatar += blobs.get(e, b"\0" * 4)
         avatar += b"\0" * (-len(avatar) % 4)
     avatar[:4 * n] = struct.pack(f"<{n}I", *offs)
-    exe = bytearray(b"PS-X EXE" + b"\0" * (ps1.CREATURE_TABLES - ps1.LOAD_ADDRESS + 0x800 + 9 * 0x380))
+    exe = bytearray(b"PS-X EXE" + b"\xff" * (ps1.OBJECT_NUMBERS - ps1.LOAD_ADDRESS + 0x800 + 0x80))
     for lev in range(9):
         for i in range(64):
             o = ps1.CREATURE_TABLES - ps1.LOAD_ADDRESS + 0x800 + 0x380 * lev + 14 * i
@@ -190,7 +194,8 @@ def test_cli_export(tmp_path):
     (tmp_path / "disc/DATA/AVATAR.").write_bytes(avatar)
     ps1_cli.main(["gltf", str(tmp_path / "disc"), str(tmp_path / "out")])
     index = json.loads((tmp_path / "out/index.json").read_text())
-    assert [e["file"] for e in index] == ["46-creature.glb"] and index[0]["levels"] == [1]
+    assert [e["file"] for e in index] == ["46-creature.glb", "objects/model00.glb"] and index[0]["levels"] == [1]
+    assert index[1]["object_ids"] == []                      # the made-up program's tables are empty
     assert gltf.read(tmp_path / "out/46-creature.glb").json["nodes"][0]["extras"]["object_id"] == 0x46
     ps1_cli.main(["dump", str(tmp_path / "disc"), "1", "0x46", str(tmp_path / "c.json")])
     d = json.loads((tmp_path / "c.json").read_text())
@@ -204,6 +209,10 @@ def test_real_disc():
     counts = [len(disc.creatures(lev)) for lev in range(1, 10)]
     assert counts == [19, 15, 30, 27, 18, 25, 26, 19, 14]
     assert len(disc.bank()) == 12
+    users = disc.bank_objects()
+    assert users[5] == [0x15b] and users[9] == [0x12, 0x151, 0x152] and users[11] == [0x11]
+    vr = disc.bank_vram()
+    assert (vr.words[492] == vr.words[484]).all() and vr.words[496].any()
 
 
 def test_port_clips():
@@ -230,3 +239,25 @@ def test_skin_tool(tmp_path):
     assert len(g.json["skins"][0]["joints"]) == 2
     w = gltf.accessor(g, g.json["meshes"][0]["primitives"][0]["attributes"]["WEIGHTS_0"])
     assert np.allclose(w.sum(1), 1)
+
+
+def test_bank_vram_copies_palettes():
+    exe, avatar = make_disc()
+    disc = ps1.Disc(exe, avatar)
+    tims = {e: tim_bytes(0, 0, 1, 1, [0], row, [row] * 256) for e, row in ((0x03, 484), (0x14, 496), (0x15, 488),
+                                                                             (0x16, 490), (0x17, 485), (0x18, 486))}
+    disc.avatar = bytearray(avatar) + b"".join(tims.values())
+    o = len(avatar)
+    for e, t in tims.items():
+        disc.entries[e] = o
+        o += len(t)
+    disc.avatar = bytes(disc.avatar)
+    vr = disc.bank_vram()
+    assert [int(vr.words[r, 5]) for r in (491, 492, 495, 496)] == [488, 484, 490, 496]
+
+
+def test_object_glb_has_no_clips():
+    parts = [ps1.read_model(model_bytes(), 0)]
+    g = gltf.Glb(*_split(ps1gltf.object_glb(5, parts, ps1.Vram(), "barrel", {"object_ids": [0x15b]})))
+    assert "animations" not in g.json
+    assert g.json["nodes"][1]["scale"] == [1.0, 1.0, 1.0] and g.json["nodes"][0]["name"] == "barrel"

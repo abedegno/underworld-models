@@ -6,6 +6,7 @@ Usage:
   python tools/ps1.py gltf DISC OUT [--uw1 UW1] [--fps 8] [--blend] [--level N]
       Writes each creature as a glTF model (.glb) with its textures and animations, and OUT/index.json. A creature
       whose model differs between levels gets a file for each version, named after the first level it appears on.
+      Also writes the twelve models of the static object bank (barrel, chest, ...) as OUT/objects/.
   python tools/ps1.py dump DISC LEVEL ID OUT.json
       Writes one creature's parts and animation frames as JSON, for tools/ps1retarget.py and tools/ps1skin.py.
 
@@ -24,8 +25,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from uwmodels import game, ps1, ps1gltf  # noqa: E402
 
 
+def slug_text(text):
+    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
+
+
 def slug(cr):
-    return re.sub(r"[^a-z0-9]+", "-", cr.name.lower()).strip("-") if cr.name else "creature"
+    return slug_text(cr.name) if cr.name else "creature"
 
 
 def roster(disc, names):
@@ -59,6 +64,18 @@ def export(disc, names, out: Path, fps, blend, levels):
             index.append({"file": name, "object_id": f"{oid:#04x}", "name": cr.name, "levels": levs, "pack": cr.pack,
                           "parts": len(cr.parts), "clips": {s: len(f) for s, f in cr.anims.items()}})
             print(f"{name}: levels {levs}, {len(cr.parts)} parts, clips {', '.join(cr.anims)}")
+    (out / "objects").mkdir(exist_ok=True)
+    vram = disc.bank_vram()
+    users = disc.bank_objects()
+    for k, parts in enumerate(disc.bank()):
+        ids = users.get(k, [])
+        oname = names[ids[0]] if names and ids else None
+        file = f"objects/model{k:02d}" + (f"-{slug_text(oname)}" if oname else "") + ".glb"
+        extras = {"bank_model": k, "object_ids": ids, "source": "PlayStation Ultima Underworld, read by tools/ps1.py"}
+        (out / file).write_bytes(ps1gltf.object_glb(k, parts, vram, oname, extras))
+        index.append({"file": file, "bank_model": k, "object_ids": [f"{i:#05x}" for i in ids],
+                      "names": [names[i] for i in ids] if names else None, "parts": len(parts)})
+        print(f"{file}: objects {', '.join(f'{i:#x}' for i in ids)}")
     (out / "index.json").write_text(json.dumps(index, indent=1) + "\n")
     print(f"{len(index)} models in {out}")
 

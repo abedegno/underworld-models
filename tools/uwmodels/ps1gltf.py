@@ -115,12 +115,19 @@ def _materials(b: gltf.Appender, img) -> dict:
     return mats
 
 
+def object_glb(model: int, parts: list, vram: ps1.Vram, name: str = None, extras: dict = None) -> bytes:
+    """A static object bank model: no texture offsets, no animations."""
+    return creature_glb(ps1.Creature(0, 0, model, parts, {}, name=name or f"object model {model}"), vram,
+                        extras=extras)
+
+
 def creature_glb(cr: ps1.Creature, vram: ps1.Vram, fps: float = 8.0, step: bool = True, extras: dict = None) -> bytes:
     b = _new()
     img, place = atlas(cr.parts, vram, cr.u_offset, cr.v_offset, cr.clut_offset)
     mats = _materials(b, img)
     size = (img.shape[1], img.shape[0]) if img is not None else (1, 1)
-    rest = cr.anims.get("combat idle", [{}])[0]
+    # the rest pose is frame 0 of the combat idle; a model with no animations (an object) keeps its parts as they are
+    rest = cr.anims["combat idle"][0] if "combat idle" in cr.anims else {k: (0,) * 6 for k in range(len(cr.parts))}
     root = {"name": cr.name or f"creature {cr.id:#x}", "rotation": [1.0, 0.0, 0.0, 0.0],
             "scale": [1 / UNITS_PER_METRE] * 3, "children": []}
     if extras:

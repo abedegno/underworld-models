@@ -176,6 +176,14 @@ For a type 2 object other than a door, the drawer takes the low 6 bits of the ob
 
 Bank models get a zero creature record (at `0x800af43c`), so no texture offsets apply.
 
+The bank's textures are loaded with it, not with the level. All are TIMs, which the program's TIM loader `0x80083f14` places where their headers say, keeping each one's clut and tpage:
+
+- `0x8005c96c` loads entry `0x03`: its image at (832, 0) and its palette in row 484.
+- `0x8004ca44`, the function that then loads the bank, first loads entries `0x14` to `0x18`. Entry `0x14` puts its image at (640, 352) and its palette in row 496.
+- It then copies three palette rows with `0x800536e0`, which reads one row back from video memory and loads it into another. Entry `0x15`'s palette (row 488) goes to row 491, entry `0x03`'s (row 484) to row 492, and entry `0x16`'s (row 490) to row 495.
+
+The bank's polygons use three palettes. Models 1 to 7 and 10 use tpage 141, which is (832, 0) at 8 bits, with row 492; the barrel also uses row 484, which holds the same colours when the bank is loaded. They read rows 128 to 223 of entry `0x03`'s image. The gravestone, model 8, uses tpage 154, which is (640, 256) at 8 bits, with row 496, and reads rows 224 to 255 of the page, inside entry `0x14`'s image. The shrine, the arrow and the crossbow bolt are untextured.
+
 ### Type 3: switches and the captive Arial
 
 Object ids `0x170` to `0x17f` go to the wall switch drawer `0x8004d6c0`, which builds them in code. For `0x16d` to `0x16f` the drawer reads the object's owner field (the low 6 bits of the u16 at offset 6), which for these objects is a wall slot, and looks up the level's type for that slot in a table of 48 u16 at `0x801dbb4c`. If the low byte is 8 it calls `0x80052ab8`, and otherwise the flat panel drawer `0x8004dbc0`. The level loader `0x8004b3d4` fills the table from the last sector of data entry 9 + level, at offset `0x42000` (`0x10800` on level 9). Type 8 occurs once in the game: level 7, wall slot 47.
@@ -192,7 +200,7 @@ Exactly one object in the DOS level data points at that slot: the special tmap o
 
 `roster` lists every creature each level can draw, with its pack, texture offsets and animations. `dump` writes one creature's parts and frames as JSON for the two tools below.
 
-`gltf` writes every creature as a standard glTF 2.0 file (`.glb`) that Blender, three.js, Godot and other programs open, plus `index.json`, which lists each file's object id, name and levels. It takes about two seconds and writes 120 files, about 10 MB. Each file keeps the PlayStation's structure:
+`gltf` writes every creature as a standard glTF 2.0 file (`.glb`) that Blender, three.js, Godot and other programs open, plus `index.json`, which lists each file's object id, name and levels. It also writes the twelve bank models to `objects/`, named after the first object that uses each, e.g. `objects/model05-barrel.glb`. It takes about two seconds and writes 132 files, about 10 MB. Each file keeps the PlayStation's structure:
 
 - **Parts:** one node and mesh for each rigid part. The animations move the parts directly, as the game does, so the files have no skin.
 - **Axes and size:** a root node turns the PlayStation's axes into glTF's (y up, facing +z) with a half turn about x, and scales the units to metres. A unit is about a centimetre, since the humans are 183 to 197 units tall.
@@ -201,7 +209,7 @@ Exactly one object in the DOS level data points at that slot: the special tmap o
 - **Clips:** each animation slot becomes a clip named after its slot (`combat idle`, `bash` and so on). The data has no timing, so the frames are spaced 8 to a second (`--fps`) and each one is held until the next, as the game shows them (`--blend` blends them instead). A part that a frame leaves out is scaled to zero for that frame, since the game does not draw it.
 - **Versions:** a creature whose model, texture or animation differs between levels gets a file for each version, named after the first level it appears on, e.g. `66-gazer-level2.glb`.
 
-The static object bank is not exported. Its polygons use palette rows 492 and 496, which none of the disc's images fill, so the program must build those palettes at run time, and that has not been traced.
+The bank models have no animations. Their textures come from the images and palettes listed under the static object bank above, and `index.json` gives the object ids that use each one, read from the program's tables.
 
 The output is the PlayStation game's own artwork, so it must stay out of this repo. The repo check refuses the disc's files, but it cannot tell a converted model from a fan-made one.
 

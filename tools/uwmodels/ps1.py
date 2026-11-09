@@ -17,6 +17,12 @@ SET_ENTRY = 0x3e                      # AVATAR. entry of level 1's creature set;
 TEXTURE_ENTRY = 0x47                  # level n+1's two creature textures are entries 0x47 + 2n and 0x48 + 2n
 LEVEL7_EXTRA = 0x59                   # one more creature texture, loaded on level 7 only
 BANK_ENTRY = 0x19                     # the static object model bank
+BANK_TEXTURE = 0x03                   # the bank's main texture, loaded by 0x8005c96c
+BANK_TEXTURES = range(0x14, 0x19)     # five more textures, loaded by 0x8004ca44 just before the bank
+BANK_PALETTE_COPIES = ((0x15, 491), (0x03, 492), (0x16, 495))   # 0x8004ca44 copies these TIMs' palettes to rows
+OBJECT_NUMBERS = 0x800af4dc           # s16 per type 2 object, indexed by (id & 0x3f) - 16
+NUMBER_MODELS = 0x800af48c            # byte per number: the bank model, or 0xff for none
+DRAWN_IN_CODE = {2, 10, 16, 17, 18, 23}   # numbers that go to drawers of their own (bridge, pillar, ...)
 SLOTS = ["combat idle", "bash", "slash", "stab", "ranged", "idle", "unused", "death"]
 
 # Primitive layouts by GPU code with bits 0 (raw texture) and 1 (semi-transparent) cleared: the packet size, the
@@ -336,6 +342,29 @@ class Disc:
         if level == 7:
             vr.load_tim(self.avatar, self.entry(LEVEL7_EXTRA))
         return vr
+
+    def bank_vram(self) -> Vram:
+        """Video memory as it holds the static object bank's textures (see docs/ps1.md)."""
+        vr = Vram()
+        rows = {}
+        for e in (BANK_TEXTURE, *BANK_TEXTURES):
+            rows[e] = vr.load_tim(self.avatar, self.entry(e))[0][1]       # the palette block's row
+        for e, row in BANK_PALETTE_COPIES:
+            vr.words[row] = vr.words[rows[e]]
+        return vr
+
+    def bank_objects(self) -> dict:
+        """{bank model: [object ids]} for the type 2 objects that the static object drawer draws from the bank."""
+        numbers = self.exe_bytes(OBJECT_NUMBERS, 2 * 0x40)
+        models = self.exe_bytes(NUMBER_MODELS, 0x40)
+        out = {}
+        for oid in [0x11, 0x12, 0x13] + list(range(0x150, 0x16d)):
+            n = struct.unpack_from("<h", numbers, 2 * ((oid & 0x3f) - 16))[0]
+            if n < 0 or n in DRAWN_IN_CODE or models[n] == 0xff:
+                continue
+            model = 11 if oid == 0x11 else models[n]        # the drawer gives the crossbow bolt 0x11 model 11
+            out.setdefault(model, []).append(oid)
+        return out
 
     def bank(self) -> list:
         """The static object bank: one model per item."""
