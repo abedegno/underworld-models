@@ -12,7 +12,8 @@ from pathlib import Path
 from PIL import Image
 
 GAME_FILES = ["*.dat", "*.gr", "*.ark", "*.anm", "*.pak", "*.byt", "*.tr", "*.n0?", "cr*page*", "*.sys", "*.voc",
-              "*.xmi", "uw.ad", "uw.mt", "*.exe", "*.com", "*.gog", "*.ins", "*.cue"]
+              "*.xmi", "uw.ad", "uw.mt", "*.exe", "*.com", "*.gog", "*.ins", "*.cue",
+              "avatar.", "slps_*", "*.str", "system.cnf"]   # the last four: the PlayStation disc
 MAX_BYTES = 15 * 1024 * 1024
 SKIP = {".git", ".venv", "__pycache__", ".pytest_cache", "_site", ".superpowers"}
 ICON_SIDE = 64

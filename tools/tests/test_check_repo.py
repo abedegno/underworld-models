@@ -28,6 +28,12 @@ def test_flags_game_files(tmp_path):
         assert any(name in f for f in found)
 
 
+def test_flags_playstation_disc_files(tmp_path):
+    for rel in ["DATA/AVATAR.", "SLPS_007.42", "DATA/MOVIE/AE.STR", "SYSTEM.CNF"]:
+        write(tmp_path, rel)
+    assert len(problems(tmp_path)) == 4
+
+
 def test_flags_large_file(tmp_path):
     write(tmp_path, "port/uw1/big.glb", b"\0" * (16 * 1024 * 1024))
     found = problems(tmp_path)

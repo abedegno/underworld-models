@@ -4,7 +4,9 @@
 - CRIT/CRxxPAGE.N00: a creature body's aux palettes, 32 main-palette indices each, as the port's critterloader.cs
   ReadPageFileUW1 reads them (xx is the body's number in octal).
 - CRIT/ASSOC.ANM: from byte 256, two bytes for each of the 64 creature types (object 0x40 + n): body, aux palette.
+- DATA/STRINGS.PAK: Huffman-coded string blocks; block 4 holds the object names, one per object id.
 """
+import struct
 from pathlib import Path
 
 import numpy as np
@@ -41,3 +43,31 @@ def aux_palettes(uw1: Path, body: int) -> np.ndarray:
 def creature_types(uw1: Path) -> list[tuple[int, int, int]]:
     d = _find(uw1, "CRIT", "ASSOC.ANM").read_bytes()
     return [(0x40 + n, d[256 + 2 * n], d[257 + 2 * n]) for n in range(64)]
+
+
+def object_names(uw1: Path) -> list[str]:
+    """Every object's short name from block 4 of STRINGS.PAK, e.g. "giant rat" for 0x43."""
+    d = _find(uw1, "DATA", "STRINGS.PAK").read_bytes()
+    nn = struct.unpack_from("<H", d, 0)[0]
+    nodes = [d[2 + 4 * i:6 + 4 * i] for i in range(nn)]   # char, parent, left, right; a leaf has left 255
+    p = 2 + 4 * nn
+    blocks = dict(struct.unpack_from("<HI", d, p + 2 + 6 * i) for i in range(struct.unpack_from("<H", d, p)[0]))
+    o = blocks[4]
+    ns = struct.unpack_from("<H", d, o)[0]
+    base = o + 2 + 2 * ns
+    out = []
+    for so in struct.unpack_from(f"<{ns}H", d, o + 2):
+        q, bit, s = base + so, 0, ""
+        while True:
+            n = nn - 1
+            while nodes[n][2] != 0xff:
+                b = d[q] >> (7 - bit) & 1
+                bit += 1
+                if bit == 8:
+                    bit, q = 0, q + 1
+                n = nodes[n][3] if b else nodes[n][2]
+            if chr(nodes[n][0]) == "|":
+                break
+            s += chr(nodes[n][0])
+        out.append(s.split("&")[0].split("_")[-1])   # "a_giant rat&giant rats" -> "giant rat"
+    return out

@@ -14,7 +14,7 @@ The repo holds 26 creature bodies with their animations and 185 floor object mod
 - `variants/uw1/` is for more detailed or reimagined versions (see below).
 - `site/sprites/uw1/` has the original sprites: every view and animation frame of each creature, in each creature's colours, and each object's icon. The site shows them beside the models (see the licence section).
 - `shots/uw1/` has a picture of each original sprite, taken in the game, to judge the models against.
-- `tools/` has the scripts that turn the editable models into port files and back.
+- `tools/` has the scripts that turn the editable models into port files and back, and the ones that read the PlayStation version's creatures from your own disc (see [docs/ps1.md](docs/ps1.md)).
 - `site/` is the website.
 
 ## Faithful models and variants

@@ -34,15 +34,18 @@ def read(path) -> Glb:
     return Glb(j, blob)
 
 
-def write(glb: Glb, path):
+def tobytes(glb: Glb) -> bytes:
     j = dict(glb.json)
     blob = bytes(glb.bin) + b"\0" * (-len(glb.bin) % 4)
     j["buffers"] = [dict(j["buffers"][0], byteLength=len(glb.bin))]
     js = json.dumps(j, separators=(",", ":")).encode()
     js += b" " * (-len(js) % 4)
     out = struct.pack("<4sII", b"glTF", 2, 12 + 8 + len(js) + 8 + len(blob))
-    out += struct.pack("<I4s", len(js), b"JSON") + js + struct.pack("<I4s", len(blob), b"BIN\0") + blob
-    Path(path).write_bytes(out)
+    return out + struct.pack("<I4s", len(js), b"JSON") + js + struct.pack("<I4s", len(blob), b"BIN\0") + blob
+
+
+def write(glb: Glb, path):
+    Path(path).write_bytes(tobytes(glb))
 
 
 def view_bytes(glb: Glb, i: int) -> bytes:
@@ -96,3 +99,33 @@ def with_texture(glb: Glb, img: np.ndarray) -> Glb:
 
 def clip_names(glb: Glb) -> list[str]:
     return [a.get("name", "") for a in glb.json.get("animations", [])]
+
+
+class Appender:
+    """Adds buffer views and accessors to the end of a glb's buffer, each view starting on a 4-byte boundary."""
+
+    def __init__(self, glb: Glb):
+        self.json = glb.json
+        self.bin = bytearray(glb.bin)
+
+    def view(self, data: bytes) -> int:
+        self.bin.extend(b"\0" * (-len(self.bin) % 4))
+        self.json["bufferViews"].append({"buffer": 0, "byteOffset": len(self.bin), "byteLength": len(data)})
+        self.bin.extend(data)
+        return len(self.json["bufferViews"]) - 1
+
+    def accessor(self, arr, typ: str, ctype: int = 5126, minmax: bool = False) -> int:
+        """arr is stored as ctype (float32 by default); min and max, when asked, are taken from arr as given."""
+        arr = np.asarray(arr)
+        a = {"bufferView": self.view(arr.astype(COMPONENTS[ctype]).tobytes()), "componentType": ctype,
+             "count": len(arr), "type": typ}
+        if minmax:
+            a["min"] = arr.min(0).tolist()
+            a["max"] = arr.max(0).tolist()
+        self.json["accessors"].append(a)
+        return len(self.json["accessors"]) - 1
+
+    def glb(self) -> Glb:
+        self.bin.extend(b"\0" * (-len(self.bin) % 4))
+        self.json["buffers"] = [{"byteLength": len(self.bin)}]
+        return Glb(self.json, bytes(self.bin))

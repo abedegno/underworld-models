@@ -2,7 +2,7 @@
 
 The creatures' animations in this repo come from the PlayStation version of Ultima Underworld (Victor, 1997, Japan only; translated into English by Gertius's fan patch). That version draws its creatures as jointed, textured 3D models instead of sprites. This page describes its model and animation format in full, and then how this project used it.
 
-Everything here was measured on the English disc's `DATA/AVATAR.` and read from the program, `SLPS_007.42`. The repo holds no data from the disc.
+Everything here was measured on the English disc's `DATA/AVATAR.` and read from the program, `SLPS_007.42`. The repo holds no data from the disc. The tools at the end of this page read it from your own copy.
 
 ## The disc
 
@@ -181,6 +181,34 @@ Bank models get a zero creature record (at `0x800af43c`), so no texture offsets 
 Object ids `0x170` to `0x17f` go to the wall switch drawer `0x8004d6c0`, which builds them in code. For `0x16d` to `0x16f` the drawer reads the object's owner field (the low 6 bits of the u16 at offset 6), which for these objects is a wall slot, and looks up the level's type for that slot in a table of 48 u16 at `0x801dbb4c`. If the low byte is 8 it calls `0x80052ab8`, and otherwise the flat panel drawer `0x8004dbc0`. The level loader `0x8004b3d4` fills the table from the last sector of data entry 9 + level, at offset `0x42000` (`0x10800` on level 9). Type 8 occurs once in the game: level 7, wall slot 47.
 
 Exactly one object in the DOS level data points at that slot: the special tmap object `0x16e` at tile (54, 6) on level 7, which DOS draws as wall texture 143, the picture of Princess Arial chained by her wrists. The PlayStation draws creature record 15 of level 7's set there instead, holding frame 0 of its slot 0 animation. That record is pack 18, a 2-part model of Arial in a red gown with her arms chained above her head, textured from the extra image that only level 7 loads. The only other user of that image is pack 17, creature `0x7b`, a hooded figure in red robes, presumably Tybal.
+
+## Reading your own disc
+
+`tools/ps1.py` reads the creatures from track 1 of your disc, as a `.bin` of raw 2352-byte sectors, a `.iso`, or a folder holding `SLPS_007.42` and `DATA/AVATAR.`. The optional `--uw1` folder is your DOS UW1, read only for the creatures' names.
+
+    python tools/ps1.py roster DISC --uw1 UW1
+    python tools/ps1.py gltf DISC OUT --uw1 UW1
+    python tools/ps1.py dump DISC LEVEL ID OUT.json
+
+`roster` lists every creature each level can draw, with its pack, texture offsets and animations. `dump` writes one creature's parts and frames as JSON for the two tools below.
+
+`gltf` writes every creature as a standard glTF 2.0 file (`.glb`) that Blender, three.js, Godot and other programs open, plus `index.json`, which lists each file's object id, name and levels. It takes about two seconds and writes 120 files, about 10 MB. Each file keeps the PlayStation's structure:
+
+- **Parts:** one node and mesh for each rigid part. The animations move the parts directly, as the game does, so the files have no skin.
+- **Axes and size:** a root node turns the PlayStation's axes into glTF's (y up, facing +z) with a half turn about x, and scales the units to metres. A unit is about a centimetre, since the humans are 183 to 197 units tall.
+- **Colours:** the lighting is baked into the vertex colours, so the materials are unlit (`KHR_materials_unlit`). A textured polygon's colour scales its texels, with 0x80 as 1.0. About one corner in ten has a colour above 0x80, which brightens on the PlayStation; those are held at 1.0.
+- **Textures:** an atlas of the texture pages and palettes the creature uses, sampled without smoothing, with the GPU's transparent colour as alpha. Semi-transparent polygons go in a material blended at half strength. That matches the GPU's half-and-half mode, which nearly all of them use; a handful use its additive mode instead.
+- **Clips:** each animation slot becomes a clip named after its slot (`combat idle`, `bash` and so on). The data has no timing, so the frames are spaced 8 to a second (`--fps`) and each one is held until the next, as the game shows them (`--blend` blends them instead). A part that a frame leaves out is scaled to zero for that frame, since the game does not draw it.
+- **Versions:** a creature whose model, texture or animation differs between levels gets a file for each version, named after the first level it appears on, e.g. `66-gazer-level2.glb`.
+
+The static object bank is not exported. Its polygons use palette rows 492 and 496, which none of the disc's images fill, so the program must build those palettes at run time, and that has not been traced.
+
+The output is the PlayStation game's own artwork, so it must stay out of this repo. The repo check refuses the disc's files, but it cannot tell a converted model from a fan-made one.
+
+Two more tools move the PlayStation motion onto a model of this project, as the next section describes:
+
+- `tools/ps1retarget.py rigged.glb creature.json out.glb PART=Bone ...` plays the clips on a humanoid that Meshy rigged, keeping its skeleton and skin weights. The goblin's map is `1=Hips 8=Spine02 9=Head 2=RightUpLeg 3=RightLeg 4=RightFoot 5=LeftUpLeg 6=LeftLeg 7=LeftFoot 10=RightArm 11=RightForeArm 12=RightHand 14=LeftArm 15=LeftForeArm 16=LeftHand`.
+- `tools/ps1skin.py mesh.glb creature.json out.glb LENGTH` skins any other model to the parts, one joint per part. `LENGTH` is the model's longest side in metres. For a four-legged creature, `FEET=front,front,hind,hind` names its foot parts, e.g. `FEET=7,10,13,16` for the rat.
 
 ## How this project used them
 
