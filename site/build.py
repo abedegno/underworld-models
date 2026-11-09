@@ -104,7 +104,7 @@ def build(repo: Path, out: Path) -> list:
     if out.exists():
         shutil.rmtree(out)
     shutil.copytree(repo / "site", out, ignore=shutil.ignore_patterns("build.py", "__pycache__"))
-    for sub in ("models/uw1/editable", "models/uw1/voxels", "shots/uw1"):
+    for sub in ("models/uw1/editable", "models/uw1/voxels", "shots/uw1", "ps1/uw1"):
         if (repo / sub).exists():
             shutil.copytree(repo / sub, out / sub)
     manifest = json.loads((repo / "models/uw1/manifest.json").read_text())

@@ -61,3 +61,17 @@ input[type=search] { min-width: 0; flex: 1 1 200px; max-width: 320px; }
 .sprite figcaption { color: var(--muted); font-size: .85rem; margin-top: 6px; }
 .spritecontrols { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; color: var(--muted); font-size: .9rem; }
 .step { display: flex; gap: 4px; }
+.tabs a.tablink { font: inherit; color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: 6px;
+  padding: 6px 12px; text-decoration: none; }
+.tabs a.tablink:hover, .tabs a.tablink:focus-visible { border-color: var(--accent); }
+.panel input[type=search] { width: 100%; max-width: none; margin-top: 16px; }
+.ps1list { list-style: none; margin: 8px 0 0; padding: 0; max-height: min(60vh, 560px); overflow-y: auto;
+  border: 1px solid var(--line); border-radius: 6px; }
+.ps1list .group { padding: 6px 10px; color: var(--muted); font-size: .8rem; text-transform: uppercase; letter-spacing: .05em;
+  background: var(--bg); position: sticky; top: 0; }
+.ps1list button { display: flex; justify-content: space-between; gap: 8px; width: 100%; border: 0; border-radius: 0;
+  background: transparent; text-align: left; padding: 6px 10px; }
+.ps1list button:hover, .ps1list button:focus-visible { background: var(--tile); }
+.ps1list button[aria-current=true] { background: var(--accent); color: var(--accent-ink); }
+.ps1list .id { color: var(--muted); font-size: .85rem; white-space: nowrap; }
+.ps1list button[aria-current=true] .id { color: var(--accent-ink); }

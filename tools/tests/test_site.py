@@ -53,6 +53,17 @@ def test_models_json_complete(repo, tmp_path):
     assert next(m for m in ms if m["id"] == "OBJ0c1")["download"].endswith("voxels/OBJ0c1.vox")
 
 
+def test_playstation_models_copied(repo, tmp_path):
+    (repo / "ps1/uw1/objects").mkdir(parents=True)
+    (repo / "ps1/uw1/index.json").write_text('[{"file": "objects/model05-barrel.glb", "bank_model": 5}]')
+    (repo / "ps1/uw1/objects/model05-barrel.glb").write_bytes(b"glTF")
+    out = tmp_path / "out"
+    assert build.build(repo, out) == []
+    assert (out / "ps1/uw1/index.json").exists() and (out / "ps1/uw1/objects/model05-barrel.glb").exists()
+    assert (out / "ps1.html").exists() and (out / "js/ps1.js").exists()
+    assert 'href="ps1.html"' in (out / "index.html").read_text()
+
+
 def test_broken_variant_skipped(repo, tmp_path):
     good, bad = repo / "variants/uw1/shiny", repo / "variants/uw1/broken"
     for d in (good, bad):

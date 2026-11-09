@@ -1,4 +1,5 @@
-// A model's page: the smooth model (its glb, with its clips and colourings) or its voxels, turned with the mouse.
+// A model's page: the model's voxels (shown first) or its smooth model (its glb, with its clips and colourings),
+// turned with the mouse.
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
@@ -8,7 +9,7 @@ import { SpritePanel } from "./sprite.js";
 const $ = id => document.getElementById(id);
 const FRAME_SECONDS = 1 / 8;   // voxel clips step at eight frames a second: one key frame per sprite frame
 
-const params = new URLSearchParams(location.search);   // id; optionally view=voxels, colouring=N, clip=name, yaw=degrees
+const params = new URLSearchParams(location.search);   // id; optionally view=smooth, colouring=N, clip=name, yaw=degrees
 const key = params.get("id");
 const models = await (await fetch("data/models.json")).json();
 const m = models.find(x => x.key === key);
@@ -39,7 +40,7 @@ const camera = new THREE.PerspectiveCamera(30, 1, 0.01, 100);
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true;
 
-let smooth = null, mixer = null, action = null, voxels = null, playing = true, showing = "smooth", sprite = null;
+let smooth = null, mixer = null, action = null, voxels = null, playing = true, showing = "voxels", sprite = null;
 const clock = new THREE.Clock();
 
 function fail(text) {
@@ -197,6 +198,7 @@ async function showMode(mode) {
   object.userData.model = true;
   scene.add(object);
   fit(object);   // before the colouring's texture arrives, so a slow one never leaves the view empty
+  if (mode === "smooth" && mixer && !action && $("clip").value) playClip($("clip").value);   // first shown after the voxels
   if (mode === "smooth" && m.colourings.length) setColouring(Number($("colour").value || 0));
 }
 
@@ -252,7 +254,7 @@ SpritePanel.load(m, colourAux()).then(panel => {
 }).catch(() => {});
 
 try {
-  await showMode(m.smooth && params.get("view") !== "voxels" ? "smooth" : "voxels");
+  await showMode(m.smooth && params.get("view") === "smooth" ? "smooth" : "voxels");
   if (clipNames.length) playClip($("clip").value);
 } catch (e) {
   fail(`The model could not be loaded: ${e.message}`);

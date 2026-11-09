@@ -2,7 +2,7 @@
 
 Fan-made 3D models of the creatures and objects of Ultima Underworld (1992), made to stay true to the game's own sprites.
 
-You can see every model in your browser at **https://abedegno.github.io/underworld-models/**. There you can turn each model, play a creature's animations, switch between the smooth model and the voxel version, and compare it with a picture of the original in the game.
+You can see every model in your browser at **https://abedegno.github.io/underworld-models/**. There you can turn each model, play a creature's animations, switch between the voxel version and the smooth model, and compare it with a picture of the original in the game. A separate page shows the PlayStation version's own 3D creatures and objects.
 
 ## What is here
 
