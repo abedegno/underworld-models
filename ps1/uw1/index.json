@@ -2126,5 +2126,145 @@
    "stab": 7,
    "death": 7
   }
+ },
+ {
+  "file": "objects/model00-shrine.glb",
+  "bank_model": 0,
+  "object_ids": [
+   "0x157"
+  ],
+  "names": [
+   "shrine"
+  ],
+  "parts": 1
+ },
+ {
+  "file": "objects/model01-bench.glb",
+  "bank_model": 1,
+  "object_ids": [
+   "0x150"
+  ],
+  "names": [
+   "bench"
+  ],
+  "parts": 1
+ },
+ {
+  "file": "objects/model02-chair.glb",
+  "bank_model": 2,
+  "object_ids": [
+   "0x15c"
+  ],
+  "names": [
+   "chair"
+  ],
+  "parts": 1
+ },
+ {
+  "file": "objects/model03-stone.glb",
+  "bank_model": 3,
+  "object_ids": [
+   "0x013",
+   "0x153",
+   "0x154"
+  ],
+  "names": [
+   "stone",
+   "large boulder",
+   "large boulder"
+  ],
+  "parts": 1
+ },
+ {
+  "file": "objects/model04-table.glb",
+  "bank_model": 4,
+  "object_ids": [
+   "0x158"
+  ],
+  "names": [
+   "table"
+  ],
+  "parts": 1
+ },
+ {
+  "file": "objects/model05-barrel.glb",
+  "bank_model": 5,
+  "object_ids": [
+   "0x15b"
+  ],
+  "names": [
+   "barrel"
+  ],
+  "parts": 1
+ },
+ {
+  "file": "objects/model06-small-boulder.glb",
+  "bank_model": 6,
+  "object_ids": [
+   "0x156"
+  ],
+  "names": [
+   "small boulder"
+  ],
+  "parts": 1
+ },
+ {
+  "file": "objects/model07-boulder.glb",
+  "bank_model": 7,
+  "object_ids": [
+   "0x155"
+  ],
+  "names": [
+   "boulder"
+  ],
+  "parts": 1
+ },
+ {
+  "file": "objects/model08-gravestone.glb",
+  "bank_model": 8,
+  "object_ids": [
+   "0x165"
+  ],
+  "names": [
+   "gravestone"
+  ],
+  "parts": 1
+ },
+ {
+  "file": "objects/model09-arrow.glb",
+  "bank_model": 9,
+  "object_ids": [
+   "0x012",
+   "0x151",
+   "0x152"
+  ],
+  "names": [
+   "arrow",
+   "arrow",
+   "crossbow bolt"
+  ],
+  "parts": 1
+ },
+ {
+  "file": "objects/model10-chest.glb",
+  "bank_model": 10,
+  "object_ids": [
+   "0x15d"
+  ],
+  "names": [
+   "chest"
+  ],
+  "parts": 1
+ },
+ {
+  "file": "objects/model11-crossbow-bolt.glb",
+  "bank_model": 11,
+  "object_ids": [
+   "0x011"
+  ],
+  "names": [
+   "crossbow bolt"
+  ],
+  "parts": 1
  }
 ]
