@@ -39,4 +39,4 @@ The repo holds no files from the game. The tools read the game's colours and spr
 
 ## How the models were made
 
-Each model started from its sprite. A picture of the sprite was repainted as a larger image, a 3D model was made from that image with Meshy, and the model was then sized, posed and coloured to match the sprite in the game's own palette. Creatures were rigged and given the animations of the PlayStation version of the game. The small objects that are flat or thin were built straight from their sprites as voxels.
+Each model started from its sprite. A picture of the sprite was repainted as a larger image, a 3D model was made from that image with Meshy, and the model was then sized, posed and coloured to match the sprite in the game's own palette. Creatures were rigged and given the animations of the PlayStation version of the game, whose model and animation format is described in [docs/ps1.md](docs/ps1.md). The small objects that are flat or thin were built straight from their sprites as voxels.
