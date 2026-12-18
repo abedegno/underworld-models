@@ -6,6 +6,8 @@ const clips = ["idle", "walking", "idle_combat", "attack_bash", "attack_slash", 
 const identities = {
   "CR25-british": [141, 0], "CR25-thibris": [49, 0], "CR25-umbria": [30, 1],
   "CR26-nelson": [138, 0], "CR26-nystul": [129, 1], "CR26-zoranthus": [95, 1],
+  "CR27-zaria": [97, 0], "CR27-miranda": [135, 1],
+  "CR27-altara": [44, 2], "CR27-lady-tory": [140, 2],
   "CR36-lethe": [28, 0]
 };
 const word = (a, p) => a[p] | (a[p + 1] << 8);

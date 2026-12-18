@@ -1,50 +1,85 @@
 {
   "CR00": {
-    "status": "Motion draft",
+    "status": "Combat review",
     "smooth": {
       "rotworm": {
         "file": "editable/CR00-rotworm.glb",
         "animations": [
+          "attack_bash",
+          "attack_secondary",
+          "attack_slash",
+          "attack_stab",
+          "death",
+          "idle",
+          "idle_combat",
           "walking"
         ]
       },
       "bloodworm": {
         "file": "editable/CR00-bloodworm.glb",
         "animations": [
+          "attack_bash",
+          "attack_secondary",
+          "attack_slash",
+          "attack_stab",
+          "death",
+          "idle",
+          "idle_combat",
           "walking"
         ]
       },
       "white worm": {
         "file": "editable/CR00-white-worm.glb",
         "animations": [
+          "attack_bash",
+          "attack_secondary",
+          "attack_slash",
+          "attack_stab",
+          "death",
+          "idle",
+          "idle_combat",
           "walking"
         ]
       }
     },
-    "uwvc": "voxels/CR00.uwvc",
-    "vox": "voxels/CR00.vox"
+    "uwvc": "voxels/CR00.uwvc.xz",
+    "vox": "voxels/CR00.vox.xz"
   },
   "CR01": {
-    "status": "Motion draft",
+    "status": "Combat review",
     "smooth": {
       "cave bat": {
         "file": "editable/CR01-cave-bat.glb",
         "animations": [
+          "attack_bash",
+          "attack_secondary",
+          "attack_slash",
+          "attack_stab",
+          "death",
+          "idle",
+          "idle_combat",
           "walking"
         ]
       },
       "vampire bat": {
         "file": "editable/CR01-vampire-bat.glb",
         "animations": [
+          "attack_bash",
+          "attack_secondary",
+          "attack_slash",
+          "attack_stab",
+          "death",
+          "idle",
+          "idle_combat",
           "walking"
         ]
       }
     },
-    "uwvc": "voxels/CR01.uwvc",
-    "vox": "voxels/CR01.vox"
+    "uwvc": "voxels/CR01.uwvc.xz",
+    "vox": "voxels/CR01.vox.xz"
   },
   "CR02": {
-    "status": "Motion draft",
+    "status": "Combat review",
     "smooth": {
       "Tan giant rat": {
         "file": "editable/CR02-tan-giant-rat.glb",
@@ -77,42 +112,70 @@
     "vox": "voxels/CR02.vox"
   },
   "CR03": {
-    "status": "Motion draft",
+    "status": "Combat review",
     "smooth": {
       "flesh slug": {
         "file": "editable/CR03-flesh-slug.glb",
         "animations": [
+          "attack_bash",
+          "attack_secondary",
+          "attack_slash",
+          "attack_stab",
+          "death",
+          "idle",
+          "idle_combat",
           "walking"
         ]
       },
       "acid slug": {
         "file": "editable/CR03-acid-slug.glb",
         "animations": [
+          "attack_bash",
+          "attack_secondary",
+          "attack_slash",
+          "attack_stab",
+          "death",
+          "idle",
+          "idle_combat",
           "walking"
         ]
       }
     },
-    "uwvc": "voxels/CR03.uwvc",
-    "vox": "voxels/CR03.vox"
+    "uwvc": "voxels/CR03.uwvc.xz",
+    "vox": "voxels/CR03.vox.xz"
   },
   "CR04": {
-    "status": "Motion draft",
+    "status": "Combat approved",
     "smooth": {
       "imp": {
         "file": "editable/CR04-imp.glb",
         "animations": [
+          "attack_bash",
+          "attack_secondary",
+          "attack_slash",
+          "attack_stab",
+          "death",
+          "idle",
+          "idle_combat",
           "walking"
         ]
       },
       "mongbat": {
         "file": "editable/CR04-mongbat.glb",
         "animations": [
+          "attack_bash",
+          "attack_secondary",
+          "attack_slash",
+          "attack_stab",
+          "death",
+          "idle",
+          "idle_combat",
           "walking"
         ]
       }
     },
-    "uwvc": "voxels/CR04.uwvc",
-    "vox": "voxels/CR04.vox"
+    "uwvc": "voxels/CR04.uwvc.xz",
+    "vox": "voxels/CR04.vox.xz"
   },
   "CR05-liche": {
     "status": "Motion draft",
@@ -195,112 +258,156 @@
     "vox": "voxels/CR07.vox"
   },
   "CR10": {
-    "status": "Motion draft",
+    "status": "Combat review",
     "smooth": {
       "Giant spider": {
         "file": "editable/CR10-giant-spider.glb",
         "animations": [
-          "idle",
-          "walking",
-          "idle_combat",
           "attack_bash",
+          "attack_secondary",
           "attack_slash",
           "attack_stab",
-          "attack_secondary",
-          "death"
+          "death",
+          "idle",
+          "idle_combat",
+          "walking"
         ]
       },
       "Wolf spider": {
         "file": "editable/CR10-wolf-spider.glb",
         "animations": [
-          "idle",
-          "walking",
-          "idle_combat",
           "attack_bash",
+          "attack_secondary",
           "attack_slash",
           "attack_stab",
-          "attack_secondary",
-          "death"
+          "death",
+          "idle",
+          "idle_combat",
+          "walking"
         ]
       },
       "Dread spider": {
         "file": "editable/CR10-dread-spider.glb",
         "animations": [
-          "idle",
-          "walking",
-          "idle_combat",
           "attack_bash",
+          "attack_secondary",
           "attack_slash",
           "attack_stab",
-          "attack_secondary",
-          "death"
+          "death",
+          "idle",
+          "idle_combat",
+          "walking"
         ]
       }
-    }
+    },
+    "uwvc": "voxels/CR10.uwvc",
+    "vox": "voxels/CR10.vox"
   },
   "CR11": {
-    "status": "Motion draft",
+    "status": "Combat review",
     "smooth": {
       "lurker": {
         "file": "editable/CR11-lurker.glb",
         "animations": [
-          "idle"
+          "attack_bash",
+          "attack_secondary",
+          "attack_slash",
+          "attack_stab",
+          "death",
+          "idle",
+          "idle_combat",
+          "walking"
         ]
       },
       "deep lurker": {
         "file": "editable/CR11-deep-lurker.glb",
         "animations": [
-          "idle"
+          "attack_bash",
+          "attack_secondary",
+          "attack_slash",
+          "attack_stab",
+          "death",
+          "idle",
+          "idle_combat",
+          "walking"
         ]
       }
     },
-    "uwvc": "voxels/CR11.uwvc",
-    "vox": "voxels/CR11.vox"
+    "uwvc": "voxels/CR11.uwvc.xz",
+    "vox": "voxels/CR11.vox.xz"
   },
   "CR12": {
-    "status": "Motion draft",
+    "status": "Combat review",
     "smooth": {
       "snow cat": {
         "file": "editable/CR12-snow-cat.glb",
         "animations": [
-          "idle"
+          "attack_bash",
+          "attack_secondary",
+          "attack_slash",
+          "attack_stab",
+          "death",
+          "idle",
+          "idle_combat",
+          "walking"
         ]
       },
       "trilkhun": {
         "file": "editable/CR12-trilkhun.glb",
         "animations": [
-          "idle"
+          "attack_bash",
+          "attack_secondary",
+          "attack_slash",
+          "attack_stab",
+          "death",
+          "idle",
+          "idle_combat",
+          "walking"
         ]
       }
     },
-    "uwvc": "voxels/CR12.uwvc",
-    "vox": "voxels/CR12.vox"
+    "uwvc": "voxels/CR12.uwvc.xz",
+    "vox": "voxels/CR12.vox.xz"
   },
   "CR13": {
-    "status": "Motion draft",
+    "status": "Combat review",
     "smooth": {
       "vorz": {
         "file": "editable/CR13-vorz.glb",
         "animations": [
-          "idle"
+          "attack_bash",
+          "attack_secondary",
+          "attack_slash",
+          "attack_stab",
+          "death",
+          "idle",
+          "idle_combat",
+          "walking"
         ]
       }
     },
-    "uwvc": "voxels/CR13.uwvc",
-    "vox": "voxels/CR13.vox"
+    "uwvc": "voxels/CR13.uwvc.xz",
+    "vox": "voxels/CR13.vox.xz"
   },
   "CR14": {
-    "status": "Motion draft",
+    "status": "Combat review",
     "smooth": {
       "headless": {
         "file": "editable/CR14-headless.glb",
         "animations": [
-          "idle"
+          "attack_bash",
+          "attack_secondary",
+          "attack_slash",
+          "attack_stab",
+          "death",
+          "idle",
+          "idle_combat",
+          "walking"
         ]
       }
     },
-    "uwvc": "voxels/CR14.uwvc",
-    "vox": "voxels/CR14.vox"
+    "uwvc": "voxels/CR14.uwvc.xz",
+    "vox": "voxels/CR14.vox.xz"
   },
   "CR15": {
     "status": "Motion draft",
@@ -458,24 +565,24 @@
     "vox": "voxels/CR22.vox"
   },
   "CR23": {
-    "status": "Motion approved",
+    "status": "Combat review",
     "smooth": {
       "fire elemental": {
         "file": "editable/CR23-fire-elemental.glb.gz",
         "animations": [
-          "idle",
-          "walking",
-          "idle_combat",
           "attack_bash",
+          "attack_secondary",
           "attack_slash",
           "attack_stab",
-          "attack_secondary",
-          "death"
+          "death",
+          "idle",
+          "idle_combat",
+          "walking"
         ]
       }
     },
-    "uwvc": "voxels/CR23.uwvc",
-    "vox": "voxels/CR23.vox"
+    "uwvc": "voxels/CR23.uwvc.xz",
+    "vox": "voxels/CR23.vox.xz"
   },
   "CR24": {
     "status": "Motion draft",
@@ -575,6 +682,86 @@
       }
     },
     "uwvc": "voxels/CR26-zoranthus.uwvc"
+  },
+  "CR27-altara": {
+    "smooth": {
+      "Altara": {
+        "file": "editable/CR27-altara.glb",
+        "animations": [
+          "attack_bash",
+          "attack_secondary",
+          "attack_slash",
+          "attack_stab",
+          "death",
+          "idle",
+          "idle_combat",
+          "walking"
+        ]
+      }
+    },
+    "status": "Combat review",
+    "uwvc": "voxels/CR27-altara.uwvc.xz",
+    "vox": "voxels/CR27-altara.vox.xz"
+  },
+  "CR27-lady-tory": {
+    "smooth": {
+      "Lady Tory": {
+        "file": "editable/CR27-lady-tory.glb",
+        "animations": [
+          "attack_bash",
+          "attack_secondary",
+          "attack_slash",
+          "attack_stab",
+          "death",
+          "idle",
+          "idle_combat",
+          "walking"
+        ]
+      }
+    },
+    "status": "Combat review",
+    "uwvc": "voxels/CR27-lady-tory.uwvc.xz",
+    "vox": "voxels/CR27-lady-tory.vox.xz"
+  },
+  "CR27-miranda": {
+    "smooth": {
+      "Miranda": {
+        "file": "editable/CR27-miranda.glb",
+        "animations": [
+          "attack_bash",
+          "attack_secondary",
+          "attack_slash",
+          "attack_stab",
+          "death",
+          "idle",
+          "idle_combat",
+          "walking"
+        ]
+      }
+    },
+    "status": "Combat review",
+    "uwvc": "voxels/CR27-miranda.uwvc.xz",
+    "vox": "voxels/CR27-miranda.vox.xz"
+  },
+  "CR27-zaria": {
+    "smooth": {
+      "Zaria": {
+        "file": "editable/CR27-zaria.glb",
+        "animations": [
+          "attack_bash",
+          "attack_secondary",
+          "attack_slash",
+          "attack_stab",
+          "death",
+          "idle",
+          "idle_combat",
+          "walking"
+        ]
+      }
+    },
+    "status": "Combat review",
+    "uwvc": "voxels/CR27-zaria.uwvc.xz",
+    "vox": "voxels/CR27-zaria.vox.xz"
   },
   "CR34": {
     "status": "Motion review",

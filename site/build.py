@@ -7,6 +7,7 @@ file is skipped with a message, and the rest of the site is still built.
 """
 import gzip
 import json
+import lzma
 import shutil
 import sys
 import tempfile
@@ -106,10 +107,15 @@ def build_uw2(repo: Path, out: Path):
 
     def publish(path):
         src = root / path
-        relative = "models/uw2/" + path
+        # Keep large voxel sets lossless in Git. Browsers can decode gzip directly.
+        relative = "models/uw2/" + (path[:-3] + ".gz" if path.endswith(".xz") else path)
         dest = out / relative
         dest.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(src, dest)
+        if path.endswith(".xz"):
+            with lzma.open(src) as stream, gzip.GzipFile(dest, "wb", compresslevel=4, mtime=0) as output:
+                shutil.copyfileobj(stream, output)
+        else:
+            shutil.copyfile(src, dest)
         return relative
 
     manifest = root / "manifest.json"
