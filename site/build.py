@@ -5,13 +5,15 @@ Variants come from variants/uw1/<name>/: a variant.json ({"name", "author", "of"
 and its display voxels in site/data/uw1/variants/<name>/<id>.uwvc (pack.py writes them). A variant that is missing a
 file is skipped with a message, and the rest of the site is still built.
 """
+import gzip
 import json
 import shutil
 import sys
+import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from uwmodels import gltf  # noqa: E402
+from uwmodels import gltf, thumbs  # noqa: E402
 from uwmodels.uwvc import read_uwvc  # noqa: E402
 
 GITHUB = "https://github.com/abedegno/underworld-models/blob/main/"
@@ -98,6 +100,51 @@ def variant_entry(repo, vdir, info, mid, known):
             "colourings": [], "download": rel, "github": GITHUB + rel, "howto": GITHUB + "docs/blender.md"}
 
 
+def build_uw2(repo: Path, out: Path):
+    root = repo / "models/uw2"
+    entries = []
+
+    def publish(path):
+        src = root / path
+        relative = "models/uw2/" + path
+        dest = out / relative
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(src, dest)
+        return relative
+
+    manifest = root / "manifest.json"
+    groups = json.loads(manifest.read_text()) if manifest.exists() else {}
+    for code, group in groups.items():
+        # The compact Lethe bake includes his equipment on the same grid.
+        source = next((f for f in group.get("compact", []) if f.endswith(".uwvc.gz")), group.get("uwvc"))
+        voxels = publish(source) if source else None
+        for slot, (name, model) in enumerate(group["smooth"].items()):
+            smooth = publish(model["file"])
+            stem = Path(smooth.removesuffix(".gz")).stem
+            key = "uw2-" + stem
+            thumb = "thumbs/uw2/" + stem + ".png"
+            if voxels:
+                (out / thumb).parent.mkdir(parents=True, exist_ok=True)
+                if voxels.endswith(".gz"):
+                    with tempfile.TemporaryDirectory() as tmp:
+                        expanded = Path(tmp) / "motion.uwvc"
+                        expanded.write_bytes(gzip.decompress((out / voxels).read_bytes()))
+                        thumbs.render(expanded, slot).save(out / thumb)
+                else:
+                    thumbs.render(out / voxels, slot).save(out / thumb)
+            elif not (out / thumb).is_file():
+                raise ValueError(f"Missing smooth thumbnail for {name}")
+            clips = model["animations"]
+            entries.append(dict(
+                key=key, kind="uw2", id=code, name=name[0].upper() + name[1:],
+                status=group["status"], smooth=smooth, voxels=voxels, slot=slot,
+                thumb=thumb, clips=sorted(clips, key=lambda c: c != "idle"), colourings=[],
+                download=smooth, github=GITHUB + "models/uw2/" + model["file"],
+                howto=GITHUB + "models/uw2/README.md"))
+    entries.sort(key=lambda e: e["name"].lower())
+    (out / "data/uw2.json").write_text(json.dumps(entries, separators=(",", ":")))
+
+
 def build(repo: Path, out: Path) -> list:
     repo, out = Path(repo), Path(out)
     report = []
@@ -122,6 +169,7 @@ def build(repo: Path, out: Path) -> list:
         with_variants.append(e)
         with_variants += [v for v in vs if v["id"] == e["id"]]
     (out / "data/models.json").write_text(json.dumps(with_variants, separators=(",", ":")))
+    build_uw2(repo, out)
     (out / ".nojekyll").write_text("")
     return report
 

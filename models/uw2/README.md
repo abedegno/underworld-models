@@ -6,7 +6,7 @@ Choose a smooth model below to download it and open it in Blender. Extract files
 
 The **display** files include voxel poses and colours in UWVC format. The **port** files contain the matching UWVX geometry with colour indices. The .vox extension here means UWVX, not MagicaVoxel. Use the [UWVC reader](../../tools/uwmodels/uwvc.py) to get the colour tables in the order shown for each row.
 
-These are development assets. Drafts often cover only a single loop. Review versions may share motion between attack slots. Frozen versions are the archived goblin builds. The UW1 gallery and packing tools do not yet support this collection.
+These are development assets. Drafts often cover only a single loop. Review versions may share motion between attack slots. Frozen versions are the archived goblin builds. Browse the [UW2 gallery](https://abedegno.github.io/underworld-models/?kind=uw2) to compare the smooth and voxel models. Lethe uses the compact 182-cell version online. The UW1 packing tools only support the first game.
 
 | ID | Smooth models in slot order | Clips per model | Voxels | Stage |
 | --- | --- | ---: | --- | --- |
