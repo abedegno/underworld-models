@@ -286,6 +286,40 @@ $("smooth").addEventListener("click", () => showMode("smooth"));
 $("voxels").addEventListener("click", () => showMode("voxels"));
 
 // The sprite loads beside the model and never holds it up; a page without sprite files simply has no panel.
+let dos = null;
+if (m.kind === "uw2") {
+  import("./uw2.js").then(({setupDOS}) => setupDOS(m, panel => {
+    dos = panel;
+    $("spritePanel").hidden = $("spriteControls").hidden = !dos;
+    $("portrait").replaceChildren();
+    if (dos?.portrait) {
+      dos.portrait.setAttribute("aria-label", m.name + " DOS portrait");
+      $("portrait").append(dos.portrait);
+    }
+    $("separate").checked = false;
+    $("viewPrev").hidden = $("viewNext").hidden = true;
+    $("separate").onchange = () => {
+      dos.separate = $("separate").checked;
+      dos.view = dos.shown.view;
+      $("viewPrev").hidden = $("viewNext").hidden = !dos.separate;
+    };
+    $("viewPrev").onclick = () => dos.turn(-1);
+    $("viewNext").onclick = () => dos.turn(1);
+  }));
+}
+
+function drawDOS() {
+  const angle = Math.atan2(camera.position.x - controls.target.x, camera.position.z - controls.target.z);
+  let phase = 0;
+  if (showing === "smooth" && action) phase = action.time / (action.getClip().duration || 1);
+  if (showing === "voxels" && voxels) {
+    const count = voxels.data.clips.get(voxels.clip).length;
+    phase = (voxels.frame + voxels.time / FRAME_SECONDS) / count;
+  }
+  const label = dos.draw($("sprite"), angle, $("clip").value || "idle", phase);
+  if ($("spriteView").textContent !== label) $("spriteView").textContent = label;
+}
+
 const colourAux = () => (m.colourings.length ? String(m.colourings[Number($("colour").value || 0)].aux) : "");
 SpritePanel.load(m, colourAux()).then(panel => {
   if (!panel) return;
@@ -334,4 +368,5 @@ renderer.setAnimationLoop(() => {
   controls.update();
   renderer.render(scene, camera);
   if (sprite) drawSprite();
+  if (dos) drawDOS();
 });

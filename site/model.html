@@ -53,6 +53,14 @@
         <select id="colour"></select>
       </label>
     </div>
+    <section id="dos" hidden>
+      <div id="portrait"></div>
+      <h3>DOS comparison</h3>
+      <p id="dosMessage" class="hint" role="status"></p>
+      <input type="file" id="dosFiles" webkitdirectory multiple hidden>
+      <button onclick="document.getElementById('dosFiles').click()">Choose UW2 folder</button>
+      <button id="dosRemove" hidden>Forget folder</button>
+    </section>
     <figure class="shot">
       <img id="shot" alt="The original sprite in the game">
       <figcaption>In the game</figcaption>

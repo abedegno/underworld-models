@@ -18,9 +18,10 @@
   <h1><a href="./">Underworld Models</a></h1>
   <a class="back" href="./">&larr; All models</a>
 </header>
-<main class="model">
+<main class="model ps1">
   <section class="stage">
     <div id="view" class="view" aria-label="3D view: drag to turn, scroll or pinch to zoom"></div>
+    <a href="#list" class="browse">Browse model previews ↓</a>
     <p class="hint">Drag to turn, scroll or pinch to zoom. The PlayStation version (Victor, 1997) draws its creatures as jointed 3D models; these are its own, unchanged. The game has no timing for the frames, so they play at eight a second.</p>
   </section>
   <aside class="panel">
@@ -44,9 +45,14 @@
       <a class="button" href="https://github.com/abedegno/underworld-models/blob/main/docs/ps1.md">About the format</a>
     </div>
     <p id="error" class="error" hidden></p>
-    <input id="search" type="search" placeholder="Search by name or id" aria-label="Search by name or id">
-    <ul id="list" class="ps1list"></ul>
   </aside>
+  <section class="preview" aria-label="PlayStation model previews">
+    <div class="bar">
+      <h2>PlayStation models</h2>
+      <input id="search" type="search" placeholder="Search by name or id" aria-label="Search by name or id">
+    </div>
+    <ul id="list" class="ps1list"></ul>
+  </section>
 </main>
 <footer class="foot">These models are the PlayStation Ultima Underworld's own artwork. They belong to its owners and are not covered by this project's licence; they are shown so that people can study them and compare them with the fan-made models. <a href="https://github.com/abedegno/underworld-models/blob/main/ps1/uw1/NOTICE.md">Notice</a> · <a href="https://github.com/abedegno/underworld-models">Source on GitHub</a>.</footer>
 <script type="module" src="js/ps1.js"></script>
