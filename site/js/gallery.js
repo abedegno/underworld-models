@@ -6,16 +6,34 @@
   const count = document.getElementById("count");
   const tabs = [...document.querySelectorAll(".tabs button")];
   const models = await (await fetch("data/models.json")).json();
+  let uw2;
+  async function loadUW2() {
+    const response = await fetch("data/uw2.json");
+    if (!response.ok) throw new Error(response.status);
+    models.push(...await response.json());
+  }
   const params = new URLSearchParams(location.search);   // kind=item, q=search
-  let kind = params.get("kind") === "item" ? "item" : "creature";
+  let kind = tabs.find(t => t.dataset.kind === params.get("kind"))?.dataset.kind || "creature";
   search.value = params.get("q") || "";
 
-  function show() {
+  async function show() {
     const q = search.value.trim().toLowerCase();
     tabs.forEach(t => t.setAttribute("aria-selected", String(t.dataset.kind === kind)));
+    if (kind === "uw2") {
+      count.textContent = "Loading UW2 models…";
+      grid.replaceChildren();
+      try {
+        await (uw2 ??= loadUW2());
+      } catch {
+        uw2 = null;
+        if (kind === "uw2") count.textContent = "Could not load UW2. Select the tab to retry.";
+        return;
+      }
+      if (kind !== "uw2") return;
+    }
     const list = models.filter(m => m.kind === kind && (!q || m.name.toLowerCase().includes(q) || m.id.toLowerCase().includes(q)));
     grid.replaceChildren(...list.map(tile));
-    count.textContent = `${list.length} ${kind === "creature" ? "creatures" : "items"}${q ? " found" : ""}`;
+    count.textContent = `${list.length} ${kind === "item" ? "items" : "creatures"}${q ? " found" : ""}`;
   }
 
   function tile(m) {
@@ -44,7 +62,7 @@
 
   tabs.forEach(t => t.addEventListener("click", () => {
     kind = t.dataset.kind;
-    history.replaceState(null, "", kind === "item" ? "?kind=item" : "./");
+    history.replaceState(null, "", kind === "creature" ? "./" : `?kind=${kind}`);
     show();
   }));
   search.addEventListener("input", show);

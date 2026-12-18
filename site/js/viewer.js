@@ -11,20 +11,36 @@ const FRAME_SECONDS = 1 / 8;   // voxel clips step at eight frames a second: one
 
 const params = new URLSearchParams(location.search);   // id; optionally view=smooth, colouring=N, clip=name, yaw=degrees
 const key = params.get("id");
-const models = await (await fetch("data/models.json")).json();
+const models = await (await fetch(key?.startsWith("uw2-") ? "data/uw2.json" : "data/models.json")).json();
 const m = models.find(x => x.key === key);
 if (!m) fail(`No model called ${key}.`);
 
 document.title = `${m.name} · Underworld Models`;
 $("name").textContent = m.name;
-$("meta").textContent = [m.kind === "creature" ? "Creature" : "Item", m.id, m.variant_of ? `variant of ${m.variant_of}` : ""]
+$("meta").textContent = [m.kind === "uw2" ? "UW2" : m.kind === "creature" ? "Creature" : "Item", m.id, m.status, m.variant_of ? `variant of ${m.variant_of}` : ""]
   .filter(Boolean).join(" · ");
-$("back").href = m.kind === "item" ? "./?kind=item" : "./";
+$("back").href = m.kind === "creature" ? "./" : `./?kind=${m.kind}`;
 $("shot").src = m.shot || "";
 if (!m.shot) $("shot").closest("figure").hidden = true;
 $("download").href = m.download;
 $("howto").href = m.howto;
 $("github").href = m.github;
+
+if (m.kind === "uw2") {
+  $("back").textContent = "← UW2 creatures";
+  $("howto").textContent = "Collection notes";
+  $("download").textContent = m.smooth.endsWith(".gz") ? "Download GLB (.gz)" : "Download GLB";
+  if (m.voxels) {
+    const link = $("download").cloneNode(false);
+    link.id = "downloadVoxel";
+    link.href = m.voxels;
+    link.textContent = m.voxels.endsWith(".gz") ? "Download UWVC (.gz)" : "Download UWVC";
+    $("download").after(link);
+  } else {
+    $("voxels").disabled = true;
+    $("meta").textContent += " · Smooth only";
+  }
+}
 
 const view = $("view");
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
@@ -40,7 +56,7 @@ const camera = new THREE.PerspectiveCamera(30, 1, 0.01, 100);
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true;
 
-let smooth = null, mixer = null, action = null, voxels = null, playing = true, showing = "voxels", sprite = null;
+let smooth = null, mixer = null, action = null, voxels = null, playing = true, showing = m.voxels ? "voxels" : "smooth", sprite = null;
 const clock = new THREE.Clock();
 
 function fail(text) {
@@ -119,11 +135,21 @@ class Voxels {
   }
 }
 
+async function modelBytes(url) {
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(`${url}: ${response.status}`);
+  const buffer = await response.arrayBuffer();
+  // Some hosts already decode gzip through Content-Encoding.
+  if (new DataView(buffer).getUint16(0) !== 0x1f8b) return buffer;
+  const stream = new Blob([buffer]).stream().pipeThrough(new DecompressionStream("gzip"));
+  return new Response(stream).arrayBuffer();
+}
+
 async function loadVoxels() {
   if (!voxels) {
-    const buffer = await (await fetch(m.voxels)).arrayBuffer();
+    const buffer = await modelBytes(m.voxels);
     voxels = new Voxels(readUwvc(buffer));
-    voxels.colouring = Number($("colour").value || 0);
+    voxels.colouring = m.slot ?? Number($("colour").value || 0);
     voxels.clip = voxels.data.clips.has($("clip").value) ? $("clip").value : voxels.clip;
     voxels.show();
   }
@@ -133,12 +159,15 @@ async function loadVoxels() {
 // --- the smooth model --------------------------------------------------------------------------------------
 async function loadSmooth() {
   if (!smooth) {
-    const gltf = await new GLTFLoader().loadAsync(m.smooth);
+    const loader = new GLTFLoader();
+    const gltf = m.smooth.endsWith(".gz")
+      ? await loader.parseAsync(await modelBytes(m.smooth), "")
+      : await loader.loadAsync(m.smooth);
     smooth = gltf.scene;
     smooth.traverse(o => {
       if (o.isSkinnedMesh) o.frustumCulled = false;   // its bounds are those of the bind pose, not the clip's
-      if (o.isMesh && o.material.emissive) o.material.emissive.setRGB(0, 0, 0);   // a glow would wash the colours out to white
-      if (o.isMesh && o.material.map) {
+      if (m.kind !== "uw2" && o.isMesh && o.material.emissive) o.material.emissive.setRGB(0, 0, 0);   // a glow would wash the colours out to white
+      if (m.kind !== "uw2" && o.isMesh && o.material.map) {
         o.material.map.magFilter = THREE.NearestFilter;   // keep the texture's pixels crisp, as the game's are
         o.material.metalness = 0;
         o.material.roughness = 1;
@@ -164,6 +193,12 @@ function playClip(name) {
   }
   if (sprite) sprite.setClip(name);
   if (voxels && voxels.data.clips.has(name)) {
+    // Retain only the current loop of the larger UW2 models.
+    if (m.kind === "uw2" && voxels.clip !== name) {
+      for (const mesh of voxels.meshes.values()) mesh.dispose();
+      voxels.meshes.clear();
+    }
+    voxels.time = 0;
     voxels.clip = name;
     voxels.frame = 0;
     voxels.show();
@@ -190,10 +225,24 @@ async function setColouring(i) {
 }
 
 async function showMode(mode) {
+  const previous = showing;
   showing = mode;
   $("smooth").setAttribute("aria-pressed", String(mode === "smooth"));
   $("voxels").setAttribute("aria-pressed", String(mode === "voxels"));
-  const object = mode === "smooth" ? await loadSmooth() : (await loadVoxels()).group;
+  let object;
+  $("error").hidden = true;
+  try {
+    object = mode === "smooth" ? await loadSmooth() : (await loadVoxels()).group;
+  } catch (error) {
+    if (showing !== mode) return;
+    showing = previous;
+    $("smooth").setAttribute("aria-pressed", String(previous === "smooth"));
+    $("voxels").setAttribute("aria-pressed", String(previous === "voxels"));
+    $("error").textContent = "Could not load this view. Please retry. " + error.message;
+    $("error").hidden = false;
+    return;
+  }
+  if (mode !== showing) return;
   scene.remove(...scene.children.filter(o => o.userData.model));
   object.userData.model = true;
   scene.add(object);
@@ -204,7 +253,7 @@ async function showMode(mode) {
 
 // --- controls ----------------------------------------------------------------------------------------------
 const clipNames = m.clips || [];
-if (clipNames.length > 1 || m.kind === "creature") {
+if (clipNames.length > 1 || m.kind === "creature" || (m.kind === "uw2" && clipNames.length)) {
   $("clipRow").hidden = $("play").hidden = false;
   $("clip").replaceChildren(...clipNames.map(n => new Option(n.replaceAll("_", " "), n)));
   $("clip").addEventListener("change", () => playClip($("clip").value));
@@ -254,7 +303,7 @@ SpritePanel.load(m, colourAux()).then(panel => {
 }).catch(() => {});
 
 try {
-  await showMode(m.smooth && params.get("view") === "smooth" ? "smooth" : "voxels");
+  await showMode(!m.voxels || (m.smooth && params.get("view") === "smooth") ? "smooth" : "voxels");
   if (clipNames.length) playClip($("clip").value);
 } catch (e) {
   fail(`The model could not be loaded: ${e.message}`);
