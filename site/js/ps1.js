@@ -110,7 +110,48 @@ function playClip(name, rest) {
   if (rest) model.updateMatrixWorld(true);
 }
 
+// Use one small WebGL surface for all visible cards. Copy each pose into a
+// 2D canvas so scrolling the list does not allocate a context per model.
+const previewRenderer = new THREE.WebGLRenderer({antialias: true, alpha: true});
+previewRenderer.setSize(192, 192);
+const pictures = new Map();
+async function picture(file) {
+  const gltf = await load(file);
+  const pose = gltf.scene.clone();
+  if (gltf.animations.length) {
+    const animator = new THREE.AnimationMixer(pose);
+    animator.clipAction(gltf.animations[0]).play();
+    animator.update(0);
+  }
+  const stage = new THREE.Scene();
+  stage.add(pose);
+  pose.updateMatrixWorld(true);
+  const bounds = new THREE.Box3().setFromObject(pose, true);
+  const centre = bounds.getCenter(new THREE.Vector3());
+  const radius = bounds.getSize(new THREE.Vector3()).length() / 2 || 1;
+  const eye = new THREE.PerspectiveCamera(32, 1, radius / 100, radius * 12);
+  eye.position.copy(centre).add(new THREE.Vector3(.55, .32, 1).setLength(4 * radius));
+  eye.lookAt(centre);
+  previewRenderer.render(stage, eye);
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = 192;
+  canvas.getContext("2d").drawImage(previewRenderer.domElement, 0, 0);
+  return canvas;
+}
+
+const visible = new IntersectionObserver(records => {
+  for (const {target, isIntersecting} of records) {
+    if (!isIntersecting) continue;
+    visible.unobserve(target);
+    const file = target.dataset.file;
+    if (!pictures.has(file)) pictures.set(file, picture(file));
+    pictures.get(file).then(image => target.getContext("2d").drawImage(image, 0, 0))
+      .catch(() => { pictures.delete(file); target.replaceWith("Preview unavailable"); });
+  }
+}, {rootMargin: "180px"});
+
 function renderList() {
+  visible.disconnect();
   const shown = list.filter(e => matches(e, $("search").value));
   let kind = null;
   const items = [];
@@ -132,8 +173,16 @@ function renderList() {
     const id = document.createElement("span");
     id.className = "id";
     id.textContent = e.id;
-    b.append(name, id);
-    b.addEventListener("click", () => show(e, 0, $("clip").value));
+    const tile = document.createElement("canvas");
+    tile.width = tile.height = 192;
+    tile.dataset.file = e.versions[0].file;
+    tile.setAttribute("aria-hidden", "true");
+    b.append(tile, name, id);
+    visible.observe(tile);
+    b.addEventListener("click", () => {
+      show(e, 0, $("clip").value);
+      if (matchMedia("(max-width: 1079px)").matches) $("view").scrollIntoView({block: "start"});
+    });
     li.append(b);
     items.push(li);
   }

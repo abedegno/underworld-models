@@ -1,0 +1,176 @@
+// Read the player's DOS art locally. Only the display files are retained.
+import { VIEWS, viewFor } from "./spritelogic.js";
+
+const clips = ["idle", "walking", "idle_combat", "attack_bash", "attack_slash", "attack_stab", "attack_secondary", "death"];
+// Conversation head number and DOS palette for models sharing one body.
+const identities = {
+  "CR25-british": [141, 0], "CR25-thibris": [49, 0], "CR25-umbria": [30, 1],
+  "CR26-nelson": [138, 0], "CR26-nystul": [129, 1], "CR26-zoranthus": [95, 1],
+  "CR36-lethe": [28, 0]
+};
+const word = (a, p) => a[p] | (a[p + 1] << 8);
+
+function decode(data, offset, slot) {
+  const [w, h, x, y, type] = data.subarray(offset, offset + 5);
+  const bits = type === 6 ? 5 : 4;
+  let left = word(data, offset + 5), bit = (offset + 7) * 8;
+  const pixels = new Uint8Array(w * h);
+  // The symbol budget can end inside the last record. Unwritten pixels
+  // keep slot zero, just as they do in the DOS decoder.
+  let pos = 0, repeats = 0, remaining = 0, digits = 0, state = "repeat";
+  while (pos < pixels.length && left-- > 0) {
+    if (bit + bits > data.length * 8) throw new Error("Incomplete DOS frame");
+    const p = bit >> 3, shift = 16 - bits - (bit % 8);
+    const value = ((data[p] << 8 | data[p + 1]) >> shift) & ((1 << bits) - 1);
+    bit += bits;
+    if (state === "fill") {
+      pixels.fill(value, pos, pos + remaining);
+      pos += remaining;
+      if (repeats) { repeats--; state = "repeat"; }
+      else state = "run";
+    } else if (state === "copy") {
+      pixels[pos++] = value;
+      if (--remaining) continue;
+      state = "repeat";
+    } else {
+      remaining = (remaining << 4) | value;
+      digits++;
+      if (digits === 2 || digits === 4 || digits === 5 || (!remaining && digits < 6)) continue;
+      digits = 0;
+      if (state === "run") { state = "copy"; continue; }
+      if (state === "group") {
+        repeats = remaining - 1;
+        state = "repeat";
+      } else if (remaining === 1) state = "run";
+      else if (remaining === 2) state = "group";
+      else { state = "fill"; continue; }
+    }
+    remaining = 0;
+  }
+  for (let i = 0; i < pixels.length; i++) pixels[i] = data[slot * 32 + pixels[i]];
+  return { w, h, x, y, pixels };
+}
+
+function paint(frame, palette, transparent) {
+  const canvas = document.createElement("canvas");
+  canvas.width = frame.w;
+  canvas.height = frame.h;
+  const ctx = canvas.getContext("2d"), img = ctx.createImageData(frame.w, frame.h);
+  frame.pixels.forEach((index, i) => {
+    for (let c = 0; c < 3; c++) img.data[4*i+c] = palette[3*index+c] * 4;
+    img.data[4*i+3] = transparent && !index ? 0 : 255;
+  });
+  ctx.putImageData(img, 0, 0);
+  return canvas;
+}
+
+export function comparison(model, files) {
+  const code = model.id.slice(0, 4), body = parseInt(code.slice(2), 8);
+  const [head, slot] = identities[model.id] ?? [null, {"CR05-liche": 1, "CR37-1": 1}[model.id] ?? model.slot];
+  const palette = files["DATA/PALS.DAT"], heads = files["DATA/CHARHEAD.GR"];
+  const anim = files["CRIT/CR.AN"], pages = files["CRIT/PG.MP"];
+  const frames = [];
+  for (let i = 0; i < 8; i++) {
+    const last = pages[8 * body + i];
+    if (last === 255) continue;
+    const data = files["CRIT/" + code + ".0" + i];
+    if (!data) throw new Error("Missing " + code + ".0" + i);
+    for (let p = 128; p < 640; p += 2) {
+      const off = word(data, p);
+      if (off) frames.push(decode(data, off, slot));
+    }
+    if (frames.length !== last + 1) throw new Error("Invalid " + code + " frame table");
+  }
+  let portrait;
+  if (head !== null && heads) {
+    const p = new DataView(heads.buffer).getUint32(3 + head * 4, true);
+    const w = heads[p+1], h = heads[p+2];
+    if (heads[p] === 4 && word(heads, p+3) === w*h)
+      portrait = paint({w, h, pixels: heads.subarray(p+5,p+5+w*h)}, palette, false);
+  }
+  function sequence(clip, view) {
+    const k = clips.indexOf(clip);
+    if (k < 0) return [];
+    const p = 512*body + 64*k + 8*view;
+    return Array.from(anim.subarray(p, p + Math.min(7, anim[p+7])), i => frames[i]).filter(Boolean);
+  }
+  return {
+    portrait, separate: false, view: 4, shown: {view: 4}, still: false,
+    turn(n) { this.view = (this.view + n + 8) % 8; },
+    draw(canvas, angle, clip, phase) {
+      const view = this.separate ? this.view : viewFor(angle);
+      this.shown.view = view;
+      let seq = sequence(clip, view), fallback = "";
+      if (!seq.length) {
+        for (const other of ["idle", "walking"]) {
+          seq = sequence(other, view);
+          if (seq.length) { fallback = " · " + other + " reference"; break; }
+        }
+      }
+      const frame = seq[Math.min(seq.length-1, Math.floor(phase * seq.length))];
+      const d = Math.min(devicePixelRatio, 2);
+      const w = Math.round(canvas.clientWidth*d), h = Math.round(canvas.clientHeight*d);
+      if (w !== canvas.width || h !== canvas.height) { canvas.width = w; canvas.height = h; }
+      const ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, w, h);
+      if (!frame) return "(no " + VIEWS[view] + " view)";
+      const left = Math.max(...seq.map(f => f.x)), top = Math.max(...seq.map(f => f.y));
+      const width = left + Math.max(...seq.map(f => f.w-f.x));
+      const height = top + Math.max(...seq.map(f => f.h-f.y));
+      const scale = Math.max(1, Math.floor(Math.min(.88*w/width, .78*h/height)));
+      frame.image ??= paint(frame, palette, true);
+      ctx.imageSmoothingEnabled = false;
+      ctx.drawImage(frame.image, Math.round((w-width*scale)/2)+(left-frame.x)*scale,
+        Math.round((h-height*scale)/2)+(top-frame.y)*scale, frame.w*scale, frame.h*scale);
+      return "(" + VIEWS[view].replace("_", " ") + fallback + ")";
+    }
+  };
+}
+
+function database(value) {
+  return new Promise((resolve, reject) => {
+    const open = indexedDB.open("underworld-models-uw2", 1);
+    open.onupgradeneeded = () => open.result.createObjectStore("display");
+    open.onerror = () => reject(open.error);
+    open.onsuccess = () => {
+      const db = open.result;
+      const tx = db.transaction("display", value === undefined ? "readonly" : "readwrite");
+      const store = tx.objectStore("display");
+      const op = value === undefined ? store.get("art") : value ? store.put(value,"art") : store.clear();
+      tx.oncomplete = () => { db.close(); resolve(op.result); };
+      tx.onabort = () => { db.close(); reject(tx.error); };
+    };
+  });
+}
+
+export async function setupDOS(model, display) {
+  const input = document.getElementById("dosFiles"), message = document.getElementById("dosMessage");
+  const remove = document.getElementById("dosRemove");
+  document.getElementById("dos").hidden = false;
+  function show(files) {
+    const panel = files ? comparison(model, files) : null;
+    display(panel);
+    remove.hidden = !files;
+    message.textContent = files ? "DOS art loaded from this browser." : "Choose the UW2 folder containing CRIT and DATA. Art stays in this browser.";
+  }
+  input.onchange = async () => {
+    const files = {};
+    try {
+      for (const file of input.files) {
+        const path = file.webkitRelativePath.toUpperCase().split("/").slice(-2).join("/");
+        if (/^(CRIT\/(CR[0-3][0-7]\.0[0-7]|CR\.AN|PG\.MP)|DATA\/(PALS\.DAT|CHARHEAD\.GR))$/.test(path))
+          files[path] = new Uint8Array(await file.arrayBuffer());
+      }
+      if (!files["CRIT/CR.AN"] || !files["CRIT/PG.MP"] || !files["DATA/PALS.DAT"])
+        throw new Error("Choose the UW2 folder containing CRIT and DATA.");
+      show(files);
+      try { await database(files); } catch { message.textContent = "DOS art available on this page only."; }
+    } catch (e) { message.textContent = e.message; }
+    input.value = "";
+  };
+  remove.onclick = async () => {
+    show(null);
+    try { await database(null); } catch { message.textContent = "Could not clear browser storage."; }
+  };
+  try { show(await database()); } catch { show(null); }
+}
