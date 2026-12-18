@@ -2,11 +2,13 @@
 
 Fan-made 3D models of the creatures and objects of Ultima Underworld (1992), made to stay true to the game's own sprites.
 
-You can see every model in your browser at **https://abedegno.github.io/underworld-models/**. There you can turn each model, play a creature's animations, switch between the voxel version and the smooth model, and compare it with a picture of the original in the game. A separate page shows the PlayStation version's own 3D creatures and objects.
+The [Ultima Underworld II collection](models/uw2/) includes smooth and voxel creatures, individual NPCs and a standalone Godot viewer for Lethe.
+
+You can see the first game’s models in your browser at **https://abedegno.github.io/underworld-models/**. There you can turn each model, play a creature's animations, switch between the voxel version and the smooth model, and compare it with a picture of the original in the game. A separate page shows the PlayStation version's own 3D creatures and objects.
 
 ## What is here
 
-The repo holds 26 creature bodies with their animations and 185 floor object models, which cover all 211 kinds of object you can find lying in the dungeon. Some kinds share a model, e.g., all the runestones.
+The first game’s collection holds 26 creature bodies with their animations and 185 floor object models, which cover all 211 kinds of object you can find lying in the dungeon. Some kinds share a model, e.g., all the runestones.
 
 - `models/uw1/editable/` has the smooth models, in ordinary colours, for editing in Blender.
 - `models/uw1/voxels/` has the objects' voxel models, for editing in MagicaVoxel.
