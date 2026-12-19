@@ -153,3 +153,23 @@ def test_missing_sprite_is_null(repo, tmp_path):
     assert build.build(repo, out) == []
     ms = {m["id"]: m for m in models(out)}
     assert ms["CR00"]["sprite"] is None and ms["OBJ090"]["sprite"] is not None
+
+
+def test_uw2_archived_voxels(repo, tmp_path):
+    import gzip
+    import lzma
+
+    root = repo / "models/uw2"
+    root.mkdir(parents=True, exist_ok=True)
+    original = (repo / "site/data/uw1/CR00.uwvc").read_bytes()
+    (root / "sample.uwvc.xz").write_bytes(lzma.compress(original))
+    (root / "sample.glb").write_bytes((repo / "models/uw1/editable/CR00.glb").read_bytes())
+    group = dict(status="Combat review", uwvc="sample.uwvc.xz",
+                 smooth={"sample": dict(file="sample.glb", animations=["idle"])})
+    (root / "manifest.json").write_text(json.dumps({"CR00": group}))
+    out = tmp_path / "out"
+    build.build(repo, out)
+    entry, = json.loads((out / "data/uw2.json").read_text())
+    assert entry["voxels"] == "models/uw2/sample.uwvc.gz"
+    assert gzip.decompress((out / entry["voxels"]).read_bytes()) == original
+    assert (out / entry["thumb"]).is_file()
