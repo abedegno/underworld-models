@@ -1,5 +1,7 @@
 # Ultima Underworld II · Creature models
 
+[Install the Ethereal Void pack for Godot](../../port/uw2/CR37/README.md) for all eight CR37 apparitions.
+
 The collection has 55 smooth models in 37 entries. Each entry groups the characters that share one voxel animation. Named characters have individual models even when they share a sprite in the game.
 
 Choose a smooth model below to download it and open it in Blender. Extract files ending in `.gz` or `.xz` first. These use lossless compression to keep files under the repository's 15 MiB limit. The [manifest](manifest.json) lists each model's animation names and companion files.
