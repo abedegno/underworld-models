@@ -19,4 +19,4 @@ The command expands each motion.vox.gz into motion.vox and builds a local colour
 
 Bash and slash share the cut on DOS frames 54–59. Only item 110 has the crossbow. For the sword-only rigs, unused stab and secondary slots hold a thrust for compatibility. Models do not change combat selection. Ethereal Iolo’s eyes and outline use the Godot shaders.
 
-The sleeve meshes on both Iolos intersect the body during idle and walking. Upper sleeve contact also occurs around the shoulders in combat and on Dorstag in guard. Fine mail and fingers lose definition at game resolution.
+The revised sleeves on both Iolos and Dorstag passed sampled clearance checks in idle, walking, guard, cut and crossbow poses. Tests exclude the shoulder attachment and fall. Fine mail and fingers lose definition at game resolution.
