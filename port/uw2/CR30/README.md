@@ -20,3 +20,16 @@ The command expands each motion.vox.gz into motion.vox and builds a local colour
 Bash and slash share the cut on DOS frames 54–59. Only item 110 has the crossbow. For the sword-only rigs, unused stab and secondary slots hold a thrust for compatibility. Models do not change combat selection. Ethereal Iolo’s eyes and outline use the Godot shaders.
 
 The revised sleeves on both Iolos and Dorstag passed sampled clearance checks in idle, walking, guard, cut and crossbow poses. Tests exclude the shoulder attachment and fall. Fine mail and fingers lose definition at game resolution.
+
+## Shared guards and warriors
+
+The orange and green folders share the guard rig and a two-handed sword cut. The cloth and trim follow the two DOS palettes. The same setup command expands both variants. The renderer selects them only for these combinations of game level, item, palette and identity.
+
+| Folder | Level | Item | Palette | Identity | Placed |
+| --- | ---: | ---: | ---: | --- | ---: |
+| green | 1 | 121 | 0 | 129 | 3 |
+| orange | 17 | 108 | 2 | 40, 60 | 9 |
+| orange | 18 | 108 | 2 | 75 | 1 |
+| green | 57 | 121 | 0 | 0, 102, 106 | 17 |
+
+The eight named placements retain their own models. The counts exclude records stored off the map. Existing installations with only named models continue to use the original sprites for the shared fighters.
