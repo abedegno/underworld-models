@@ -1,5 +1,7 @@
 # UW2 fighters
 
+The same setup command also prepares the [CR31 fighters](../CR31/).
+
 Use UnderworldGodot’s feat/critter-models branch with the CR30 fighter renderer. Install tools/requirements.txt and run this from the models repository root.
 
     python3 tools/uw2_fighter_palette.py /path/to/UW2

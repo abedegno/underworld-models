@@ -803,6 +803,66 @@
     "uwvc": "voxels/CR27-zaria.uwvc.xz",
     "vox": "voxels/CR27-zaria.vox.xz"
   },
+  "CR31-julia": {
+    "smooth": {
+      "Julia": {
+        "file": "editable/CR31-julia.glb",
+        "animations": [
+          "attack_bash",
+          "attack_secondary",
+          "attack_slash",
+          "attack_stab",
+          "death",
+          "idle",
+          "idle_combat",
+          "walking"
+        ]
+      }
+    },
+    "status": "Combat review",
+    "uwvc": "voxels/CR31-julia.uwvc.xz",
+    "vox": "voxels/CR31-julia.vox.xz"
+  },
+  "CR31-mors-gotha": {
+    "smooth": {
+      "Mors Gotha": {
+        "file": "editable/CR31-mors-gotha.glb",
+        "animations": [
+          "attack_bash",
+          "attack_secondary",
+          "attack_slash",
+          "attack_stab",
+          "death",
+          "idle",
+          "idle_combat",
+          "walking"
+        ]
+      }
+    },
+    "status": "Combat review",
+    "uwvc": "voxels/CR31-mors-gotha.uwvc.xz",
+    "vox": "voxels/CR31-mors-gotha.vox.xz"
+  },
+  "CR31-syria": {
+    "smooth": {
+      "Syria": {
+        "file": "editable/CR31-syria.glb",
+        "animations": [
+          "attack_bash",
+          "attack_secondary",
+          "attack_slash",
+          "attack_stab",
+          "death",
+          "idle",
+          "idle_combat",
+          "walking"
+        ]
+      }
+    },
+    "status": "Combat review",
+    "uwvc": "voxels/CR31-syria.uwvc.xz",
+    "vox": "voxels/CR31-syria.vox.xz"
+  },
   "CR34": {
     "status": "Motion review",
     "smooth": {
