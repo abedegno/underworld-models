@@ -17,9 +17,9 @@ The command expands each motion.vox.gz into motion.vox and builds a local colour
 | Geoffrey | 133 | 121 | 0 | 1 |
 | Waking Iolo | 134 | 110 | 1 | 1 |
 
-Bash and slash share the cut on DOS frames 54–59. Only item 110 has the crossbow. For the sword-only rigs, unused stab and secondary slots hold a thrust for compatibility. Models do not change combat selection. Ethereal Iolo’s eyes and outline use the Godot shaders.
+Bash and slash share the cut on DOS frames 54–59. Only item 110 has the crossbow. For the sword-only rigs, the unused stab and secondary slots repeat the sword cut. Models do not change combat selection. Ethereal Iolo’s eyes and outline use the Godot shaders.
 
-The revised sleeves on both Iolos and Dorstag passed sampled clearance checks in idle, walking, guard, cut and crossbow poses. Tests exclude the shoulder attachment and fall. Fine mail and fingers lose definition at game resolution.
+All ten fighters passed 3,764 sampled clearance checks across idle, walking, guard, cut and applicable crossbow poses. The revised grips keep the angle between the forearm and the wrist-to-grip direction below 40 degrees at the sampled keys and midpoints. Tests exclude the shoulder attachment and fall. Fine mail and fingers lose definition at game resolution.
 
 ## Shared guards and warriors
 
