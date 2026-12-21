@@ -604,12 +604,18 @@
     "vox": "voxels/CR24.vox"
   },
   "CR25-british": {
-    "status": "Motion review",
+    "status": "Combat review",
     "smooth": {
       "Lord British": {
         "file": "editable/CR25-lord-british.glb",
         "animations": [
+          "attack_bash",
+          "attack_secondary",
+          "attack_slash",
+          "attack_stab",
+          "death",
           "idle",
+          "idle_combat",
           "walking"
         ]
       }
@@ -618,12 +624,18 @@
     "vox": "voxels/CR25-british.vox"
   },
   "CR25-thibris": {
-    "status": "Motion review",
+    "status": "Combat review",
     "smooth": {
       "Lord Thibris": {
         "file": "editable/CR25-lord-thibris.glb.gz",
         "animations": [
+          "attack_bash",
+          "attack_secondary",
+          "attack_slash",
+          "attack_stab",
+          "death",
           "idle",
+          "idle_combat",
           "walking"
         ]
       }
@@ -632,12 +644,18 @@
     "vox": "voxels/CR25-thibris.vox"
   },
   "CR25-umbria": {
-    "status": "Motion review",
+    "status": "Combat review",
     "smooth": {
       "Lord Umbria": {
         "file": "editable/CR25-lord-umbria.glb",
         "animations": [
+          "attack_bash",
+          "attack_secondary",
+          "attack_slash",
+          "attack_stab",
+          "death",
           "idle",
+          "idle_combat",
           "walking"
         ]
       }
@@ -646,12 +664,18 @@
     "vox": "voxels/CR25-umbria.vox"
   },
   "CR26-nelson": {
-    "status": "Motion review",
+    "status": "Combat review",
     "smooth": {
       "Nelson": {
         "file": "editable/CR26-nelson.glb",
         "animations": [
+          "attack_bash",
+          "attack_secondary",
+          "attack_slash",
+          "attack_stab",
+          "death",
           "idle",
+          "idle_combat",
           "walking"
         ]
       }
@@ -660,12 +684,18 @@
     "vox": "voxels/CR26-nelson.vox"
   },
   "CR26-nystul": {
-    "status": "Motion review",
+    "status": "Combat review",
     "smooth": {
       "Nystul": {
         "file": "editable/CR26-nystul.glb",
         "animations": [
+          "attack_bash",
+          "attack_secondary",
+          "attack_slash",
+          "attack_stab",
+          "death",
           "idle",
+          "idle_combat",
           "walking"
         ]
       }
@@ -674,14 +704,24 @@
     "vox": "voxels/CR26-nystul.vox"
   },
   "CR26-zoranthus": {
-    "status": "Static study",
+    "status": "Combat review",
     "smooth": {
       "Zoranthus": {
         "file": "editable/CR26-zoranthus.glb",
-        "animations": []
+        "animations": [
+          "attack_bash",
+          "attack_secondary",
+          "attack_slash",
+          "attack_stab",
+          "death",
+          "idle",
+          "idle_combat",
+          "walking"
+        ]
       }
     },
-    "uwvc": "voxels/CR26-zoranthus.uwvc"
+    "uwvc": "voxels/CR26-zoranthus.uwvc",
+    "vox": "voxels/CR26-zoranthus.vox"
   },
   "CR27-altara": {
     "smooth": {

@@ -34,12 +34,12 @@ These are development assets. Drafts often cover only a single loop. Review vers
 | CR22 | [earth golem](editable/CR22-earth-golem.glb), [ice golem](editable/CR22-ice-golem.glb), [metal golem](editable/CR22-metal-golem.glb) | 1 | [display](voxels/CR22.uwvc) · [port](voxels/CR22.vox) | Motion draft |
 | CR23 | [fire elemental](editable/CR23-fire-elemental.glb.gz) | 8 | [display](voxels/CR23.uwvc.xz) · [port](voxels/CR23.vox.xz) | Combat review |
 | CR24 | [reaper](editable/CR24-reaper.glb), [dire reaper](editable/CR24-dire-reaper.glb) | 1 | [display](voxels/CR24.uwvc) · [port](voxels/CR24.vox) | Motion draft |
-| CR25-british | [Lord British](editable/CR25-lord-british.glb) | 2 | [display](voxels/CR25-british.uwvc) · [port](voxels/CR25-british.vox) | Motion review |
-| CR25-thibris | [Lord Thibris](editable/CR25-lord-thibris.glb.gz) | 2 | [display](voxels/CR25-thibris.uwvc) · [port](voxels/CR25-thibris.vox) | Motion review |
-| CR25-umbria | [Lord Umbria](editable/CR25-lord-umbria.glb) | 2 | [display](voxels/CR25-umbria.uwvc) · [port](voxels/CR25-umbria.vox) | Motion review |
-| CR26-nelson | [Nelson](editable/CR26-nelson.glb) | 2 | [display](voxels/CR26-nelson.uwvc) · [port](voxels/CR26-nelson.vox) | Motion review |
-| CR26-nystul | [Nystul](editable/CR26-nystul.glb) | 2 | [display](voxels/CR26-nystul.uwvc) · [port](voxels/CR26-nystul.vox) | Motion review |
-| CR26-zoranthus | [Zoranthus](editable/CR26-zoranthus.glb) | 0 | [display](voxels/CR26-zoranthus.uwvc) | Static study |
+| CR25-british | [Lord British](editable/CR25-lord-british.glb) | 8 | [display](voxels/CR25-british.uwvc) · [port](voxels/CR25-british.vox) | Combat review |
+| CR25-thibris | [Lord Thibris](editable/CR25-lord-thibris.glb.gz) | 8 | [display](voxels/CR25-thibris.uwvc) · [port](voxels/CR25-thibris.vox) | Combat review |
+| CR25-umbria | [Lord Umbria](editable/CR25-lord-umbria.glb) | 8 | [display](voxels/CR25-umbria.uwvc) · [port](voxels/CR25-umbria.vox) | Combat review |
+| CR26-nelson | [Nelson](editable/CR26-nelson.glb) | 8 | [display](voxels/CR26-nelson.uwvc) · [port](voxels/CR26-nelson.vox) | Combat review |
+| CR26-nystul | [Nystul](editable/CR26-nystul.glb) | 8 | [display](voxels/CR26-nystul.uwvc) · [port](voxels/CR26-nystul.vox) | Combat review |
+| CR26-zoranthus | [Zoranthus](editable/CR26-zoranthus.glb) | 8 | [display](voxels/CR26-zoranthus.uwvc) · [port](voxels/CR26-zoranthus.vox) | Combat review |
 | CR27-zaria | [Zaria](editable/CR27-zaria.glb) | 8 | [display](voxels/CR27-zaria.uwvc.xz) · [port](voxels/CR27-zaria.vox.xz) | Combat review |
 | CR27-miranda | [Miranda](editable/CR27-miranda.glb) | 8 | [display](voxels/CR27-miranda.uwvc.xz) · [port](voxels/CR27-miranda.vox.xz) | Combat review |
 | CR27-altara | [Altara](editable/CR27-altara.glb) | 8 | [display](voxels/CR27-altara.uwvc.xz) · [port](voxels/CR27-altara.vox.xz) | Combat review |
