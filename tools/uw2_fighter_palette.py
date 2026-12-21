@@ -1,11 +1,14 @@
-"""Unpack fighter voxels and build the local CR30 RGB-to-palette index table from a UW2 installation."""
+"""Unpack fighter voxels and build the local CR30 and CR31 RGB-to-palette index table from a UW2 installation."""
 import argparse
 import gzip
+import lzma
+import shutil
 from pathlib import Path
 
 import numpy as np
 from scipy.spatial import cKDTree
 
+from uwmodels import uwvx
 from uwmodels.game import main_palette
 
 
@@ -15,6 +18,26 @@ def lookup(palette):
     rgb = np.column_stack((red, green, blue)) * 255 / 31
     indices = cKDTree(palette[1:249]).query(rgb)[1] + 1
     return indices.astype(np.uint8).tobytes()
+
+
+def install_cr31(repo, table):
+    """Use the gallery source files for the port to avoid another copy in Git."""
+    root = repo / "models/uw2"
+    for name, folder in (
+        ("julia", "135"), ("mors-gotha", "47"), ("syria", "168"),
+        ("guard", "149"), ("warrior", "warrior"),
+    ):
+        stem = "CR31-" + name
+        dest = repo / "port/uw2/CR31" / folder
+        dest.mkdir(parents=True, exist_ok=True)
+        data = lzma.decompress((root / "voxels" / (stem + ".vox.xz")).read_bytes())
+        model, _ = uwvx.parse(data)
+        if len(model.clips) != 8:
+            raise ValueError(f"Expected eight clips for {name}")
+        shutil.copyfile(root / "editable" / (stem + ".glb"), dest / "0-smooth.glb")
+        (dest / "motion.vox").write_bytes(data)
+        (dest / "colours.lut").write_bytes(table)
+        print(dest)
 
 
 if __name__ == "__main__":
@@ -32,3 +55,4 @@ if __name__ == "__main__":
         target = mesh.with_name("colours.lut")
         target.write_bytes(table)
         print(target)
+    install_cr31(root.parents[2], table)
