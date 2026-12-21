@@ -1,6 +1,6 @@
 # Ultima Underworld II · Creature models
 
-The collection has 58 smooth models in 40 entries. Each entry groups the characters that share one voxel animation. Named characters have individual models even when they share a sprite in the game.
+The collection has 60 smooth models in 42 entries. Each entry groups the characters that share one voxel animation. Named characters have individual models even when they share a sprite in the game.
 
 Choose a smooth model below to download it and open it in Blender. Extract files ending in `.gz` or `.xz` first. These use lossless compression to keep files under the repository's 15 MiB limit. The [manifest](manifest.json) lists each model's animation names and companion files.
 
@@ -47,13 +47,15 @@ These are development assets. Drafts often cover only a single loop. Review vers
 | CR31-julia | [Julia](editable/CR31-julia.glb) | 8 | [display](voxels/CR31-julia.uwvc.xz) · [port](voxels/CR31-julia.vox.xz) | Combat review |
 | CR31-mors-gotha | [Mors Gotha](editable/CR31-mors-gotha.glb) | 8 | [display](voxels/CR31-mors-gotha.uwvc.xz) · [port](voxels/CR31-mors-gotha.vox.xz) | Combat review |
 | CR31-syria | [Syria](editable/CR31-syria.glb) | 8 | [display](voxels/CR31-syria.uwvc.xz) · [port](voxels/CR31-syria.vox.xz) | Combat review |
+| CR31-guard | [Castle guard](editable/CR31-guard.glb) | 8 | [display](voxels/CR31-guard.uwvc.xz) · [port](voxels/CR31-guard.vox.xz) | Combat review |
+| CR31-warrior | [Level 57 warrior](editable/CR31-warrior.glb) | 8 | [display](voxels/CR31-warrior.uwvc.xz) · [port](voxels/CR31-warrior.vox.xz) | Combat review |
 | CR34 | [stickman](editable/CR34-stickman.glb) | 2 | [display](voxels/CR34.uwvc) · [port](voxels/CR34.vox) | Motion review |
 | CR35 | [gazer](editable/CR35-gazer.glb) | 2 | [display](voxels/CR35.uwvc) · [port](voxels/CR35.vox) | Motion review |
 | CR36-lethe | [Lethe](editable/CR36-lethe.glb) | 8 | [display](voxels/CR36-lethe.uwvc) · [port](voxels/CR36-lethe.vox) | Motion review |
 | CR37-0 | [Unnamed 0](editable/CR37-0-unnamed-0.glb) | 2 | [display](voxels/CR37-0.uwvc) · [port](voxels/CR37-0.vox) | Motion review |
 | CR37-1 | [Unnamed 1](editable/CR37-1-unnamed-1.glb) | 2 | [display](voxels/CR37-1.uwvc) · [port](voxels/CR37-1.vox) | Motion review |
 
-See the [CR31 setup guide](../../port/uw2/CR31/) for Julia, Mors Gotha and Syria in Godot.
+See the [CR31 setup guide](../../port/uw2/CR31/) for Julia, Mors Gotha, Syria, the castle guards and the level 57 warriors in Godot.
 
 ## Lethe in Godot
 

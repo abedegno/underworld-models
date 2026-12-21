@@ -863,6 +863,46 @@
     "uwvc": "voxels/CR31-syria.uwvc.xz",
     "vox": "voxels/CR31-syria.vox.xz"
   },
+  "CR31-guard": {
+    "smooth": {
+      "Castle guard": {
+        "file": "editable/CR31-guard.glb",
+        "animations": [
+          "attack_bash",
+          "attack_secondary",
+          "attack_slash",
+          "attack_stab",
+          "death",
+          "idle",
+          "idle_combat",
+          "walking"
+        ]
+      }
+    },
+    "status": "Combat review",
+    "uwvc": "voxels/CR31-guard.uwvc.xz",
+    "vox": "voxels/CR31-guard.vox.xz"
+  },
+  "CR31-warrior": {
+    "smooth": {
+      "Level 57 warrior": {
+        "file": "editable/CR31-warrior.glb",
+        "animations": [
+          "attack_bash",
+          "attack_secondary",
+          "attack_slash",
+          "attack_stab",
+          "death",
+          "idle",
+          "idle_combat",
+          "walking"
+        ]
+      }
+    },
+    "status": "Combat review",
+    "uwvc": "voxels/CR31-warrior.uwvc.xz",
+    "vox": "voxels/CR31-warrior.vox.xz"
+  },
   "CR34": {
     "status": "Motion review",
     "smooth": {

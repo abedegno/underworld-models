@@ -23,9 +23,12 @@ def lookup(palette):
 def install_cr31(repo, table):
     """Use the gallery source files for the port to avoid another copy in Git."""
     root = repo / "models/uw2"
-    for name, npc in (("julia", 135), ("mors-gotha", 47), ("syria", 168)):
+    for name, folder in (
+        ("julia", "135"), ("mors-gotha", "47"), ("syria", "168"),
+        ("guard", "149"), ("warrior", "warrior"),
+    ):
         stem = "CR31-" + name
-        dest = repo / "port/uw2/CR31" / str(npc)
+        dest = repo / "port/uw2/CR31" / folder
         dest.mkdir(parents=True, exist_ok=True)
         data = lzma.decompress((root / "voxels" / (stem + ".vox.xz")).read_bytes())
         model, _ = uwvx.parse(data)
