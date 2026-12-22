@@ -1063,6 +1063,66 @@
     "uwvc": "voxels/CR32-bishay.uwvc.xz",
     "vox": "voxels/CR32-bishay.vox.xz"
   },
+  "CR32-bishop": {
+    "smooth": {
+      "Bishop": {
+        "file": "editable/CR32-bishop.glb",
+        "animations": [
+          "attack_bash",
+          "attack_secondary",
+          "attack_slash",
+          "attack_stab",
+          "death",
+          "idle",
+          "idle_combat",
+          "walking"
+        ]
+      }
+    },
+    "status": "Combat review",
+    "uwvc": "voxels/CR32-bishop.uwvc.xz",
+    "vox": "voxels/CR32-bishop.vox.xz"
+  },
+  "CR32-marcus": {
+    "smooth": {
+      "Marcus": {
+        "file": "editable/CR32-marcus.glb",
+        "animations": [
+          "attack_bash",
+          "attack_secondary",
+          "attack_slash",
+          "attack_stab",
+          "death",
+          "idle",
+          "idle_combat",
+          "walking"
+        ]
+      }
+    },
+    "status": "Combat review",
+    "uwvc": "voxels/CR32-marcus.uwvc.xz",
+    "vox": "voxels/CR32-marcus.vox.xz"
+  },
+  "CR32-felix": {
+    "smooth": {
+      "Felix": {
+        "file": "editable/CR32-felix.glb",
+        "animations": [
+          "attack_bash",
+          "attack_secondary",
+          "attack_slash",
+          "attack_stab",
+          "death",
+          "idle",
+          "idle_combat",
+          "walking"
+        ]
+      }
+    },
+    "status": "Combat review",
+    "uwvc": "voxels/CR32-felix.uwvc.xz",
+    "vox": "voxels/CR32-felix.vox.xz"
+  },
   "CR34": {
     "status": "Motion review",
     "smooth": {
