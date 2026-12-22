@@ -65,5 +65,5 @@ if __name__ == "__main__":
     install_fighters(root.parents[2], navy, "CR32", (
         ("bishop", "6"), ("marcus", "7"), ("felix", "8"),
         ("ogri", "43"), ("chirl", "52"), ("aron", "56"), ("bishay", "57"),
-        ("krilner", "100"),
+        ("krilner", "100"), ("ochre", "ochre"),
     ))

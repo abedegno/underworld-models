@@ -1143,6 +1143,26 @@
     "uwvc": "voxels/CR32-krilner.uwvc.xz",
     "vox": "voxels/CR32-krilner.vox.xz"
   },
+  "CR32-ochre": {
+    "smooth": {
+      "Pit fighter": {
+        "file": "editable/CR32-ochre.glb",
+        "animations": [
+          "attack_bash",
+          "attack_secondary",
+          "attack_slash",
+          "attack_stab",
+          "death",
+          "idle",
+          "idle_combat",
+          "walking"
+        ]
+      }
+    },
+    "status": "Combat review",
+    "uwvc": "voxels/CR32-ochre.uwvc.xz",
+    "vox": "voxels/CR32-ochre.vox.xz"
+  },
   "CR34": {
     "status": "Motion review",
     "smooth": {
