@@ -66,4 +66,5 @@ if __name__ == "__main__":
         ("bishop", "6"), ("marcus", "7"), ("felix", "8"),
         ("ogri", "43"), ("chirl", "52"), ("aron", "56"), ("bishay", "57"),
         ("krilner", "100"), ("ochre", "ochre"),
+        ("mokpo", "72"), ("mokpo-ethereal", "80"),
     ))

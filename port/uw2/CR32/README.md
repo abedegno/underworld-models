@@ -26,4 +26,13 @@ Use the shared `ochre` folder only for these three fighter records. Match the ob
 
 The three melee slots share the DOS overhand punch. The secondary action uses guard. Feridwyn uses an olive cloth adjustment for the in-game voxel palette.
 
-For the characters on levels 12, 16, 17, 57 and 69, the installer maps palette index 11 to 237 to keep dark trousers from showing orange pixels in the compatibility renderer.
+For the characters on levels 12, 16, 17, 26, 57 and 69, the installer maps palette index 11 to 237 to keep dark trousers from showing orange pixels in the compatibility renderer.
+
+## Mokpo
+
+| Form | Identity | Level | Object | Item | Palette | CHARHEAD slot |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Waking | 72 | 26 | 252 | 114 | 1 | 71 |
+| Ethereal | 80 | 69 | 254 | 91 | 2 | 79 |
+
+Both forms use the same rig and motion. The game renderer supplies the Ethereal outline and eye lights. The standalone gallery shows the base materials. Stars belong to the Void background.
