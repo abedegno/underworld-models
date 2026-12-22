@@ -1,6 +1,6 @@
 # Ultima Underworld II · Creature models
 
-The collection has 68 smooth models in 50 entries. Each entry groups the characters that share one voxel animation. Named characters have individual models even when they share a sprite in the game.
+The collection has 71 smooth models in 53 entries. Each entry groups the characters that share one voxel animation. Named characters have individual models even when they share a sprite in the game.
 
 Choose a smooth model below to download it and open it in Blender. Extract files ending in `.gz` or `.xz` first. These use lossless compression to keep files under the repository's 15 MiB limit. The [manifest](manifest.json) lists each model's animation names and companion files.
 
@@ -57,6 +57,9 @@ These are development assets. Drafts often cover only a single loop. Review vers
 | CR32-chirl | [Chirl](editable/CR32-chirl.glb) | 8 | [display](voxels/CR32-chirl.uwvc.xz) · [port](voxels/CR32-chirl.vox.xz) | Combat review |
 | CR32-aron | [Aron](editable/CR32-aron.glb) | 8 | [display](voxels/CR32-aron.uwvc.xz) · [port](voxels/CR32-aron.vox.xz) | Combat review |
 | CR32-bishay | [Bishay](editable/CR32-bishay.glb) | 8 | [display](voxels/CR32-bishay.uwvc.xz) · [port](voxels/CR32-bishay.vox.xz) | Combat review |
+| CR32-bishop | [Bishop](editable/CR32-bishop.glb) | 8 | [display](voxels/CR32-bishop.uwvc.xz) · [port](voxels/CR32-bishop.vox.xz) | Combat review |
+| CR32-marcus | [Marcus](editable/CR32-marcus.glb) | 8 | [display](voxels/CR32-marcus.uwvc.xz) · [port](voxels/CR32-marcus.vox.xz) | Combat review |
+| CR32-felix | [Felix](editable/CR32-felix.glb) | 8 | [display](voxels/CR32-felix.uwvc.xz) · [port](voxels/CR32-felix.vox.xz) | Combat review |
 | CR34 | [stickman](editable/CR34-stickman.glb) | 2 | [display](voxels/CR34.uwvc) · [port](voxels/CR34.vox) | Motion review |
 | CR35 | [gazer](editable/CR35-gazer.glb) | 2 | [display](voxels/CR35.uwvc) · [port](voxels/CR35.vox) | Motion review |
 | CR36-lethe | [Lethe](editable/CR36-lethe.glb) | 8 | [display](voxels/CR36-lethe.uwvc) · [port](voxels/CR36-lethe.vox) | Motion review |
