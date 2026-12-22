@@ -60,3 +60,8 @@ if __name__ == "__main__":
         ("patterson", "140"), ("charles", "131"),
         ("feridwyn", "143"), ("fissif", "128"),
     ))
+    # The compatibility renderer turns index 11 orange on the level 17 trousers.
+    navy = table.replace(bytes([11]), bytes([237]))
+    install_fighters(root.parents[2], navy, "CR32", (
+        ("ogri", "43"), ("chirl", "52"), ("aron", "56"), ("bishay", "57"),
+    ))

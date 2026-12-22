@@ -12,6 +12,8 @@ const identities = {
   "CR31-guard": [148, 0], "CR31-warrior": [null, 0],
   "CR32-patterson": [139, 0], "CR32-charles": [130, 0],
   "CR32-feridwyn": [142, 0], "CR32-fissif": [127, 0],
+  "CR32-ogri": [42, 0], "CR32-chirl": [51, 0],
+  "CR32-aron": [55, 0], "CR32-bishay": [56, 0],
   "CR36-lethe": [28, 0]
 };
 const word = (a, p) => a[p] | (a[p + 1] << 8);
