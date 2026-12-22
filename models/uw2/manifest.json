@@ -903,6 +903,166 @@
     "uwvc": "voxels/CR31-warrior.uwvc.xz",
     "vox": "voxels/CR31-warrior.vox.xz"
   },
+  "CR32-patterson": {
+    "smooth": {
+      "Patterson": {
+        "file": "editable/CR32-patterson.glb",
+        "animations": [
+          "attack_bash",
+          "attack_secondary",
+          "attack_slash",
+          "attack_stab",
+          "death",
+          "idle",
+          "idle_combat",
+          "walking"
+        ]
+      }
+    },
+    "status": "Combat review",
+    "uwvc": "voxels/CR32-patterson.uwvc.xz",
+    "vox": "voxels/CR32-patterson.vox.xz"
+  },
+  "CR32-charles": {
+    "smooth": {
+      "Charles": {
+        "file": "editable/CR32-charles.glb",
+        "animations": [
+          "attack_bash",
+          "attack_secondary",
+          "attack_slash",
+          "attack_stab",
+          "death",
+          "idle",
+          "idle_combat",
+          "walking"
+        ]
+      }
+    },
+    "status": "Combat review",
+    "uwvc": "voxels/CR32-charles.uwvc.xz",
+    "vox": "voxels/CR32-charles.vox.xz"
+  },
+  "CR32-feridwyn": {
+    "smooth": {
+      "Feridwyn": {
+        "file": "editable/CR32-feridwyn.glb",
+        "animations": [
+          "attack_bash",
+          "attack_secondary",
+          "attack_slash",
+          "attack_stab",
+          "death",
+          "idle",
+          "idle_combat",
+          "walking"
+        ]
+      }
+    },
+    "status": "Combat review",
+    "uwvc": "voxels/CR32-feridwyn.uwvc.xz",
+    "vox": "voxels/CR32-feridwyn.vox.xz"
+  },
+  "CR32-fissif": {
+    "smooth": {
+      "Fissif": {
+        "file": "editable/CR32-fissif.glb",
+        "animations": [
+          "attack_bash",
+          "attack_secondary",
+          "attack_slash",
+          "attack_stab",
+          "death",
+          "idle",
+          "idle_combat",
+          "walking"
+        ]
+      }
+    },
+    "status": "Combat review",
+    "uwvc": "voxels/CR32-fissif.uwvc.xz",
+    "vox": "voxels/CR32-fissif.vox.xz"
+  },
+  "CR32-ogri": {
+    "smooth": {
+      "Ogri": {
+        "file": "editable/CR32-ogri.glb",
+        "animations": [
+          "attack_bash",
+          "attack_secondary",
+          "attack_slash",
+          "attack_stab",
+          "death",
+          "idle",
+          "idle_combat",
+          "walking"
+        ]
+      }
+    },
+    "status": "Combat review",
+    "uwvc": "voxels/CR32-ogri.uwvc.xz",
+    "vox": "voxels/CR32-ogri.vox.xz"
+  },
+  "CR32-chirl": {
+    "smooth": {
+      "Chirl": {
+        "file": "editable/CR32-chirl.glb",
+        "animations": [
+          "attack_bash",
+          "attack_secondary",
+          "attack_slash",
+          "attack_stab",
+          "death",
+          "idle",
+          "idle_combat",
+          "walking"
+        ]
+      }
+    },
+    "status": "Combat review",
+    "uwvc": "voxels/CR32-chirl.uwvc.xz",
+    "vox": "voxels/CR32-chirl.vox.xz"
+  },
+  "CR32-aron": {
+    "smooth": {
+      "Aron": {
+        "file": "editable/CR32-aron.glb",
+        "animations": [
+          "attack_bash",
+          "attack_secondary",
+          "attack_slash",
+          "attack_stab",
+          "death",
+          "idle",
+          "idle_combat",
+          "walking"
+        ]
+      }
+    },
+    "status": "Combat review",
+    "uwvc": "voxels/CR32-aron.uwvc.xz",
+    "vox": "voxels/CR32-aron.vox.xz"
+  },
+  "CR32-bishay": {
+    "smooth": {
+      "Bishay": {
+        "file": "editable/CR32-bishay.glb",
+        "animations": [
+          "attack_bash",
+          "attack_secondary",
+          "attack_slash",
+          "attack_stab",
+          "death",
+          "idle",
+          "idle_combat",
+          "walking"
+        ]
+      }
+    },
+    "status": "Combat review",
+    "uwvc": "voxels/CR32-bishay.uwvc.xz",
+    "vox": "voxels/CR32-bishay.vox.xz"
+  },
   "CR34": {
     "status": "Motion review",
     "smooth": {
