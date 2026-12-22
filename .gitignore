@@ -2,6 +2,6 @@
 __pycache__/
 _site/
 .pytest_cache/
-/port/uw2/CR3[01]/*/colours.lut
-/port/uw2/CR3[01]/*/motion.vox
-/port/uw2/CR31/*/0-smooth.glb
+/port/uw2/CR3[012]/*/colours.lut
+/port/uw2/CR3[012]/*/motion.vox
+/port/uw2/CR3[12]/*/0-smooth.glb

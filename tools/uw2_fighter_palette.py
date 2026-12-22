@@ -1,4 +1,4 @@
-"""Unpack fighter voxels and build the local CR30 and CR31 RGB-to-palette index table from a UW2 installation."""
+"""Unpack fighter voxels and build the local CR30, CR31 and CR32 RGB-to-palette index table from a UW2 installation."""
 import argparse
 import gzip
 import lzma
@@ -20,15 +20,12 @@ def lookup(palette):
     return indices.astype(np.uint8).tobytes()
 
 
-def install_cr31(repo, table):
+def install_fighters(repo, table, body, fighters):
     """Use the gallery source files for the port to avoid another copy in Git."""
     root = repo / "models/uw2"
-    for name, folder in (
-        ("julia", "135"), ("mors-gotha", "47"), ("syria", "168"),
-        ("guard", "149"), ("warrior", "warrior"),
-    ):
-        stem = "CR31-" + name
-        dest = repo / "port/uw2/CR31" / folder
+    for name, folder in fighters:
+        stem = body + "-" + name
+        dest = repo / "port/uw2" / body / folder
         dest.mkdir(parents=True, exist_ok=True)
         data = lzma.decompress((root / "voxels" / (stem + ".vox.xz")).read_bytes())
         model, _ = uwvx.parse(data)
@@ -55,4 +52,11 @@ if __name__ == "__main__":
         target = mesh.with_name("colours.lut")
         target.write_bytes(table)
         print(target)
-    install_cr31(root.parents[2], table)
+    install_fighters(root.parents[2], table, "CR31", (
+        ("julia", "135"), ("mors-gotha", "47"), ("syria", "168"),
+        ("guard", "149"), ("warrior", "warrior"),
+    ))
+    install_fighters(root.parents[2], table, "CR32", (
+        ("patterson", "140"), ("charles", "131"),
+        ("feridwyn", "143"), ("fissif", "128"),
+    ))
