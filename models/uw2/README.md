@@ -1,6 +1,6 @@
 # Ultima Underworld II · Creature models
 
-The collection has 90 smooth models in 72 entries. Each entry groups the characters that share one voxel animation. Named characters have individual models even when they share a sprite in the game.
+The collection has 93 smooth models in 75 entries. Each entry groups the characters that share one voxel animation. Named characters have individual models even when they share a sprite in the game.
 
 Choose a smooth model below to download it and open it in Blender. Extract files ending in `.gz` or `.xz` first. These use lossless compression to keep files under the repository's 15 MiB limit. The [manifest](manifest.json) lists each model's animation names and companion files.
 
@@ -37,8 +37,11 @@ These are development assets. Drafts often cover only a single loop. Review vers
 | CR25-british | [Lord British](editable/CR25-lord-british.glb) | 8 | [display](voxels/CR25-british.uwvc) · [port](voxels/CR25-british.vox) | Combat review |
 | CR25-thibris | [Lord Thibris](editable/CR25-lord-thibris.glb.gz) | 8 | [display](voxels/CR25-thibris.uwvc) · [port](voxels/CR25-thibris.vox) | Combat review |
 | CR25-umbria | [Lord Umbria](editable/CR25-lord-umbria.glb) | 8 | [display](voxels/CR25-umbria.uwvc) · [port](voxels/CR25-umbria.vox) | Combat review |
+| CR26-elster | [Elster](editable/CR26-elster.glb) | 8 | [display](voxels/CR26-elster.uwvc.xz) · [port](voxels/CR26-elster.vox.xz) | Combat review |
 | CR26-nelson | [Nelson](editable/CR26-nelson.glb) | 8 | [display](voxels/CR26-nelson.uwvc) · [port](voxels/CR26-nelson.vox) | Combat review |
 | CR26-nystul | [Nystul](editable/CR26-nystul.glb) | 8 | [display](voxels/CR26-nystul.uwvc) · [port](voxels/CR26-nystul.vox) | Combat review |
+| CR26-prinx | [Prinx](editable/CR26-prinx.glb) | 8 | [display](voxels/CR26-prinx.uwvc.xz) · [port](voxels/CR26-prinx.vox.xz) | Combat review |
+| CR26-zogith | [Zogith](editable/CR26-zogith.glb) | 8 | [display](voxels/CR26-zogith.uwvc.xz) · [port](voxels/CR26-zogith.vox.xz) | Combat review |
 | CR26-zoranthus | [Zoranthus](editable/CR26-zoranthus.glb) | 8 | [display](voxels/CR26-zoranthus.uwvc) · [port](voxels/CR26-zoranthus.vox) | Combat review |
 | CR27-zaria | [Zaria](editable/CR27-zaria.glb) | 8 | [display](voxels/CR27-zaria.uwvc.xz) · [port](voxels/CR27-zaria.vox.xz) | Combat review |
 | CR27-miranda | [Miranda](editable/CR27-miranda.glb) | 8 | [display](voxels/CR27-miranda.uwvc.xz) · [port](voxels/CR27-miranda.vox.xz) | Combat review |
