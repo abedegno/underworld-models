@@ -1,6 +1,6 @@
 # Ultima Underworld II · Creature models
 
-The collection has 80 smooth models in 62 entries. Each entry groups the characters that share one voxel animation. Named characters have individual models even when they share a sprite in the game.
+The collection has 90 smooth models in 72 entries. Each entry groups the characters that share one voxel animation. Named characters have individual models even when they share a sprite in the game.
 
 Choose a smooth model below to download it and open it in Blender. Extract files ending in `.gz` or `.xz` first. These use lossless compression to keep files under the repository's 15 MiB limit. The [manifest](manifest.json) lists each model's animation names and companion files.
 
@@ -44,6 +44,16 @@ These are development assets. Drafts often cover only a single loop. Review vers
 | CR27-miranda | [Miranda](editable/CR27-miranda.glb) | 8 | [display](voxels/CR27-miranda.uwvc.xz) · [port](voxels/CR27-miranda.vox.xz) | Combat review |
 | CR27-altara | [Altara](editable/CR27-altara.glb) | 8 | [display](voxels/CR27-altara.uwvc.xz) · [port](voxels/CR27-altara.vox.xz) | Combat review |
 | CR27-lady-tory | [Lady Tory](editable/CR27-lady-tory.glb) | 8 | [display](voxels/CR27-lady-tory.uwvc.xz) · [port](voxels/CR27-lady-tory.vox.xz) | Combat review |
+| CR30-lobar | [Lobar](editable/CR30-lobar.glb) | 8 | [display](voxels/CR30-lobar.uwvc.xz) · [port](voxels/CR30-lobar.vox.gz) | Combat review |
+| CR30-relk | [Relk](editable/CR30-relk.glb) | 8 | [display](voxels/CR30-relk.uwvc.xz) · [port](voxels/CR30-relk.vox.gz) | Combat review |
+| CR30-iolo-ethereal | [Iolo (Ethereal)](editable/CR30-iolo-ethereal.glb) | 8 | [display](voxels/CR30-iolo-ethereal.uwvc.xz) · [port](voxels/CR30-iolo-ethereal.vox.gz) | Combat review |
+| CR30-dorstag | [Dorstag](editable/CR30-dorstag.glb) | 8 | [display](voxels/CR30-dorstag.uwvc.xz) · [port](voxels/CR30-dorstag.vox.gz) | Combat review |
+| CR30-jospur | [Jospur](editable/CR30-jospur.glb) | 8 | [display](voxels/CR30-jospur.uwvc.xz) · [port](voxels/CR30-jospur.vox.gz) | Combat review |
+| CR30-dupre | [Dupre](editable/CR30-dupre.glb) | 8 | [display](voxels/CR30-dupre.uwvc.xz) · [port](voxels/CR30-dupre.vox.gz) | Combat review |
+| CR30-geoffrey | [Geoffrey](editable/CR30-geoffrey.glb) | 8 | [display](voxels/CR30-geoffrey.uwvc.xz) · [port](voxels/CR30-geoffrey.vox.gz) | Combat review |
+| CR30-iolo | [Iolo](editable/CR30-iolo.glb) | 8 | [display](voxels/CR30-iolo.uwvc.xz) · [port](voxels/CR30-iolo.vox.gz) | Combat review |
+| CR30-green-guard | [Green guard](editable/CR30-green-guard.glb) | 8 | [display](voxels/CR30-green-guard.uwvc.xz) · [port](voxels/CR30-green-guard.vox.gz) | Combat review |
+| CR30-orange-guard | [Orange guard](editable/CR30-orange-guard.glb) | 8 | [display](voxels/CR30-orange-guard.uwvc.xz) · [port](voxels/CR30-orange-guard.vox.gz) | Combat review |
 | CR31-julia | [Julia](editable/CR31-julia.glb) | 8 | [display](voxels/CR31-julia.uwvc.xz) · [port](voxels/CR31-julia.vox.xz) | Combat review |
 | CR31-mors-gotha | [Mors Gotha](editable/CR31-mors-gotha.glb) | 8 | [display](voxels/CR31-mors-gotha.uwvc.xz) · [port](voxels/CR31-mors-gotha.vox.xz) | Combat review |
 | CR31-syria | [Syria](editable/CR31-syria.glb) | 8 | [display](voxels/CR31-syria.uwvc.xz) · [port](voxels/CR31-syria.vox.xz) | Combat review |

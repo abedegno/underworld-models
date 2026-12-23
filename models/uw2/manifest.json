@@ -803,6 +803,206 @@
     "uwvc": "voxels/CR27-zaria.uwvc.xz",
     "vox": "voxels/CR27-zaria.vox.xz"
   },
+  "CR30-lobar": {
+    "smooth": {
+      "Lobar": {
+        "file": "editable/CR30-lobar.glb",
+        "animations": [
+          "attack_bash",
+          "attack_secondary",
+          "attack_slash",
+          "attack_stab",
+          "death",
+          "idle",
+          "idle_combat",
+          "walking"
+        ]
+      }
+    },
+    "status": "Combat review",
+    "uwvc": "voxels/CR30-lobar.uwvc.xz",
+    "vox": "voxels/CR30-lobar.vox.gz"
+  },
+  "CR30-relk": {
+    "smooth": {
+      "Relk": {
+        "file": "editable/CR30-relk.glb",
+        "animations": [
+          "attack_bash",
+          "attack_secondary",
+          "attack_slash",
+          "attack_stab",
+          "death",
+          "idle",
+          "idle_combat",
+          "walking"
+        ]
+      }
+    },
+    "status": "Combat review",
+    "uwvc": "voxels/CR30-relk.uwvc.xz",
+    "vox": "voxels/CR30-relk.vox.gz"
+  },
+  "CR30-iolo-ethereal": {
+    "smooth": {
+      "Iolo (Ethereal)": {
+        "file": "editable/CR30-iolo-ethereal.glb",
+        "animations": [
+          "attack_bash",
+          "attack_secondary",
+          "attack_slash",
+          "attack_stab",
+          "death",
+          "idle",
+          "idle_combat",
+          "walking"
+        ]
+      }
+    },
+    "status": "Combat review",
+    "uwvc": "voxels/CR30-iolo-ethereal.uwvc.xz",
+    "vox": "voxels/CR30-iolo-ethereal.vox.gz"
+  },
+  "CR30-dorstag": {
+    "smooth": {
+      "Dorstag": {
+        "file": "editable/CR30-dorstag.glb",
+        "animations": [
+          "attack_bash",
+          "attack_secondary",
+          "attack_slash",
+          "attack_stab",
+          "death",
+          "idle",
+          "idle_combat",
+          "walking"
+        ]
+      }
+    },
+    "status": "Combat review",
+    "uwvc": "voxels/CR30-dorstag.uwvc.xz",
+    "vox": "voxels/CR30-dorstag.vox.gz"
+  },
+  "CR30-jospur": {
+    "smooth": {
+      "Jospur": {
+        "file": "editable/CR30-jospur.glb",
+        "animations": [
+          "attack_bash",
+          "attack_secondary",
+          "attack_slash",
+          "attack_stab",
+          "death",
+          "idle",
+          "idle_combat",
+          "walking"
+        ]
+      }
+    },
+    "status": "Combat review",
+    "uwvc": "voxels/CR30-jospur.uwvc.xz",
+    "vox": "voxels/CR30-jospur.vox.gz"
+  },
+  "CR30-dupre": {
+    "smooth": {
+      "Dupre": {
+        "file": "editable/CR30-dupre.glb",
+        "animations": [
+          "attack_bash",
+          "attack_secondary",
+          "attack_slash",
+          "attack_stab",
+          "death",
+          "idle",
+          "idle_combat",
+          "walking"
+        ]
+      }
+    },
+    "status": "Combat review",
+    "uwvc": "voxels/CR30-dupre.uwvc.xz",
+    "vox": "voxels/CR30-dupre.vox.gz"
+  },
+  "CR30-geoffrey": {
+    "smooth": {
+      "Geoffrey": {
+        "file": "editable/CR30-geoffrey.glb",
+        "animations": [
+          "attack_bash",
+          "attack_secondary",
+          "attack_slash",
+          "attack_stab",
+          "death",
+          "idle",
+          "idle_combat",
+          "walking"
+        ]
+      }
+    },
+    "status": "Combat review",
+    "uwvc": "voxels/CR30-geoffrey.uwvc.xz",
+    "vox": "voxels/CR30-geoffrey.vox.gz"
+  },
+  "CR30-iolo": {
+    "smooth": {
+      "Iolo": {
+        "file": "editable/CR30-iolo.glb",
+        "animations": [
+          "attack_bash",
+          "attack_secondary",
+          "attack_slash",
+          "attack_stab",
+          "death",
+          "idle",
+          "idle_combat",
+          "walking"
+        ]
+      }
+    },
+    "status": "Combat review",
+    "uwvc": "voxels/CR30-iolo.uwvc.xz",
+    "vox": "voxels/CR30-iolo.vox.gz"
+  },
+  "CR30-green-guard": {
+    "smooth": {
+      "Green guard": {
+        "file": "editable/CR30-green-guard.glb",
+        "animations": [
+          "attack_bash",
+          "attack_secondary",
+          "attack_slash",
+          "attack_stab",
+          "death",
+          "idle",
+          "idle_combat",
+          "walking"
+        ]
+      }
+    },
+    "status": "Combat review",
+    "uwvc": "voxels/CR30-green-guard.uwvc.xz",
+    "vox": "voxels/CR30-green-guard.vox.gz"
+  },
+  "CR30-orange-guard": {
+    "smooth": {
+      "Orange guard": {
+        "file": "editable/CR30-orange-guard.glb",
+        "animations": [
+          "attack_bash",
+          "attack_secondary",
+          "attack_slash",
+          "attack_stab",
+          "death",
+          "idle",
+          "idle_combat",
+          "walking"
+        ]
+      }
+    },
+    "status": "Combat review",
+    "uwvc": "voxels/CR30-orange-guard.uwvc.xz",
+    "vox": "voxels/CR30-orange-guard.vox.gz"
+  },
   "CR31-julia": {
     "smooth": {
       "Julia": {
