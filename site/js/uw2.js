@@ -8,6 +8,10 @@ const identities = {
   "CR26-nelson": [138, 0], "CR26-nystul": [129, 1], "CR26-zoranthus": [95, 1],
   "CR27-zaria": [97, 0], "CR27-miranda": [135, 1],
   "CR27-altara": [44, 2], "CR27-lady-tory": [140, 2],
+  "CR30-lobar": [40, 0], "CR30-jospur": [102, 0], "CR30-geoffrey": [132, 0],
+  "CR30-iolo": [133, 1], "CR30-iolo-ethereal": [83, 1],
+  "CR30-dorstag": [98, 1], "CR30-dupre": [131, 1], "CR30-relk": [48, 2],
+  "CR30-green-guard": [null, 0], "CR30-orange-guard": [null, 2],
   "CR31-julia": [134, 0], "CR31-mors-gotha": [46, 1], "CR31-syria": [167, 1],
   "CR31-guard": [148, 0], "CR31-warrior": [null, 0],
   "CR32-patterson": [139, 0], "CR32-charles": [130, 0],
@@ -144,9 +148,18 @@ export function comparison(model, files) {
       ctx.imageSmoothingEnabled = false;
       ctx.drawImage(frame.image, Math.round((w-width*scale)/2)+(left-frame.x)*scale,
         Math.round((h-height*scale)/2)+(top-frame.y)*scale, frame.w*scale, frame.h*scale);
-      return "(" + VIEWS[view].replace("_", " ") + fallback + ")";
+      return viewLabel(model.id, view, clip, fallback);
     }
   };
+}
+
+export function viewLabel(id, view, clip, fallback = "") {
+  // In all three forward views the DOS table reuses frames 60–65 across
+  // CR30 palettes. Only item 110 (palette 1) has the crossbow in game.
+  if (!fallback && id.startsWith("CR30-") && identities[id]?.[1] !== 1 &&
+      view >= 3 && view <= 5 && (clip === "attack_stab" || clip === "attack_secondary"))
+    fallback = " · DOS crossbow / model sword";
+  return "(" + VIEWS[view].replace("_", " ") + fallback + ")";
 }
 
 function database(value) {

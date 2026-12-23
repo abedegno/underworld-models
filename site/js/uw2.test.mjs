@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { portraitFrame } from "./uw2.js";
+import { portraitFrame, viewLabel } from "./uw2.js";
 
 test("an empty portrait cannot borrow its neighbour's image", () => {
   const heads = Uint8Array.of(99, 1,2,0, 15,0,0,0, 15,0,0,0, 21,0,0,0, 4,1,1,1,0,42).subarray(1);
@@ -9,4 +9,18 @@ test("an empty portrait cannot borrow its neighbour's image", () => {
   assert.equal(portraitFrame(heads, 2), undefined);
   assert.equal(portraitFrame(heads.subarray(0, 20), 1), undefined);
   assert.equal(portraitFrame(undefined, 1), undefined);
+});
+
+test("CR30 labels shared crossbow frames only on sword-only models", () => {
+  for (const clip of ["attack_stab", "attack_secondary"]) {
+    for (const view of [3, 4, 5]) {
+      for (const id of ["geoffrey", "lobar", "relk", "jospur", "green-guard", "orange-guard"])
+        assert.match(viewLabel("CR30-" + id, view, clip), /DOS crossbow/);
+      for (const id of ["dupre", "iolo", "iolo-ethereal", "dorstag"])
+        assert.doesNotMatch(viewLabel("CR30-" + id, view, clip), /DOS crossbow/);
+    }
+  }
+  assert.equal(viewLabel("CR30-geoffrey", 4, "attack_bash"), "(front)");
+  assert.equal(viewLabel("CR30-relk", 2, "attack_stab"), "(right)");
+  assert.equal(viewLabel("CR31-julia", 4, "attack_stab"), "(front)");
 });
