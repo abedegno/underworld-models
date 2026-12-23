@@ -1,4 +1,4 @@
-"""Unpack fighter voxels and build the local CR30–CR33 RGB-to-palette index table from a UW2 installation."""
+"""Unpack CR26 and CR30–CR33 voxels and build the local RGB-to-palette index table from a UW2 installation."""
 import argparse
 import gzip
 import lzma
@@ -27,7 +27,9 @@ def install_fighters(repo, table, body, fighters):
         stem = body + "-" + name
         dest = repo / "port/uw2" / body / folder
         dest.mkdir(parents=True, exist_ok=True)
-        data = lzma.decompress((root / "voxels" / (stem + ".vox.xz")).read_bytes())
+        source = root / "voxels" / (stem + ".vox")
+        packed = source.with_suffix(".vox.xz")
+        data = lzma.decompress(packed.read_bytes()) if packed.exists() else source.read_bytes()
         model, _ = uwvx.parse(data)
         if len(model.clips) != 8:
             raise ValueError(f"Expected eight clips for {name}")
@@ -52,6 +54,10 @@ if __name__ == "__main__":
         target = mesh.with_name("colours.lut")
         target.write_bytes(table)
         print(target)
+    install_fighters(root.parents[2], table, "CR26", (
+        ("praecor-loth", "32"), ("prinx", "81"), ("elster", "88"), ("zoranthus", "96"),
+        ("zogith", "97"), ("merzan", "105"), ("nystul", "130"), ("nelson", "139"),
+    ))
     install_fighters(root.parents[2], table, "CR31", (
         ("julia", "135"), ("mors-gotha", "47"), ("syria", "168"),
         ("guard", "149"), ("warrior", "warrior"),

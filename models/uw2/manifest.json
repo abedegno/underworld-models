@@ -683,6 +683,26 @@
     "uwvc": "voxels/CR26-elster.uwvc.xz",
     "vox": "voxels/CR26-elster.vox.xz"
   },
+  "CR26-merzan": {
+    "status": "Combat review",
+    "smooth": {
+      "Merzan": {
+        "file": "editable/CR26-merzan.glb",
+        "animations": [
+          "attack_bash",
+          "attack_secondary",
+          "attack_slash",
+          "attack_stab",
+          "death",
+          "idle",
+          "idle_combat",
+          "walking"
+        ]
+      }
+    },
+    "uwvc": "voxels/CR26-merzan.uwvc.xz",
+    "vox": "voxels/CR26-merzan.vox.xz"
+  },
   "CR26-nelson": {
     "status": "Combat review",
     "smooth": {
@@ -722,6 +742,26 @@
     },
     "uwvc": "voxels/CR26-nystul.uwvc",
     "vox": "voxels/CR26-nystul.vox"
+  },
+  "CR26-praecor-loth": {
+    "status": "Combat review",
+    "smooth": {
+      "Praecor Loth": {
+        "file": "editable/CR26-praecor-loth.glb",
+        "animations": [
+          "attack_bash",
+          "attack_secondary",
+          "attack_slash",
+          "attack_stab",
+          "death",
+          "idle",
+          "idle_combat",
+          "walking"
+        ]
+      }
+    },
+    "uwvc": "voxels/CR26-praecor-loth.uwvc.xz",
+    "vox": "voxels/CR26-praecor-loth.vox.xz"
   },
   "CR26-prinx": {
     "status": "Combat review",
