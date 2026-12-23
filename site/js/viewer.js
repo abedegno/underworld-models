@@ -43,6 +43,7 @@ if (m.kind === "uw2") {
 }
 
 const view = $("view");
+if (m.id === "CR26-praecor-loth") view.style.background = "radial-gradient(circle, #252534, #10111b)";
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -58,6 +59,25 @@ controls.enableDamping = true;
 
 let smooth = null, mixer = null, action = null, voxels = null, playing = true, showing = m.voxels ? "voxels" : "smooth", sprite = null;
 const clock = new THREE.Clock();
+
+// Write the nearest surface into the transparent canvas. Blending each
+// individual cube would make the interior of the voxel ghost opaque.
+function spectralMaterial(material) {
+  material.onBeforeCompile = shader => {
+    shader.fragmentShader = shader.fragmentShader.replace("#include <opaque_fragment>", `
+      #include <opaque_fragment>
+      if (diffuseColor.g > 0.2 && diffuseColor.g > 1.6 * max(diffuseColor.r, diffuseColor.b)) {
+        gl_FragColor = vec4(0.01, 0.98, 0.02, 1.0);
+      } else {
+        float light = dot(outgoingLight, vec3(0.30, 0.59, 0.11));
+        float rim = pow(1.0 - clamp(abs(dot(normal, normalize(vViewPosition))), 0.0, 1.0), 3.0);
+        gl_FragColor.rgb = vec3(0.085, 0.062, 0.15) + (light + 0.12 * rim) * vec3(1.0, 0.9, 1.28);
+        gl_FragColor.a = mix(0.48, 0.93, smoothstep(0.01, 0.29, light + 0.08 * rim));
+      }
+    `);
+  };
+  material.premultipliedAlpha = true;
+}
 
 function fail(text) {
   $("error").textContent = text;
@@ -94,6 +114,7 @@ class Voxels {
     this.group = new THREE.Group();
     this.box = new THREE.BoxGeometry(data.size, data.size, data.size);
     this.material = new THREE.MeshLambertMaterial();
+    if (m.id === "CR26-praecor-loth") spectralMaterial(this.material);
     this.meshes = new Map();   // "clip/frame" -> InstancedMesh, built when first shown
     this.colouring = 0;
     this.clip = [...data.clips.keys()][0];
@@ -166,6 +187,7 @@ async function loadSmooth() {
     smooth = gltf.scene;
     smooth.traverse(o => {
       if (o.isSkinnedMesh) o.frustumCulled = false;   // its bounds are those of the bind pose, not the clip's
+      if (m.id === "CR26-praecor-loth" && o.isMesh) spectralMaterial(o.material);
       if (m.kind !== "uw2" && o.isMesh && o.material.emissive) o.material.emissive.setRGB(0, 0, 0);   // a glow would wash the colours out to white
       if (m.kind !== "uw2" && o.isMesh && o.material.map) {
         o.material.map.magFilter = THREE.NearestFilter;   // keep the texture's pixels crisp, as the game's are

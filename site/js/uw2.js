@@ -5,6 +5,7 @@ const clips = ["idle", "walking", "idle_combat", "attack_bash", "attack_slash", 
 // Conversation head number and DOS palette for models sharing one body.
 const identities = {
   "CR25-british": [141, 0], "CR25-thibris": [49, 0], "CR25-umbria": [30, 1],
+  "CR26-merzan": [104, 1], "CR26-praecor-loth": [31, 2],
   "CR26-nelson": [138, 0], "CR26-nystul": [129, 1], "CR26-zoranthus": [95, 1],
   "CR26-elster": [87, 1], "CR26-prinx": [80, 1], "CR26-zogith": [96, 1],
   "CR27-zaria": [97, 0], "CR27-miranda": [135, 1],
