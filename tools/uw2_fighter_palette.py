@@ -1,4 +1,4 @@
-"""Unpack fighter voxels and build the local CR30, CR31 and CR32 RGB-to-palette index table from a UW2 installation."""
+"""Unpack fighter voxels and build the local CR30–CR33 RGB-to-palette index table from a UW2 installation."""
 import argparse
 import gzip
 import lzma
@@ -68,3 +68,14 @@ if __name__ == "__main__":
         ("krilner", "100"), ("ochre", "ochre"),
         ("mokpo", "72"), ("mokpo-ethereal", "80"),
     ))
+    install_fighters(root.parents[2], navy, "CR33", (
+        ("nell", "138"), ("nanna", "137"), ("mystell", "44"), ("mystell-ethereal", "82"),
+    ))
+    # Keep Kintara's dark blue tunic on the three tested navy shades.
+    kintara = bytearray(navy)
+    for blue in range(6, 32):
+        for green in range(6):
+            for red in range(6):
+                if blue >= max(red, green) + 3:
+                    kintara[blue * 1024 + green * 32 + red] = 238 if blue < 8 else 229 if blue < 10 else 225
+    install_fighters(root.parents[2], kintara, "CR33", (("kintara", "42"),))

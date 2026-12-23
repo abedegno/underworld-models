@@ -1,6 +1,6 @@
 # Ultima Underworld II · Creature models
 
-The collection has 75 smooth models in 57 entries. Each entry groups the characters that share one voxel animation. Named characters have individual models even when they share a sprite in the game.
+The collection has 80 smooth models in 62 entries. Each entry groups the characters that share one voxel animation. Named characters have individual models even when they share a sprite in the game.
 
 Choose a smooth model below to download it and open it in Blender. Extract files ending in `.gz` or `.xz` first. These use lossless compression to keep files under the repository's 15 MiB limit. The [manifest](manifest.json) lists each model's animation names and companion files.
 
@@ -64,6 +64,11 @@ These are development assets. Drafts often cover only a single loop. Review vers
 | CR32-ochre | [Pit fighter](editable/CR32-ochre.glb) | 8 | [display](voxels/CR32-ochre.uwvc.xz) · [port](voxels/CR32-ochre.vox.xz) | Combat review |
 | CR32-mokpo | [Mokpo](editable/CR32-mokpo.glb) | 8 | [display](voxels/CR32-mokpo.uwvc.xz) · [port](voxels/CR32-mokpo.vox.xz) | Combat review |
 | CR32-mokpo-ethereal | [Mokpo (Ethereal)](editable/CR32-mokpo-ethereal.glb) | 8 | [display](voxels/CR32-mokpo-ethereal.uwvc.xz) · [port](voxels/CR32-mokpo-ethereal.vox.xz) | Combat review |
+| CR33-nell | [Nell](editable/CR33-nell.glb) | 8 | [display](voxels/CR33-nell.uwvc.xz) · [port](voxels/CR33-nell.vox.xz) | Combat review |
+| CR33-nanna | [Nanna](editable/CR33-nanna.glb) | 8 | [display](voxels/CR33-nanna.uwvc.xz) · [port](voxels/CR33-nanna.vox.xz) | Combat review |
+| CR33-kintara | [Kintara](editable/CR33-kintara.glb) | 8 | [display](voxels/CR33-kintara.uwvc.xz) · [port](voxels/CR33-kintara.vox.xz) | Combat review |
+| CR33-mystell | [Mystell](editable/CR33-mystell.glb) | 8 | [display](voxels/CR33-mystell.uwvc.xz) · [port](voxels/CR33-mystell.vox.xz) | Combat review |
+| CR33-mystell-ethereal | [Mystell (Ethereal)](editable/CR33-mystell-ethereal.glb) | 8 | [display](voxels/CR33-mystell-ethereal.uwvc.xz) · [port](voxels/CR33-mystell-ethereal.vox.xz) | Combat review |
 | CR34 | [stickman](editable/CR34-stickman.glb) | 2 | [display](voxels/CR34.uwvc) · [port](voxels/CR34.vox) | Motion review |
 | CR35 | [gazer](editable/CR35-gazer.glb) | 2 | [display](voxels/CR35.uwvc) · [port](voxels/CR35.vox) | Motion review |
 | CR36-lethe | [Lethe](editable/CR36-lethe.glb) | 8 | [display](voxels/CR36-lethe.uwvc) · [port](voxels/CR36-lethe.vox) | Motion review |

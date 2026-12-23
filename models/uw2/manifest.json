@@ -1203,6 +1203,106 @@
     "uwvc": "voxels/CR32-mokpo-ethereal.uwvc.xz",
     "vox": "voxels/CR32-mokpo-ethereal.vox.xz"
   },
+  "CR33-nell": {
+    "smooth": {
+      "Nell": {
+        "file": "editable/CR33-nell.glb",
+        "animations": [
+          "attack_bash",
+          "attack_secondary",
+          "attack_slash",
+          "attack_stab",
+          "death",
+          "idle",
+          "idle_combat",
+          "walking"
+        ]
+      }
+    },
+    "status": "Combat review",
+    "uwvc": "voxels/CR33-nell.uwvc.xz",
+    "vox": "voxels/CR33-nell.vox.xz"
+  },
+  "CR33-nanna": {
+    "smooth": {
+      "Nanna": {
+        "file": "editable/CR33-nanna.glb",
+        "animations": [
+          "attack_bash",
+          "attack_secondary",
+          "attack_slash",
+          "attack_stab",
+          "death",
+          "idle",
+          "idle_combat",
+          "walking"
+        ]
+      }
+    },
+    "status": "Combat review",
+    "uwvc": "voxels/CR33-nanna.uwvc.xz",
+    "vox": "voxels/CR33-nanna.vox.xz"
+  },
+  "CR33-kintara": {
+    "smooth": {
+      "Kintara": {
+        "file": "editable/CR33-kintara.glb",
+        "animations": [
+          "attack_bash",
+          "attack_secondary",
+          "attack_slash",
+          "attack_stab",
+          "death",
+          "idle",
+          "idle_combat",
+          "walking"
+        ]
+      }
+    },
+    "status": "Combat review",
+    "uwvc": "voxels/CR33-kintara.uwvc.xz",
+    "vox": "voxels/CR33-kintara.vox.xz"
+  },
+  "CR33-mystell": {
+    "smooth": {
+      "Mystell": {
+        "file": "editable/CR33-mystell.glb",
+        "animations": [
+          "attack_bash",
+          "attack_secondary",
+          "attack_slash",
+          "attack_stab",
+          "death",
+          "idle",
+          "idle_combat",
+          "walking"
+        ]
+      }
+    },
+    "status": "Combat review",
+    "uwvc": "voxels/CR33-mystell.uwvc.xz",
+    "vox": "voxels/CR33-mystell.vox.xz"
+  },
+  "CR33-mystell-ethereal": {
+    "smooth": {
+      "Mystell (Ethereal)": {
+        "file": "editable/CR33-mystell-ethereal.glb",
+        "animations": [
+          "attack_bash",
+          "attack_secondary",
+          "attack_slash",
+          "attack_stab",
+          "death",
+          "idle",
+          "idle_combat",
+          "walking"
+        ]
+      }
+    },
+    "status": "Combat review",
+    "uwvc": "voxels/CR33-mystell-ethereal.uwvc.xz",
+    "vox": "voxels/CR33-mystell-ethereal.vox.xz"
+  },
   "CR34": {
     "status": "Motion review",
     "smooth": {
