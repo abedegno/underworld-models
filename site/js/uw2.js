@@ -6,6 +6,7 @@ const clips = ["idle", "walking", "idle_combat", "attack_bash", "attack_slash", 
 const identities = {
   "CR25-british": [141, 0], "CR25-thibris": [49, 0], "CR25-umbria": [30, 1],
   "CR26-nelson": [138, 0], "CR26-nystul": [129, 1], "CR26-zoranthus": [95, 1],
+  "CR26-elster": [87, 1], "CR26-prinx": [80, 1], "CR26-zogith": [96, 1],
   "CR27-zaria": [97, 0], "CR27-miranda": [135, 1],
   "CR27-altara": [44, 2], "CR27-lady-tory": [140, 2],
   "CR30-lobar": [40, 0], "CR30-jospur": [102, 0], "CR30-geoffrey": [132, 0],

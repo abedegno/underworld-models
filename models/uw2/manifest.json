@@ -663,6 +663,26 @@
     "uwvc": "voxels/CR25-umbria.uwvc",
     "vox": "voxels/CR25-umbria.vox"
   },
+  "CR26-elster": {
+    "status": "Combat review",
+    "smooth": {
+      "Elster": {
+        "file": "editable/CR26-elster.glb",
+        "animations": [
+          "attack_bash",
+          "attack_secondary",
+          "attack_slash",
+          "attack_stab",
+          "death",
+          "idle",
+          "idle_combat",
+          "walking"
+        ]
+      }
+    },
+    "uwvc": "voxels/CR26-elster.uwvc.xz",
+    "vox": "voxels/CR26-elster.vox.xz"
+  },
   "CR26-nelson": {
     "status": "Combat review",
     "smooth": {
@@ -702,6 +722,46 @@
     },
     "uwvc": "voxels/CR26-nystul.uwvc",
     "vox": "voxels/CR26-nystul.vox"
+  },
+  "CR26-prinx": {
+    "status": "Combat review",
+    "smooth": {
+      "Prinx": {
+        "file": "editable/CR26-prinx.glb",
+        "animations": [
+          "attack_bash",
+          "attack_secondary",
+          "attack_slash",
+          "attack_stab",
+          "death",
+          "idle",
+          "idle_combat",
+          "walking"
+        ]
+      }
+    },
+    "uwvc": "voxels/CR26-prinx.uwvc.xz",
+    "vox": "voxels/CR26-prinx.vox.xz"
+  },
+  "CR26-zogith": {
+    "status": "Combat review",
+    "smooth": {
+      "Zogith": {
+        "file": "editable/CR26-zogith.glb",
+        "animations": [
+          "attack_bash",
+          "attack_secondary",
+          "attack_slash",
+          "attack_stab",
+          "death",
+          "idle",
+          "idle_combat",
+          "walking"
+        ]
+      }
+    },
+    "uwvc": "voxels/CR26-zogith.uwvc.xz",
+    "vox": "voxels/CR26-zogith.vox.xz"
   },
   "CR26-zoranthus": {
     "status": "Combat review",
