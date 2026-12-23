@@ -15,6 +15,8 @@ const identities = {
   "CR32-ogri": [42, 0], "CR32-chirl": [51, 0],
   "CR32-aron": [55, 0], "CR32-bishay": [56, 0],
   "CR32-bishop": [5, 0], "CR32-marcus": [6, 0], "CR32-felix": [7, 0],
+  "CR32-krilner": [99, 0], "CR32-ochre": [48, 0, "GHED"],
+  "CR32-mokpo": [71, 1], "CR32-mokpo-ethereal": [79, 2],
   "CR36-lethe": [28, 0]
 };
 const word = (a, p) => a[p] | (a[p + 1] << 8);
@@ -73,10 +75,24 @@ function paint(frame, palette, transparent) {
   return canvas;
 }
 
+// Empty GR entries have the same offset as the next head.
+export function portraitFrame(heads, head) {
+  if (!heads || head === null || heads.length < 3 || head < 0 || head >= word(heads, 1)) return;
+  const tableEnd = 3 + 4 * (word(heads, 1) + 1);
+  if (tableEnd > heads.length) return;
+  const view = new DataView(heads.buffer, heads.byteOffset, heads.byteLength);
+  const p = view.getUint32(3 + head * 4, true);
+  const end = view.getUint32(7 + head * 4, true);
+  if (p < tableEnd || end > heads.length || p + 5 > end || heads[p] !== 4) return;
+  const w = heads[p+1], h = heads[p+2];
+  if (w && h && word(heads, p+3) === w*h && p + 5 + w*h === end)
+    return {w, h, pixels: heads.subarray(p+5, end)};
+}
+
 export function comparison(model, files) {
   const code = model.id.slice(0, 4), body = parseInt(code.slice(2), 8);
-  const [head, slot] = identities[model.id] ?? [null, {"CR05-liche": 1, "CR37-1": 1}[model.id] ?? model.slot];
-  const palette = files["DATA/PALS.DAT"], heads = files["DATA/CHARHEAD.GR"];
+  const [head, slot, archive = "CHARHEAD"] = identities[model.id] ?? [null, {"CR05-liche": 1, "CR37-1": 1}[model.id] ?? model.slot];
+  const palette = files["DATA/PALS.DAT"], heads = files[`DATA/${archive}.GR`];
   const anim = files["CRIT/CR.AN"], pages = files["CRIT/PG.MP"];
   const frames = [];
   for (let i = 0; i < 8; i++) {
@@ -90,13 +106,8 @@ export function comparison(model, files) {
     }
     if (frames.length !== last + 1) throw new Error("Invalid " + code + " frame table");
   }
-  let portrait;
-  if (head !== null && heads) {
-    const p = new DataView(heads.buffer).getUint32(3 + head * 4, true);
-    const w = heads[p+1], h = heads[p+2];
-    if (heads[p] === 4 && word(heads, p+3) === w*h)
-      portrait = paint({w, h, pixels: heads.subarray(p+5,p+5+w*h)}, palette, false);
-  }
+  const frame = portraitFrame(heads, head);
+  const portrait = frame && paint(frame, palette, false);
   function sequence(clip, view) {
     const k = clips.indexOf(clip);
     if (k < 0) return [];
@@ -167,7 +178,7 @@ export async function setupDOS(model, display) {
     try {
       for (const file of input.files) {
         const path = file.webkitRelativePath.toUpperCase().split("/").slice(-2).join("/");
-        if (/^(CRIT\/(CR[0-3][0-7]\.0[0-7]|CR\.AN|PG\.MP)|DATA\/(PALS\.DAT|CHARHEAD\.GR))$/.test(path))
+        if (/^(CRIT\/(CR[0-3][0-7]\.0[0-7]|CR\.AN|PG\.MP)|DATA\/(PALS\.DAT|CHARHEAD\.GR|GHED\.GR))$/.test(path))
           files[path] = new Uint8Array(await file.arrayBuffer());
       }
       if (!files["CRIT/CR.AN"] || !files["CRIT/PG.MP"] || !files["DATA/PALS.DAT"])

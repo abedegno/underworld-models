@@ -1123,6 +1123,86 @@
     "uwvc": "voxels/CR32-felix.uwvc.xz",
     "vox": "voxels/CR32-felix.vox.xz"
   },
+  "CR32-krilner": {
+    "smooth": {
+      "Krilner": {
+        "file": "editable/CR32-krilner.glb",
+        "animations": [
+          "attack_bash",
+          "attack_secondary",
+          "attack_slash",
+          "attack_stab",
+          "death",
+          "idle",
+          "idle_combat",
+          "walking"
+        ]
+      }
+    },
+    "status": "Combat review",
+    "uwvc": "voxels/CR32-krilner.uwvc.xz",
+    "vox": "voxels/CR32-krilner.vox.xz"
+  },
+  "CR32-ochre": {
+    "smooth": {
+      "Pit fighter": {
+        "file": "editable/CR32-ochre.glb",
+        "animations": [
+          "attack_bash",
+          "attack_secondary",
+          "attack_slash",
+          "attack_stab",
+          "death",
+          "idle",
+          "idle_combat",
+          "walking"
+        ]
+      }
+    },
+    "status": "Combat review",
+    "uwvc": "voxels/CR32-ochre.uwvc.xz",
+    "vox": "voxels/CR32-ochre.vox.xz"
+  },
+  "CR32-mokpo": {
+    "smooth": {
+      "Mokpo": {
+        "file": "editable/CR32-mokpo.glb",
+        "animations": [
+          "attack_bash",
+          "attack_secondary",
+          "attack_slash",
+          "attack_stab",
+          "death",
+          "idle",
+          "idle_combat",
+          "walking"
+        ]
+      }
+    },
+    "status": "Combat review",
+    "uwvc": "voxels/CR32-mokpo.uwvc.xz",
+    "vox": "voxels/CR32-mokpo.vox.xz"
+  },
+  "CR32-mokpo-ethereal": {
+    "smooth": {
+      "Mokpo (Ethereal)": {
+        "file": "editable/CR32-mokpo-ethereal.glb",
+        "animations": [
+          "attack_bash",
+          "attack_secondary",
+          "attack_slash",
+          "attack_stab",
+          "death",
+          "idle",
+          "idle_combat",
+          "walking"
+        ]
+      }
+    },
+    "status": "Combat review",
+    "uwvc": "voxels/CR32-mokpo-ethereal.uwvc.xz",
+    "vox": "voxels/CR32-mokpo-ethereal.vox.xz"
+  },
   "CR34": {
     "status": "Motion review",
     "smooth": {
