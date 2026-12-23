@@ -454,6 +454,126 @@
     "uwvc": "voxels/CR16.uwvc",
     "vox": "voxels/CR16.vox"
   },
+  "CR16-beatrice": {
+    "status": "Combat review",
+    "smooth": {
+      "Beatrice": {
+        "file": "editable/CR16-beatrice.glb.gz",
+        "animations": [
+          "attack_bash",
+          "attack_secondary",
+          "attack_slash",
+          "attack_stab",
+          "death",
+          "idle",
+          "idle_combat",
+          "walking"
+        ]
+      }
+    },
+    "uwvc": "voxels/CR16-beatrice.uwvc.xz",
+    "vox": "voxels/CR16-beatrice.vox.xz"
+  },
+  "CR16-helena": {
+    "status": "Combat review",
+    "smooth": {
+      "Helena": {
+        "file": "editable/CR16-helena.glb.gz",
+        "animations": [
+          "attack_bash",
+          "attack_secondary",
+          "attack_slash",
+          "attack_stab",
+          "death",
+          "idle",
+          "idle_combat",
+          "walking"
+        ]
+      }
+    },
+    "uwvc": "voxels/CR16-helena.uwvc.xz",
+    "vox": "voxels/CR16-helena.vox.xz"
+  },
+  "CR16-molloy": {
+    "status": "Combat review",
+    "smooth": {
+      "Molloy": {
+        "file": "editable/CR16-molloy.glb.gz",
+        "animations": [
+          "attack_bash",
+          "attack_secondary",
+          "attack_slash",
+          "attack_stab",
+          "death",
+          "idle",
+          "idle_combat",
+          "walking"
+        ]
+      }
+    },
+    "uwvc": "voxels/CR16-molloy.uwvc.xz",
+    "vox": "voxels/CR16-molloy.vox.xz"
+  },
+  "CR16-reef": {
+    "status": "Combat review",
+    "smooth": {
+      "Reef": {
+        "file": "editable/CR16-reef.glb.gz",
+        "animations": [
+          "attack_bash",
+          "attack_secondary",
+          "attack_slash",
+          "attack_stab",
+          "death",
+          "idle",
+          "idle_combat",
+          "walking"
+        ]
+      }
+    },
+    "uwvc": "voxels/CR16-reef.uwvc.xz",
+    "vox": "voxels/CR16-reef.vox.xz"
+  },
+  "CR16-silanus": {
+    "status": "Combat review",
+    "smooth": {
+      "Silanus": {
+        "file": "editable/CR16-silanus.glb.gz",
+        "animations": [
+          "attack_bash",
+          "attack_secondary",
+          "attack_slash",
+          "attack_stab",
+          "death",
+          "idle",
+          "idle_combat",
+          "walking"
+        ]
+      }
+    },
+    "uwvc": "voxels/CR16-silanus.uwvc.xz",
+    "vox": "voxels/CR16-silanus.vox.xz"
+  },
+  "CR16-trystero": {
+    "status": "Combat review",
+    "smooth": {
+      "Trystero": {
+        "file": "editable/CR16-trystero.glb.gz",
+        "animations": [
+          "attack_bash",
+          "attack_secondary",
+          "attack_slash",
+          "attack_stab",
+          "death",
+          "idle",
+          "idle_combat",
+          "walking"
+        ]
+      }
+    },
+    "uwvc": "voxels/CR16-trystero.uwvc.xz",
+    "vox": "voxels/CR16-trystero.vox.xz"
+  },
   "CR17": {
     "status": "Motion draft",
     "smooth": {

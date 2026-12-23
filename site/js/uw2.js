@@ -4,6 +4,8 @@ import { VIEWS, viewFor } from "./spritelogic.js";
 const clips = ["idle", "walking", "idle_combat", "attack_bash", "attack_slash", "attack_stab", "attack_secondary", "death"];
 // Conversation head number and DOS palette for models sharing one body.
 const identities = {
+  "CR16-molloy": [23, 0], "CR16-helena": [24, 1], "CR16-trystero": [25, 0],
+  "CR16-reef": [27, 1], "CR16-silanus": [33, 0], "CR16-beatrice": [72, 1],
   "CR25-british": [141, 0], "CR25-thibris": [49, 0], "CR25-umbria": [30, 1],
   "CR26-merzan": [104, 1], "CR26-praecor-loth": [31, 2],
   "CR26-nelson": [138, 0], "CR26-nystul": [129, 1], "CR26-zoranthus": [95, 1],
@@ -27,6 +29,10 @@ const identities = {
   "CR33-mystell": [43, 0], "CR33-mystell-ethereal": [81, 0],
   "CR36-lethe": [28, 0]
 };
+export function spriteIdentity(model) {
+  return identities[model.id] ?? [null, {"CR05-liche": 1, "CR37-1": 1}[model.id] ?? model.slot];
+}
+
 const word = (a, p) => a[p] | (a[p + 1] << 8);
 
 function decode(data, offset, slot) {
@@ -99,7 +105,7 @@ export function portraitFrame(heads, head) {
 
 export function comparison(model, files) {
   const code = model.id.slice(0, 4), body = parseInt(code.slice(2), 8);
-  const [head, slot, archive = "CHARHEAD"] = identities[model.id] ?? [null, {"CR05-liche": 1, "CR37-1": 1}[model.id] ?? model.slot];
+  const [head, slot, archive = "CHARHEAD"] = spriteIdentity(model);
   const palette = files["DATA/PALS.DAT"], heads = files[`DATA/${archive}.GR`];
   const anim = files["CRIT/CR.AN"], pages = files["CRIT/PG.MP"];
   const frames = [];

@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { portraitFrame, viewLabel } from "./uw2.js";
+import { portraitFrame, spriteIdentity, viewLabel } from "./uw2.js";
 
 test("an empty portrait cannot borrow its neighbour's image", () => {
   const heads = Uint8Array.of(99, 1,2,0, 15,0,0,0, 15,0,0,0, 21,0,0,0, 4,1,1,1,0,42).subarray(1);
@@ -23,4 +23,16 @@ test("CR30 labels shared crossbow frames only on sword-only models", () => {
   assert.equal(viewLabel("CR30-geoffrey", 4, "attack_bash"), "(front)");
   assert.equal(viewLabel("CR30-relk", 2, "attack_stab"), "(right)");
   assert.equal(viewLabel("CR31-julia", 4, "attack_stab"), "(front)");
+});
+
+test("CR16 named ghosts select their own portrait and DOS palette", () => {
+  for (const [name, head, palette] of [
+    ["molloy", 23, 0], ["helena", 24, 1], ["trystero", 25, 0],
+    ["reef", 27, 1], ["silanus", 33, 0], ["beatrice", 72, 1]
+  ]) {
+    assert.deepEqual(spriteIdentity({id: "CR16-" + name, slot: 0}), [head, palette]);
+  }
+  for (const slot of [0, 1, 2]) {
+    assert.deepEqual(spriteIdentity({id: "CR16", slot}), [null, slot]);
+  }
 });

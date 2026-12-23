@@ -1,4 +1,4 @@
-"""Unpack CR26 and CR30–CR33 voxels and build the local RGB-to-palette index table from a UW2 installation."""
+"""Unpack CR16, CR26 and CR30–CR33 voxels and build the local RGB-to-palette index table from a UW2 installation."""
 import argparse
 import gzip
 import lzma
@@ -33,7 +33,12 @@ def install_fighters(repo, table, body, fighters):
         model, _ = uwvx.parse(data)
         if len(model.clips) != 8:
             raise ValueError(f"Expected eight clips for {name}")
-        shutil.copyfile(root / "editable" / (stem + ".glb"), dest / "0-smooth.glb")
+        mesh = root / "editable" / (stem + ".glb")
+        if mesh.with_suffix(".glb.gz").exists():
+            with gzip.open(mesh.with_suffix(".glb.gz")) as src, (dest / "0-smooth.glb").open("wb") as out:
+                shutil.copyfileobj(src, out)
+        else:
+            shutil.copyfile(mesh, dest / "0-smooth.glb")
         (dest / "motion.vox").write_bytes(data)
         (dest / "colours.lut").write_bytes(table)
         print(dest)
@@ -54,6 +59,10 @@ if __name__ == "__main__":
         target = mesh.with_name("colours.lut")
         target.write_bytes(table)
         print(target)
+    install_fighters(root.parents[2], table, "CR16", (
+        ("molloy", "24"), ("helena", "25"), ("trystero", "26"),
+        ("reef", "28"), ("silanus", "34"), ("beatrice", "73"),
+    ))
     install_fighters(root.parents[2], table, "CR26", (
         ("praecor-loth", "32"), ("prinx", "81"), ("elster", "88"), ("zoranthus", "96"),
         ("zogith", "97"), ("merzan", "105"), ("nystul", "130"), ("nelson", "139"),
