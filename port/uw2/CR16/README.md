@@ -11,4 +11,4 @@ Run `python tools/uw2_fighter_palette.py /path/to/UW2` from the repository root.
 | Silanus | 34 | 51 | 238 | 85 | 0 | 33 |
 | Beatrice | 73 | 26 | 251 | 98 | 1 | 72 |
 
-The gallery and compatible game renderer apply the spectral colour at display time. The solid GLBs use high-quality JPEG textures for distribution and retain the three dissolve shapes. The stab and secondary slots repeat idle. The swipe uses the DOS front-left attack. Amber eye lights occupy voxel palette slot 31. Game integration requires the CR16 NPC bindings and ghost compositor, which live in the engine project.
+The gallery and compatible game renderer apply the spectral colour at display time. The solid GLBs retain the original lossless PNG textures and the three dissolve shapes. The stab and secondary slots repeat idle. The swipe uses the DOS front-left attack. Amber eye lights occupy voxel palette slot 31. Game integration requires the CR16 NPC bindings and ghost compositor, which live in the engine project.

@@ -5,6 +5,7 @@ from pathlib import Path
 
 import pytest
 
+from check_repo import MAX_BYTES
 from synth import AUX, PAL, TYPES, make_repo
 from uwmodels import export, thumbs
 
@@ -94,10 +95,10 @@ def test_scripts_pinned():
                 assert re.search(r"@\d+\.\d+\.\d+/", url), (page.name, url)
 
 
-def test_no_file_over_15mb_in_site(repo, tmp_path):
+def test_site_files_within_repo_limit(repo, tmp_path):
     out = tmp_path / "out"
     build.build(repo, out)
-    assert all(p.stat().st_size <= 15 * 1024 * 1024 for p in out.rglob("*") if p.is_file())
+    assert all(p.stat().st_size <= MAX_BYTES for p in out.rglob("*") if p.is_file())
 
 
 def test_broken_variants_never_stop_the_build(repo, tmp_path):

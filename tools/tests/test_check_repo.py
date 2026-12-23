@@ -34,10 +34,15 @@ def test_flags_playstation_disc_files(tmp_path):
     assert len(problems(tmp_path)) == 4
 
 
-def test_flags_large_file(tmp_path):
-    write(tmp_path, "port/uw1/big.glb", b"\0" * (16 * 1024 * 1024))
+def test_file_size_boundary(tmp_path):
+    limit = 50 * 1024 * 1024
+    path = write(tmp_path, "port/uw1/big.glb")
+    with path.open("r+b") as stream:
+        stream.truncate(limit)
+        assert problems(tmp_path) == []
+        stream.truncate(limit + 1)
     found = problems(tmp_path)
-    assert len(found) == 1 and "big.glb" in found[0]
+    assert len(found) == 1 and "big.glb" in found[0] and "50 MiB" in found[0]
 
 
 def test_flags_tiny_png_outside_site(tmp_path):

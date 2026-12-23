@@ -2,7 +2,7 @@
 
 The collection has 101 smooth models in 83 entries. Each entry groups the characters that share one voxel animation. Named characters have individual models even when they share a sprite in the game.
 
-Choose a smooth model below to download it and open it in Blender. Extract files ending in `.gz` or `.xz` first. These use lossless compression to keep files under the repository's 15 MiB limit. The [manifest](manifest.json) lists each model's animation names and companion files.
+Choose a smooth model below to download it and open it in Blender. Extract files ending in `.gz` or `.xz` first. These use lossless compression to keep files under the repository's 50 MiB limit. The [manifest](manifest.json) lists each model's animation names and companion files.
 
 The **display** files include voxel poses and colours in UWVC format. The **port** files contain the matching UWVX geometry with colour indices. The .vox extension here means UWVX, not MagicaVoxel. Use the [UWVC reader](../../tools/uwmodels/uwvc.py) to get the colour tables in the order shown for each row.
 
