@@ -1,8 +1,8 @@
 # Ultima Underworld II · Creature models
 
-The collection has 95 smooth models in 77 entries. Each entry groups the characters that share one voxel animation. Named characters have individual models even when they share a sprite in the game.
+The collection has 101 smooth models in 83 entries. Each entry groups the characters that share one voxel animation. Named characters have individual models even when they share a sprite in the game.
 
-Choose a smooth model below to download it and open it in Blender. Extract files ending in `.gz` or `.xz` first. These use lossless compression to keep files under the repository's 15 MiB limit. The [manifest](manifest.json) lists each model's animation names and companion files.
+Choose a smooth model below to download it and open it in Blender. Extract files ending in `.gz` or `.xz` first. These use lossless compression to keep files under the repository's 50 MiB limit. The [manifest](manifest.json) lists each model's animation names and companion files.
 
 The **display** files include voxel poses and colours in UWVC format. The **port** files contain the matching UWVX geometry with colour indices. The .vox extension here means UWVX, not MagicaVoxel. Use the [UWVC reader](../../tools/uwmodels/uwvc.py) to get the colour tables in the order shown for each row.
 
@@ -28,6 +28,12 @@ These are development assets. Drafts often cover only a single loop. Review vers
 | CR14 | [headless](editable/CR14-headless.glb) | 8 | [display](voxels/CR14.uwvc.xz) · [port](voxels/CR14.vox.xz) | Combat review |
 | CR15 | [Talorid](editable/CR15-talorid.glb) | 8 | [display](voxels/CR15.uwvc) · [port](voxels/CR15.vox) | Motion draft |
 | CR16 | [ghost](editable/CR16-ghost.glb), [dire ghost](editable/CR16-dire-ghost.glb), [haunt](editable/CR16-haunt.glb) | 1 | [display](voxels/CR16.uwvc) · [port](voxels/CR16.vox) | Motion draft |
+| CR16-beatrice | [Beatrice](editable/CR16-beatrice.glb.gz) | 8 | [display](voxels/CR16-beatrice.uwvc.xz) · [port](voxels/CR16-beatrice.vox.xz) | Combat review |
+| CR16-helena | [Helena](editable/CR16-helena.glb.gz) | 8 | [display](voxels/CR16-helena.uwvc.xz) · [port](voxels/CR16-helena.vox.xz) | Combat review |
+| CR16-molloy | [Molloy](editable/CR16-molloy.glb.gz) | 8 | [display](voxels/CR16-molloy.uwvc.xz) · [port](voxels/CR16-molloy.vox.xz) | Combat review |
+| CR16-reef | [Reef](editable/CR16-reef.glb.gz) | 8 | [display](voxels/CR16-reef.uwvc.xz) · [port](voxels/CR16-reef.vox.xz) | Combat review |
+| CR16-silanus | [Silanus](editable/CR16-silanus.glb.gz) | 8 | [display](voxels/CR16-silanus.uwvc.xz) · [port](voxels/CR16-silanus.vox.xz) | Combat review |
+| CR16-trystero | [Trystero](editable/CR16-trystero.glb.gz) | 8 | [display](voxels/CR16-trystero.uwvc.xz) · [port](voxels/CR16-trystero.vox.xz) | Combat review |
 | CR17 | [brain creature](editable/CR17-brain-creature.glb) | 1 | [display](voxels/CR17.uwvc) · [port](voxels/CR17.vox) | Motion draft |
 | CR20 | [great troll](editable/CR20-great-troll.glb), [yeti](editable/CR20-yeti.glb) | 3 | [display](voxels/CR20.uwvc) · [port](voxels/CR20.vox) | Motion draft |
 | CR21 | [hordling](editable/CR21-hordling.glb), [despoiler](editable/CR21-despoiler.glb), [destroyer](editable/CR21-destroyer.glb) | 9 | [display](voxels/CR21.uwvc) · [port](voxels/CR21.vox) | Combat approved |

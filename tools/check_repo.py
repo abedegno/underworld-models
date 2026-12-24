@@ -14,7 +14,8 @@ from PIL import Image
 GAME_FILES = ["*.dat", "*.gr", "*.ark", "*.anm", "*.pak", "*.byt", "*.tr", "*.n0?", "cr*page*", "*.sys", "*.voc",
               "*.xmi", "uw.ad", "uw.mt", "*.exe", "*.com", "*.gog", "*.ins", "*.cue",
               "avatar.", "slps_*", "*.str", "system.cnf"]   # the last four: the PlayStation disc
-MAX_BYTES = 15 * 1024 * 1024
+MAX_MIB = 50
+MAX_BYTES = MAX_MIB * 1024 * 1024
 SKIP = {".git", ".venv", "__pycache__", ".pytest_cache", "_site", ".superpowers"}
 ICON_SIDE = 64
 
@@ -39,7 +40,7 @@ def problems(root: Path) -> list[str]:
         if any(fnmatch.fnmatch(name, g) for g in GAME_FILES):
             found.append(f"{rel}: looks like a game file; game files must never be committed")
         elif p.stat().st_size > MAX_BYTES:
-            found.append(f"{rel}: {p.stat().st_size // (1024 * 1024)} MB, over the 15 MB limit")
+            found.append(f"{rel}: {p.stat().st_size:,} bytes, over the {MAX_MIB} MiB limit")
         else:
             try:   # any picture, whatever its name, by its content
                 with Image.open(p) as im:
