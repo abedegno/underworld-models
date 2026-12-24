@@ -1,4 +1,4 @@
-"""Unpack CR06, CR07, CR16, CR26 and CR30–CR33 voxels and build the local RGB-to-palette index table from a UW2 installation."""
+"""Unpack CR05, CR06, CR07, CR16, CR26 and CR30–CR33 voxels and build the local RGB-to-palette index table from a UW2 installation."""
 import argparse
 import gzip
 import json
@@ -47,6 +47,15 @@ def install_fighters(repo, table, body, fighters, *, shared_voxels=False):
         print(dest)
 
 
+def install_morphius(repo, palette):
+    # Match the reviewed pack, excluding the high transfer and reserved slots.
+    table = lookup(palette, np.arange(1, 240))
+    install_fighters(repo, table, "CR05", [("morphius", "30")])
+    _, colours = uwvc.read_uwvc(repo / "models/uw2/voxels/CR05-morphius.uwvc")
+    ramp = [colours[0][i] for i in range(32)]
+    (repo / "port/uw2/CR05/30/model-palettes.json").write_text(json.dumps([ramp]))
+
+
 def install_goblins(repo, palette):
     for body, name in (("CR06", "unarmoured-goblin"), ("CR07", "armoured-goblin")):
         # Match the tested Godot pack. Keep smooth colours in the goblin ramp.
@@ -67,6 +76,7 @@ if __name__ == "__main__":
     root = Path(__file__).resolve().parents[1] / "port/uw2/CR30"
     palette = main_palette(args.uw2)
     table = lookup(palette)
+    install_morphius(root.parents[2], palette)
     install_goblins(root.parents[2], palette)
     for mesh in sorted(root.glob("*/0-smooth.glb")):
         voxels = mesh.with_name("motion.vox")
