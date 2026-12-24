@@ -1,4 +1,4 @@
-"""Unpack CR05, CR06, CR07, CR16, CR20, CR26 and CR30–CR33 voxels and build the local RGB-to-palette index table from a UW2 installation."""
+"""Unpack CR05, CR06, CR07, CR16, CR20, CR22, CR26 and CR30–CR33 voxels and build the local RGB-to-palette index table from a UW2 installation."""
 import argparse
 import gzip
 import json
@@ -56,6 +56,15 @@ def install_morphius(repo, palette):
     (repo / "port/uw2/CR05/30/model-palettes.json").write_text(json.dumps([ramp]))
 
 
+def install_sentinel(repo, palette):
+    # Match the reviewed pack, excluding the high transfer and reserved slots.
+    table = lookup(palette, np.arange(1, 240))
+    install_fighters(repo, table, "CR22", [("sentinel-868", "74")])
+    _, colours = uwvc.read_uwvc(repo / "models/uw2/voxels/CR22-sentinel-868.uwvc")
+    ramp = [colours[0][i] for i in range(32)]
+    (repo / "port/uw2/CR22/74/model-palettes.json").write_text(json.dumps([ramp]))
+
+
 def install_great_trolls(repo, palette):
     table = lookup(palette, np.arange(1, 240))
     fighters = [("garg", "4"), ("blog", "101"), ("rawstag", "86")]
@@ -89,6 +98,7 @@ if __name__ == "__main__":
     palette = main_palette(args.uw2)
     table = lookup(palette)
     install_morphius(root.parents[2], palette)
+    install_sentinel(root.parents[2], palette)
     install_great_trolls(root.parents[2], palette)
     install_goblins(root.parents[2], palette)
     for mesh in sorted(root.glob("*/0-smooth.glb")):

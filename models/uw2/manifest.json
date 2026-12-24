@@ -823,6 +823,26 @@
     "uwvc": "voxels/CR22.uwvc.xz",
     "vox": "voxels/CR22.vox.xz"
   },
+  "CR22-sentinel-868": {
+    "status": "Combat review",
+    "smooth": {
+      "Sentinel 868": {
+        "file": "editable/CR22-sentinel-868.glb",
+        "animations": [
+          "idle",
+          "walking",
+          "idle_combat",
+          "attack_bash",
+          "attack_slash",
+          "attack_stab",
+          "attack_secondary",
+          "death"
+        ]
+      }
+    },
+    "uwvc": "voxels/CR22-sentinel-868.uwvc",
+    "vox": "voxels/CR22-sentinel-868.vox"
+  },
   "CR23": {
     "status": "Combat review",
     "smooth": {
