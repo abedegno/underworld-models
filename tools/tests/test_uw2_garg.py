@@ -32,3 +32,17 @@ def test_garg_install(tmp_path):
     ]
     lut = (folder / "colours.lut").read_bytes()
     assert len(lut) == 32768 and 0 < min(lut) <= max(lut) < 240
+
+
+def test_garg_thumb_weights():
+    from uwmodels import gltf
+
+    asset = Path(__file__).resolve().parents[2] / "models/uw2/editable/CR20-garg.glb"
+    model = gltf.read(asset)
+    skin = model.json["skins"][0]
+    names = [model.json["nodes"][i]["name"] for i in skin["joints"]]
+    attributes = model.json["meshes"][0]["primitives"][0]["attributes"]
+    joints = gltf.accessor(model, attributes["JOINTS_0"])
+    weights = gltf.accessor(model, attributes["WEIGHTS_0"])
+    for thumb in ("Thumb.L", "Thumb.R"):
+        assert np.any((joints == names.index(thumb)) & (weights > 0.5))
