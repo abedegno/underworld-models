@@ -42,3 +42,8 @@ test("named unarmoured goblins resolve their own DOS portraits", () => {
   assert.deepEqual(spriteIdentity({id: "CR06-dripper"}), [145, 0]);
   assert.deepEqual(spriteIdentity({id: "CR06-rogwump"}), [9, 0, "GHED"]);
 });
+
+test("Borne uses CHARHEAD 2 without changing the shared armoured goblin", () => {
+  assert.deepEqual(spriteIdentity({id: "CR07-borne"}), [2, 0]);
+  assert.deepEqual(spriteIdentity({id: "CR07", slot: 0}), [null, 0]);
+});
