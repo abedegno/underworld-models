@@ -1,6 +1,6 @@
 # Ultima Underworld II · Creature models
 
-The collection has 101 smooth models in 83 entries. Each entry groups the characters that share one voxel animation. Named characters have individual models even when they share a sprite in the game.
+The collection has 102 smooth models in 84 entries. Each entry groups the characters that share one voxel animation. Named characters have individual models even when they share a sprite in the game.
 
 Choose a smooth model below to download it and open it in Blender. Extract files ending in `.gz` or `.xz` first. These use lossless compression to keep files under the repository's 50 MiB limit. The [manifest](manifest.json) lists each model's animation names and companion files.
 
@@ -20,6 +20,7 @@ These are development assets. Combat review models have eight slots. Where DOS r
 | CR03 | [flesh slug](editable/CR03-flesh-slug.glb), [acid slug](editable/CR03-acid-slug.glb) | 8 | [display](voxels/CR03.uwvc.xz) · [port](voxels/CR03.vox.xz) | Combat review |
 | CR04 | [imp](editable/CR04-imp.glb), [mongbat](editable/CR04-mongbat.glb) | 8 | [display](voxels/CR04.uwvc.xz) · [port](voxels/CR04.vox.xz) | Combat approved |
 | CR05-liche | [liche](editable/CR05-liche.glb) | 8 | [display](voxels/CR05-liche.uwvc) · [port](voxels/CR05-liche.vox) | Motion draft |
+| CR05-morphius | [Morphius](editable/CR05-morphius.glb) | 8 | [display](voxels/CR05-morphius.uwvc) · [port](voxels/CR05-morphius.vox) | Combat review |
 | CR05-skeleton | [skeleton](editable/CR05-skeleton.glb) | 8 | [display](voxels/CR05-skeleton.uwvc) · [port](voxels/CR05-skeleton.vox) | Motion draft |
 | CR06 | [Unarmoured goblin](editable/CR06-unarmoured-goblin.glb.gz) | 8 | [display](voxels/CR06.uwvc) · [port](voxels/CR06.vox) | Combat review |
 | CR07 | [Armoured goblin](editable/CR07-armoured-goblin.glb) | 8 | [display](voxels/CR07.uwvc) · [port](voxels/CR07.vox) | Combat review |
@@ -115,3 +116,9 @@ Both versions have eight animation slots and 121 poses. The compact version fits
 ## Goblins in Godot
 
 Run `python tools/uw2_fighter_palette.py /path/to/UW2` from the repository root. The installer uses the local game palette and writes the goblin packs to `port/uw2/CR06/0` and `port/uw2/CR07/0`. Set the model path to the absolute path of `port` in a Godot build with the UW2 goblin bindings. Items 73 and 74 use palette 0. Select `model` or `voxel` for 3D playback.
+
+## Morphius
+
+Morphius shares the CR05 liche sprite. His portrait inspired the glowing eyes, earrings and blue tunic. The model keeps both arms attached for the overhead blow and claw sweep. Both strikes land on frame four of six. Stab and secondary reuse those two motions.
+
+Run `python tools/uw2_fighter_palette.py /path/to/UW2` to build `port/uw2/CR05/30`. The Godot override targets identity 30 on level 52, object 255. The generic liche and skeleton remain separate.

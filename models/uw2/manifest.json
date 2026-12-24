@@ -197,6 +197,26 @@
     "uwvc": "voxels/CR05-liche.uwvc",
     "vox": "voxels/CR05-liche.vox"
   },
+  "CR05-morphius": {
+    "status": "Combat review",
+    "smooth": {
+      "Morphius": {
+        "file": "editable/CR05-morphius.glb",
+        "animations": [
+          "idle",
+          "walking",
+          "idle_combat",
+          "attack_bash",
+          "attack_slash",
+          "attack_stab",
+          "attack_secondary",
+          "death"
+        ]
+      }
+    },
+    "uwvc": "voxels/CR05-morphius.uwvc",
+    "vox": "voxels/CR05-morphius.vox"
+  },
   "CR05-skeleton": {
     "status": "Motion draft",
     "smooth": {
