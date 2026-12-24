@@ -2,19 +2,21 @@ import json
 from pathlib import Path
 
 import numpy as np
+import pytest
 
-from uw2_fighter_palette import install_milenus
+from uw2_fighter_palette import install_named_goblins
 from uwmodels import uwvc, uwvx
 
 
-def test_milenus_install(tmp_path):
-    key = "CR06-milenus"
-    name = "Milenus"
-    identity = "16"
+@pytest.mark.parametrize("key,name,identity", [
+    ("CR06-milenus", "Milenus", "16"),
+    ("CR06-dripper", "The Dripper", "146"),
+])
+def test_named_goblin_install(tmp_path, key, name, identity):
     source = Path(__file__).resolve().parents[2] / "models/uw2"
     (tmp_path / "models").mkdir()
     (tmp_path / "models/uw2").symlink_to(source, target_is_directory=True)
-    install_milenus(tmp_path, np.arange(256, dtype=np.uint8)[:, None].repeat(3, axis=1))
+    install_named_goblins(tmp_path, np.arange(256, dtype=np.uint8)[:, None].repeat(3, axis=1))
     folder = tmp_path / "port/uw2/CR06" / identity
     manifest = json.loads((source / "manifest.json").read_text())
     assert {"CR06", key} <= manifest.keys()
@@ -40,10 +42,11 @@ def test_milenus_install(tmp_path):
     assert len(lut) == 32768 and 0 < min(lut) <= max(lut) < 240
 
 
-def test_milenus_rig():
+@pytest.mark.parametrize("key", ["CR06-milenus", "CR06-dripper"])
+def test_named_goblin_rig(key):
     from uwmodels import gltf
 
-    asset = Path(__file__).resolve().parents[2] / "models/uw2/editable/CR06-milenus.glb"
+    asset = Path(__file__).resolve().parents[2] / f"models/uw2/editable/{key}.glb"
     model = gltf.read(asset)
     skin = model.json["skins"][0]
     names = [model.json["nodes"][i]["name"] for i in skin["joints"]]
