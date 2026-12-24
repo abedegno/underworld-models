@@ -1,6 +1,6 @@
 # Ultima Underworld II · Creature models
 
-The collection has 109 smooth models in 91 entries. Each entry groups the characters that share one voxel animation. Named characters have individual models even when they share a sprite in the game.
+The collection has 110 smooth models in 92 entries. Each entry groups the characters that share one voxel animation. Named characters have individual models even when they share a sprite in the game.
 
 Choose a smooth model below to download it and open it in Blender. Extract files ending in `.gz` or `.xz` first. These use lossless compression to keep files under the repository's 50 MiB limit. The [manifest](manifest.json) lists each model's animation names and companion files.
 
@@ -27,6 +27,7 @@ These are development assets. Combat review models have eight slots. Where DOS r
 | CR06-dripper | [The Dripper](editable/CR06-dripper.glb) | 8 | [display](voxels/CR06-dripper.uwvc) · [port](voxels/CR06-dripper.vox) | Combat review |
 | CR06-rogwump | [Rogwump](editable/CR06-rogwump.glb) | 8 | [display](voxels/CR06-rogwump.uwvc) · [port](voxels/CR06-rogwump.vox) | Combat review |
 | CR07 | [Armoured goblin](editable/CR07-armoured-goblin.glb) | 8 | [display](voxels/CR07.uwvc) · [port](voxels/CR07.vox) | Combat review |
+| CR07-borne | [Borne](editable/CR07-borne.glb) | 8 | [display](voxels/CR07-borne.uwvc) · [port](voxels/CR07-borne.vox) | Combat review |
 | CR10 | [Giant spider](editable/CR10-giant-spider.glb), [Wolf spider](editable/CR10-wolf-spider.glb), [Dread spider](editable/CR10-dread-spider.glb) | 8 | [display](voxels/CR10.uwvc) · [port](voxels/CR10.vox) | Combat review |
 | CR11 | [lurker](editable/CR11-lurker.glb), [deep lurker](editable/CR11-deep-lurker.glb) | 8 | [display](voxels/CR11.uwvc.xz) · [port](voxels/CR11.vox.xz) | Combat review |
 | CR12 | [snow cat](editable/CR12-snow-cat.glb), [trilkhun](editable/CR12-trilkhun.glb) | 8 | [display](voxels/CR12.uwvc.xz) · [port](voxels/CR12.vox.xz) | Combat review |
@@ -159,6 +160,10 @@ The Dripper uses portrait 145. His face was sculpted in Blender on the Milenus r
 ## Rogwump
 
 Rogwump uses portrait 9 from GHED. His taller crown and narrower jaw were sculpted on the Milenus rig. The palette installer writes his pack to `port/uw2/CR06/147/`. A compatible Godot build selects him on level 4 at object 227, alongside The Dripper at object 222.
+
+## Borne
+
+Borne uses portrait 2 from CHARHEAD. He shares Rogwump’s facial likeness and carries a sword. The helmet comes off during the fall. The installer writes his pack to `port/uw2/CR07/3/`. A compatible Godot build selects him on level 14 at object 253 and uses the shared armoured goblin if his pack is missing.
 
 ## Sentinel 868
 

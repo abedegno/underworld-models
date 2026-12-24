@@ -59,12 +59,16 @@ def install_morphius(repo, palette):
 def install_named_goblins(repo, palette):
     # Match the reviewed pack, excluding the high transfer and reserved slots.
     table = lookup(palette, np.arange(1, 240))
-    goblins = [("milenus", "16"), ("dripper", "146"), ("rogwump", "147")]
-    install_fighters(repo, table, "CR06", goblins)
-    for name, identity in goblins:
-        _, colours = uwvc.read_uwvc(repo / f"models/uw2/voxels/CR06-{name}.uwvc")
-        ramp = [colours[0][i] for i in range(32)]
-        (repo / "port/uw2/CR06" / identity / "model-palettes.json").write_text(json.dumps([ramp]))
+    groups = {
+        "CR06": [("milenus", "16"), ("dripper", "146"), ("rogwump", "147")],
+        "CR07": [("borne", "3")],
+    }
+    for body, goblins in groups.items():
+        install_fighters(repo, table, body, goblins)
+        for name, identity in goblins:
+            _, colours = uwvc.read_uwvc(repo / f"models/uw2/voxels/{body}-{name}.uwvc")
+            ramp = [colours[0][i] for i in range(32)]
+            (repo / "port/uw2" / body / identity / "model-palettes.json").write_text(json.dumps([ramp]))
 
 
 def install_sentinel(repo, palette):

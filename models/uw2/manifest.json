@@ -337,6 +337,26 @@
     "uwvc": "voxels/CR07.uwvc",
     "vox": "voxels/CR07.vox"
   },
+  "CR07-borne": {
+    "status": "Combat review",
+    "smooth": {
+      "Borne": {
+        "file": "editable/CR07-borne.glb",
+        "animations": [
+          "idle",
+          "walking",
+          "idle_combat",
+          "attack_bash",
+          "attack_slash",
+          "attack_stab",
+          "attack_secondary",
+          "death"
+        ]
+      }
+    },
+    "uwvc": "voxels/CR07-borne.uwvc",
+    "vox": "voxels/CR07-borne.vox"
+  },
   "CR10": {
     "status": "Combat review",
     "smooth": {
