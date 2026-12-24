@@ -8,7 +8,7 @@ from uw2_fighter_palette import install_great_trolls
 from uwmodels import uwvc, uwvx
 
 
-@pytest.mark.parametrize("name,identity", [("Garg", "4"), ("Blog", "101")])
+@pytest.mark.parametrize("name,identity", [("Garg", "4"), ("Blog", "101"), ("Rawstag", "86")])
 def test_troll_install(tmp_path, name, identity):
     key = "CR20-" + name.lower()
     source = Path(__file__).resolve().parents[2] / "models/uw2"
@@ -24,6 +24,11 @@ def test_troll_install(tmp_path, name, identity):
     model, colours = uwvc.read_uwvc(source / entry["uwvc"])
     assert (folder / "motion.vox").read_bytes() == uwvx.tobytes(model)
     assert set(model.clips) == set(smooth["animations"])
+    if name == "Rawstag":
+        iris = next(i for i, rgb in colours[0].items() if tuple(rgb) == (169, 65, 216))
+        for frames in model.clips.values():
+            for frame in frames:
+                assert np.count_nonzero(frame[:, 3] == iris) == 2
     for clip, frames in model.clips.items():
         assert len(frames) == (5 if clip in ("attack_bash", "attack_slash") else 6)
         for i, frame in enumerate(frames):
@@ -37,7 +42,7 @@ def test_troll_install(tmp_path, name, identity):
     assert len(lut) == 32768 and 0 < min(lut) <= max(lut) < 240
 
 
-@pytest.mark.parametrize("slug", ["garg", "blog"])
+@pytest.mark.parametrize("slug", ["garg", "blog", "rawstag"])
 def test_troll_thumb_weights(slug):
     from uwmodels import gltf
 

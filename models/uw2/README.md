@@ -1,6 +1,6 @@
 # Ultima Underworld II · Creature models
 
-The collection has 104 smooth models in 86 entries. Each entry groups the characters that share one voxel animation. Named characters have individual models even when they share a sprite in the game.
+The collection has 105 smooth models in 87 entries. Each entry groups the characters that share one voxel animation. Named characters have individual models even when they share a sprite in the game.
 
 Choose a smooth model below to download it and open it in Blender. Extract files ending in `.gz` or `.xz` first. These use lossless compression to keep files under the repository's 50 MiB limit. The [manifest](manifest.json) lists each model's animation names and companion files.
 
@@ -41,6 +41,7 @@ These are development assets. Combat review models have eight slots. Where DOS r
 | CR20 | [great troll](editable/CR20-great-troll.glb), [yeti](editable/CR20-yeti.glb) | 8 | [display](voxels/CR20.uwvc.xz) · [port](voxels/CR20.vox.xz) | Combat review |
 | CR20-blog | [Blog](editable/CR20-blog.glb) | 8 | [display](voxels/CR20-blog.uwvc) · [port](voxels/CR20-blog.vox) | Combat review |
 | CR20-garg | [Garg](editable/CR20-garg.glb) | 8 | [display](voxels/CR20-garg.uwvc) · [port](voxels/CR20-garg.vox) | Combat review |
+| CR20-rawstag | [Rawstag](editable/CR20-rawstag.glb) | 8 | [display](voxels/CR20-rawstag.uwvc) · [port](voxels/CR20-rawstag.vox) | Combat review |
 | CR21 | [hordling](editable/CR21-hordling.glb), [despoiler](editable/CR21-despoiler.glb), [destroyer](editable/CR21-destroyer.glb) | 9 | [display](voxels/CR21.uwvc) · [port](voxels/CR21.vox) | Combat approved |
 | CR22 | [earth golem](editable/CR22-earth-golem.glb), [ice golem](editable/CR22-ice-golem.glb), [metal golem](editable/CR22-metal-golem.glb) | 8 | [display](voxels/CR22.uwvc.xz) · [port](voxels/CR22.vox.xz) | Combat review |
 | CR23 | [fire elemental](editable/CR23-fire-elemental.glb.gz) | 8 | [display](voxels/CR23.uwvc.xz) · [port](voxels/CR23.vox.xz) | Combat review |
@@ -136,3 +137,9 @@ Run `python tools/uw2_fighter_palette.py /path/to/UW2` to build `port/uw2/CR20/4
 Blog has a rounder belly and a shorter reach than Garg. Both throws release the stone on the fourth pose. His ordinary appearance on level 59 (identity 101, object 255) and his ethereal appearance on level 65 (identity 85, object 248) share the same model.
 
 Run `python tools/uw2_fighter_palette.py /path/to/UW2` to build `port/uw2/CR20/101`. The matching local Godot override loads that folder for both identities and adds a blue outline for identity 85. The gallery displays the ordinary appearance.
+
+## Rawstag
+
+Rawstag shares the great troll sprite with Garg and Blog. His model has a darker beard and violet eyes. Each eye occupies one voxel in every pose. Both stone throws release on the fourth pose.
+
+Run `python tools/uw2_fighter_palette.py /path/to/UW2` to build `port/uw2/CR20/86`. The matching Godot override selects identity 86 on level 69, object 242. Godot draws the blue outline separately. The gallery shows the underlying model.
