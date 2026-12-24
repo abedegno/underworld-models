@@ -11,6 +11,7 @@ from uwmodels import uwvc, uwvx
 @pytest.mark.parametrize("key,name,identity", [
     ("CR06-milenus", "Milenus", "16"),
     ("CR06-dripper", "The Dripper", "146"),
+    ("CR06-rogwump", "Rogwump", "147"),
 ])
 def test_named_goblin_install(tmp_path, key, name, identity):
     source = Path(__file__).resolve().parents[2] / "models/uw2"
@@ -42,7 +43,7 @@ def test_named_goblin_install(tmp_path, key, name, identity):
     assert len(lut) == 32768 and 0 < min(lut) <= max(lut) < 240
 
 
-@pytest.mark.parametrize("key", ["CR06-milenus", "CR06-dripper"])
+@pytest.mark.parametrize("key", ["CR06-milenus", "CR06-dripper", "CR06-rogwump"])
 def test_named_goblin_rig(key):
     from uwmodels import gltf
 
