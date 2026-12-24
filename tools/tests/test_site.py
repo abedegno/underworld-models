@@ -174,3 +174,26 @@ def test_uw2_archived_voxels(repo, tmp_path):
     assert entry["voxels"] == "models/uw2/sample.uwvc.gz"
     assert gzip.decompress((out / entry["voxels"]).read_bytes()) == original
     assert (out / entry["thumb"]).is_file()
+    assert (out / entry["smooth"]).read_bytes() == (root / "sample.glb").read_bytes()
+
+    commit = "a" * 40
+    build.build(repo, out, pages_commit=commit)
+    remote, = json.loads((out / "data/uw2.json").read_text())
+    url = f"https://raw.githubusercontent.com/abedegno/underworld-models/{commit}/models/uw2/sample.glb"
+    assert remote == dict(entry, smooth=url, download=url)
+    assert not (out / entry["smooth"]).exists()
+    assert gzip.decompress((out / remote["voxels"]).read_bytes()) == original
+    assert (out / remote["thumb"]).is_file()
+
+    group["uwvc"] = "sample.uwvc.gz"
+    (root / group["uwvc"]).write_bytes(gzip.compress(original))
+    (root / "manifest.json").write_text(json.dumps({"CR00": group}))
+    build.build(repo, out, pages_commit=commit)
+    direct, = json.loads((out / "data/uw2.json").read_text())
+    assert direct["voxels"] == url.replace("sample.glb", "sample.uwvc.gz")
+    assert not (out / remote["voxels"]).exists()
+    assert (out / direct["thumb"]).is_file()
+
+    (root / "sample.glb").unlink()
+    with pytest.raises(FileNotFoundError):
+        build.build(repo, out, pages_commit=commit)

@@ -430,29 +430,50 @@
     "vox": "voxels/CR15.vox"
   },
   "CR16": {
-    "status": "Motion draft",
+    "status": "Combat review",
     "smooth": {
       "ghost": {
         "file": "editable/CR16-ghost.glb",
         "animations": [
-          "idle"
+          "attack_bash",
+          "attack_secondary",
+          "attack_slash",
+          "attack_stab",
+          "death",
+          "idle",
+          "idle_combat",
+          "walking"
         ]
       },
       "dire ghost": {
         "file": "editable/CR16-dire-ghost.glb",
         "animations": [
-          "idle"
+          "attack_bash",
+          "attack_secondary",
+          "attack_slash",
+          "attack_stab",
+          "death",
+          "idle",
+          "idle_combat",
+          "walking"
         ]
       },
       "haunt": {
         "file": "editable/CR16-haunt.glb",
         "animations": [
-          "idle"
+          "attack_bash",
+          "attack_secondary",
+          "attack_slash",
+          "attack_stab",
+          "death",
+          "idle",
+          "idle_combat",
+          "walking"
         ]
       }
     },
-    "uwvc": "voxels/CR16.uwvc",
-    "vox": "voxels/CR16.vox"
+    "uwvc": "voxels/CR16.uwvc.xz",
+    "vox": "voxels/CR16.vox.xz"
   },
   "CR16-beatrice": {
     "status": "Combat review",
@@ -575,40 +596,57 @@
     "vox": "voxels/CR16-trystero.vox.xz"
   },
   "CR17": {
-    "status": "Motion draft",
+    "status": "Combat review",
     "smooth": {
       "brain creature": {
         "file": "editable/CR17-brain-creature.glb",
         "animations": [
-          "idle"
+          "attack_bash",
+          "attack_secondary",
+          "attack_slash",
+          "attack_stab",
+          "death",
+          "idle",
+          "idle_combat",
+          "walking"
         ]
       }
     },
-    "uwvc": "voxels/CR17.uwvc",
-    "vox": "voxels/CR17.vox"
+    "uwvc": "voxels/CR17.uwvc.xz",
+    "vox": "voxels/CR17.vox.xz"
   },
   "CR20": {
-    "status": "Motion draft",
+    "status": "Combat review",
     "smooth": {
       "great troll": {
         "file": "editable/CR20-great-troll.glb",
         "animations": [
+          "attack_bash",
+          "attack_secondary",
+          "attack_slash",
+          "attack_stab",
+          "death",
           "idle",
-          "walking",
-          "idle_combat"
+          "idle_combat",
+          "walking"
         ]
       },
       "yeti": {
         "file": "editable/CR20-yeti.glb",
         "animations": [
+          "attack_bash",
+          "attack_secondary",
+          "attack_slash",
+          "attack_stab",
+          "death",
           "idle",
-          "walking",
-          "idle_combat"
+          "idle_combat",
+          "walking"
         ]
       }
     },
-    "uwvc": "voxels/CR20.uwvc",
-    "vox": "voxels/CR20.vox"
+    "uwvc": "voxels/CR20.uwvc.xz",
+    "vox": "voxels/CR20.vox.xz"
   },
   "CR21": {
     "status": "Combat approved",
@@ -660,29 +698,50 @@
     "vox": "voxels/CR21.vox"
   },
   "CR22": {
-    "status": "Motion draft",
+    "status": "Combat review",
     "smooth": {
       "earth golem": {
         "file": "editable/CR22-earth-golem.glb",
         "animations": [
-          "idle"
+          "attack_bash",
+          "attack_secondary",
+          "attack_slash",
+          "attack_stab",
+          "death",
+          "idle",
+          "idle_combat",
+          "walking"
         ]
       },
       "ice golem": {
         "file": "editable/CR22-ice-golem.glb",
         "animations": [
-          "idle"
+          "attack_bash",
+          "attack_secondary",
+          "attack_slash",
+          "attack_stab",
+          "death",
+          "idle",
+          "idle_combat",
+          "walking"
         ]
       },
       "metal golem": {
         "file": "editable/CR22-metal-golem.glb",
         "animations": [
-          "idle"
+          "attack_bash",
+          "attack_secondary",
+          "attack_slash",
+          "attack_stab",
+          "death",
+          "idle",
+          "idle_combat",
+          "walking"
         ]
       }
     },
-    "uwvc": "voxels/CR22.uwvc",
-    "vox": "voxels/CR22.vox"
+    "uwvc": "voxels/CR22.uwvc.xz",
+    "vox": "voxels/CR22.vox.xz"
   },
   "CR23": {
     "status": "Combat review",
@@ -705,23 +764,37 @@
     "vox": "voxels/CR23.vox.xz"
   },
   "CR24": {
-    "status": "Motion draft",
+    "status": "Combat review",
     "smooth": {
       "reaper": {
         "file": "editable/CR24-reaper.glb",
         "animations": [
-          "idle"
+          "attack_bash",
+          "attack_secondary",
+          "attack_slash",
+          "attack_stab",
+          "death",
+          "idle",
+          "idle_combat",
+          "walking"
         ]
       },
       "dire reaper": {
         "file": "editable/CR24-dire-reaper.glb",
         "animations": [
-          "idle"
+          "attack_bash",
+          "attack_secondary",
+          "attack_slash",
+          "attack_stab",
+          "death",
+          "idle",
+          "idle_combat",
+          "walking"
         ]
       }
     },
-    "uwvc": "voxels/CR24.uwvc",
-    "vox": "voxels/CR24.vox"
+    "uwvc": "voxels/CR24.uwvc.xz",
+    "vox": "voxels/CR24.vox.xz"
   },
   "CR25-british": {
     "status": "Combat review",
@@ -1724,32 +1797,44 @@
     "vox": "voxels/CR33-mystell-ethereal.vox.xz"
   },
   "CR34": {
-    "status": "Motion review",
+    "status": "Combat review",
     "smooth": {
       "stickman": {
         "file": "editable/CR34-stickman.glb",
         "animations": [
+          "attack_bash",
+          "attack_secondary",
+          "attack_slash",
+          "attack_stab",
+          "death",
           "idle",
+          "idle_combat",
           "walking"
         ]
       }
     },
-    "uwvc": "voxels/CR34.uwvc",
-    "vox": "voxels/CR34.vox"
+    "uwvc": "voxels/CR34.uwvc.xz",
+    "vox": "voxels/CR34.vox.xz"
   },
   "CR35": {
-    "status": "Motion review",
+    "status": "Combat review",
     "smooth": {
       "gazer": {
         "file": "editable/CR35-gazer.glb",
         "animations": [
+          "attack_bash",
+          "attack_secondary",
+          "attack_slash",
+          "attack_stab",
+          "death",
           "idle",
+          "idle_combat",
           "walking"
         ]
       }
     },
-    "uwvc": "voxels/CR35.uwvc",
-    "vox": "voxels/CR35.vox"
+    "uwvc": "voxels/CR35.uwvc.xz",
+    "vox": "voxels/CR35.vox.xz"
   },
   "CR36-lethe": {
     "status": "Motion review",

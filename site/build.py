@@ -1,13 +1,15 @@
 """Builds the site into an output folder: the pages, the model files they show, and data/models.json.
 
-Usage: python site/build.py REPO OUT
+Usage: python site/build.py REPO OUT [--pages-commit SHA]
 Variants come from variants/uw1/<name>/: a variant.json ({"name", "author", "of"}), the variant's <id>.glb files,
 and its display voxels in site/data/uw1/variants/<name>/<id>.uwvc (pack.py writes them). A variant that is missing a
 file is skipped with a message, and the rest of the site is still built.
 """
+import argparse
 import gzip
 import json
 import lzma
+import re
 import shutil
 import sys
 import tempfile
@@ -101,12 +103,16 @@ def variant_entry(repo, vdir, info, mid, known):
             "colourings": [], "download": rel, "github": GITHUB + rel, "howto": GITHUB + "docs/blender.md"}
 
 
-def build_uw2(repo: Path, out: Path):
+def build_uw2(repo: Path, out: Path, pages_commit=None):
     root = repo / "models/uw2"
     entries = []
 
     def publish(path):
         src = root / path
+        if pages_commit and not path.endswith(".xz"):
+            if not src.is_file():
+                raise FileNotFoundError(src)
+            return f"https://raw.githubusercontent.com/abedegno/underworld-models/{pages_commit}/models/uw2/{path}"
         # Keep large voxel sets lossless in Git. Browsers can decode gzip directly.
         relative = "models/uw2/" + (path[:-3] + ".gz" if path.endswith(".xz") else path)
         dest = out / relative
@@ -131,13 +137,14 @@ def build_uw2(repo: Path, out: Path):
             thumb = "thumbs/uw2/" + stem + ".png"
             if voxels:
                 (out / thumb).parent.mkdir(parents=True, exist_ok=True)
+                local = root / source if not source.endswith(".xz") else out / voxels
                 if voxels.endswith(".gz"):
                     with tempfile.TemporaryDirectory() as tmp:
                         expanded = Path(tmp) / "motion.uwvc"
-                        expanded.write_bytes(gzip.decompress((out / voxels).read_bytes()))
+                        expanded.write_bytes(gzip.decompress(local.read_bytes()))
                         thumbs.render(expanded, slot).save(out / thumb)
                 else:
-                    thumbs.render(out / voxels, slot).save(out / thumb)
+                    thumbs.render(local, slot).save(out / thumb)
             elif not (out / thumb).is_file():
                 raise ValueError(f"Missing smooth thumbnail for {name}")
             clips = model["animations"]
@@ -151,7 +158,7 @@ def build_uw2(repo: Path, out: Path):
     (out / "data/uw2.json").write_text(json.dumps(entries, separators=(",", ":")))
 
 
-def build(repo: Path, out: Path) -> list:
+def build(repo: Path, out: Path, pages_commit=None) -> list:
     repo, out = Path(repo), Path(out)
     report = []
     if out.exists():
@@ -175,13 +182,23 @@ def build(repo: Path, out: Path) -> list:
         with_variants.append(e)
         with_variants += [v for v in vs if v["id"] == e["id"]]
     (out / "data/models.json").write_text(json.dumps(with_variants, separators=(",", ":")))
-    build_uw2(repo, out)
+    build_uw2(repo, out, pages_commit)
     (out / ".nojekyll").write_text("")
     return report
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 3:
-        sys.exit(__doc__)
-    for line in build(Path(sys.argv[1]), Path(sys.argv[2])):
+    parser = argparse.ArgumentParser()
+    parser.add_argument("repo", type=Path)
+    parser.add_argument("out", type=Path)
+    parser.add_argument("--pages-commit", help="Serve browser-ready UW2 assets from this GitHub commit")
+    args = parser.parse_args()
+    if args.pages_commit and not re.fullmatch(r"[0-9a-f]{40}", args.pages_commit):
+        parser.error("Expected a full commit SHA")
+    for line in build(args.repo, args.out, args.pages_commit):
         print(line)
+    if args.pages_commit:
+        size = sum(p.stat().st_size for p in args.out.rglob("*") if p.is_file())
+        print(f"Pages files total {size:,} bytes")
+        if size > 950_000_000:
+            sys.exit("Pages build exceeds 950 MB. Leave room for archive overhead.")
