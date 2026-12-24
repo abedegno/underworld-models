@@ -1,6 +1,6 @@
 # Ultima Underworld II · Creature models
 
-The collection has 106 smooth models in 88 entries. Each entry groups the characters that share one voxel animation. Named characters have individual models even when they share a sprite in the game.
+The collection has 107 smooth models in 89 entries. Each entry groups the characters that share one voxel animation. Named characters have individual models even when they share a sprite in the game.
 
 Choose a smooth model below to download it and open it in Blender. Extract files ending in `.gz` or `.xz` first. These use lossless compression to keep files under the repository's 50 MiB limit. The [manifest](manifest.json) lists each model's animation names and companion files.
 
@@ -23,6 +23,7 @@ These are development assets. Combat review models have eight slots. Where DOS r
 | CR05-morphius | [Morphius](editable/CR05-morphius.glb) | 8 | [display](voxels/CR05-morphius.uwvc) · [port](voxels/CR05-morphius.vox) | Combat review |
 | CR05-skeleton | [skeleton](editable/CR05-skeleton.glb) | 8 | [display](voxels/CR05-skeleton.uwvc) · [port](voxels/CR05-skeleton.vox) | Motion draft |
 | CR06 | [Unarmoured goblin](editable/CR06-unarmoured-goblin.glb.gz) | 8 | [display](voxels/CR06.uwvc) · [port](voxels/CR06.vox) | Combat review |
+| CR06-milenus | [Milenus](editable/CR06-milenus.glb) | 8 | [display](voxels/CR06-milenus.uwvc) · [port](voxels/CR06-milenus.vox) | Combat review |
 | CR07 | [Armoured goblin](editable/CR07-armoured-goblin.glb) | 8 | [display](voxels/CR07.uwvc) · [port](voxels/CR07.vox) | Combat review |
 | CR10 | [Giant spider](editable/CR10-giant-spider.glb), [Wolf spider](editable/CR10-wolf-spider.glb), [Dread spider](editable/CR10-dread-spider.glb) | 8 | [display](voxels/CR10.uwvc) · [port](voxels/CR10.vox) | Combat review |
 | CR11 | [lurker](editable/CR11-lurker.glb), [deep lurker](editable/CR11-deep-lurker.glb) | 8 | [display](voxels/CR11.uwvc.xz) · [port](voxels/CR11.vox.xz) | Combat review |
@@ -144,6 +145,10 @@ Run `python tools/uw2_fighter_palette.py /path/to/UW2` to build `port/uw2/CR20/1
 Rawstag shares the great troll sprite with Garg and Blog. His model has a darker beard and violet eyes. Each eye occupies one voxel in every pose. Both stone throws release on the fourth pose.
 
 Run `python tools/uw2_fighter_palette.py /path/to/UW2` to build `port/uw2/CR20/86`. The matching Godot override selects identity 86 on level 69, object 242. Godot draws the blue outline separately. The gallery shows the underlying model.
+
+## Milenus
+
+Milenus uses portrait 15 and the unarmoured goblin sprite. His club follows his right hand through the same seven-frame strike in all four attack slots. The palette installer writes his pack to `port/uw2/CR06/16/`. A compatible Godot build selects it by NPC identity and keeps the standard CR06 model for other goblins.
 
 ## Sentinel 868
 

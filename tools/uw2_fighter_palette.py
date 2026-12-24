@@ -56,6 +56,15 @@ def install_morphius(repo, palette):
     (repo / "port/uw2/CR05/30/model-palettes.json").write_text(json.dumps([ramp]))
 
 
+def install_milenus(repo, palette):
+    # Match the reviewed pack, excluding the high transfer and reserved slots.
+    table = lookup(palette, np.arange(1, 240))
+    install_fighters(repo, table, "CR06", [("milenus", "16")])
+    _, colours = uwvc.read_uwvc(repo / "models/uw2/voxels/CR06-milenus.uwvc")
+    ramp = [colours[0][i] for i in range(32)]
+    (repo / "port/uw2/CR06/16/model-palettes.json").write_text(json.dumps([ramp]))
+
+
 def install_sentinel(repo, palette):
     # Match the reviewed pack, excluding the high transfer and reserved slots.
     table = lookup(palette, np.arange(1, 240))
@@ -98,6 +107,7 @@ if __name__ == "__main__":
     palette = main_palette(args.uw2)
     table = lookup(palette)
     install_morphius(root.parents[2], palette)
+    install_milenus(root.parents[2], palette)
     install_sentinel(root.parents[2], palette)
     install_great_trolls(root.parents[2], palette)
     install_goblins(root.parents[2], palette)
