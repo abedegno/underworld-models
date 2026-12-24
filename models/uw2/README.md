@@ -10,7 +10,7 @@ The published gallery loads smooth models and browser-ready voxel files from the
 
 The gallery build converts XZ archives to gzip for browser playback. For local use, run `python3 unpack.py` here to extract all compressed files without overwriting existing models. Use the matching display palette for models with extra effects. For example, the CR27 staff and sparks use colour indices 32–34.
 
-These are development assets. Combat review models have eight slots. Where DOS repeats an animation, multiple slots may show the same motion. For example, the generic ghosts reuse idle for stab and secondary. Review versions may share motion between attack slots. Frozen versions are the archived goblin builds. Browse the [UW2 gallery](https://abedegno.github.io/underworld-models/?kind=uw2) to compare the smooth and voxel models. Lethe uses the compact 182-cell version online. The UW1 packing tools only support the first game.
+These are development assets. Combat review models have eight slots. Where DOS repeats an animation, multiple slots may show the same motion. For example, the generic ghosts reuse idle for stab and secondary. Review versions may share motion between attack slots. The goblins share a centred head and body. CR06 carries a club and repeats one bash across all four attacks. CR07 carries a sword and wears mail, boots and a helmet that comes off during the fall. Browse the [UW2 gallery](https://abedegno.github.io/underworld-models/?kind=uw2) to compare the smooth and voxel models. Lethe uses the compact 182-cell version online. The UW1 packing tools only support the first game.
 
 | ID | Smooth models in slot order | Clips per model | Voxels | Stage |
 | --- | --- | ---: | --- | --- |
@@ -21,8 +21,8 @@ These are development assets. Combat review models have eight slots. Where DOS r
 | CR04 | [imp](editable/CR04-imp.glb), [mongbat](editable/CR04-mongbat.glb) | 8 | [display](voxels/CR04.uwvc.xz) · [port](voxels/CR04.vox.xz) | Combat approved |
 | CR05-liche | [liche](editable/CR05-liche.glb) | 8 | [display](voxels/CR05-liche.uwvc) · [port](voxels/CR05-liche.vox) | Motion draft |
 | CR05-skeleton | [skeleton](editable/CR05-skeleton.glb) | 8 | [display](voxels/CR05-skeleton.uwvc) · [port](voxels/CR05-skeleton.vox) | Motion draft |
-| CR06 | [Unarmoured goblin](editable/CR06-unarmoured-goblin.glb.gz) | 8 | [display](voxels/CR06.uwvc) · [port](voxels/CR06.vox) | Frozen v5 |
-| CR07 | [Armoured goblin](editable/CR07-armoured-goblin.glb) | 8 | [display](voxels/CR07.uwvc) · [port](voxels/CR07.vox) | Frozen v13 |
+| CR06 | [Unarmoured goblin](editable/CR06-unarmoured-goblin.glb.gz) | 8 | [display](voxels/CR06.uwvc) · [port](voxels/CR06.vox) | Combat review |
+| CR07 | [Armoured goblin](editable/CR07-armoured-goblin.glb) | 8 | [display](voxels/CR07.uwvc) · [port](voxels/CR07.vox) | Combat review |
 | CR10 | [Giant spider](editable/CR10-giant-spider.glb), [Wolf spider](editable/CR10-wolf-spider.glb), [Dread spider](editable/CR10-dread-spider.glb) | 8 | [display](voxels/CR10.uwvc) · [port](voxels/CR10.vox) | Combat review |
 | CR11 | [lurker](editable/CR11-lurker.glb), [deep lurker](editable/CR11-deep-lurker.glb) | 8 | [display](voxels/CR11.uwvc.xz) · [port](voxels/CR11.vox.xz) | Combat review |
 | CR12 | [snow cat](editable/CR12-snow-cat.glb), [trilkhun](editable/CR12-trilkhun.glb) | 8 | [display](voxels/CR12.uwvc.xz) · [port](voxels/CR12.vox.xz) | Combat review |
@@ -111,3 +111,7 @@ python3 unpack.py
 Open [lethe/project.godot](lethe/project.godot) in Godot 4.3 and run the scene. Drag to rotate, scroll to zoom, use the arrow keys to change the clip, V to switch resolution, Space to pause and R to reset.
 
 Both versions have eight animation slots and 121 poses. The compact version fits the body and equipment on one grid at 182 cells standing height. The 232-cell version keeps equipment separate. Add the per-frame offsets in [offsets.json](lethe/detail/offsets.json) to the equipment origin before scaling. The viewer uses 58 palette entries including zero. Individual mail links can shift between poses. The larger grids and palette have not been tested in the live game.
+
+## Goblins in Godot
+
+Run `python tools/uw2_fighter_palette.py /path/to/UW2` from the repository root. The installer uses the local game palette and writes the goblin packs to `port/uw2/CR06/0` and `port/uw2/CR07/0`. Set the model path to the absolute path of `port` in a Godot build with the UW2 goblin bindings. Items 73 and 74 use palette 0. Select `model` or `voxel` for 3D playback.

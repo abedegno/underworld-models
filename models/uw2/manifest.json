@@ -218,7 +218,7 @@
     "vox": "voxels/CR05-skeleton.vox"
   },
   "CR06": {
-    "status": "Frozen v5",
+    "status": "Combat review",
     "smooth": {
       "Unarmoured goblin": {
         "file": "editable/CR06-unarmoured-goblin.glb.gz",
@@ -238,7 +238,7 @@
     "vox": "voxels/CR06.vox"
   },
   "CR07": {
-    "status": "Frozen v13",
+    "status": "Combat review",
     "smooth": {
       "Armoured goblin": {
         "file": "editable/CR07-armoured-goblin.glb",

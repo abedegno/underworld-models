@@ -1,6 +1,7 @@
-"""Unpack CR16, CR26 and CR30–CR33 voxels and build the local RGB-to-palette index table from a UW2 installation."""
+"""Unpack CR06, CR07, CR16, CR26 and CR30–CR33 voxels and build the local RGB-to-palette index table from a UW2 installation."""
 import argparse
 import gzip
+import json
 import lzma
 import shutil
 from pathlib import Path
@@ -8,26 +9,28 @@ from pathlib import Path
 import numpy as np
 from scipy.spatial import cKDTree
 
-from uwmodels import uwvx
+from uwmodels import uwvc, uwvx
 from uwmodels.game import main_palette
 
 
-def lookup(palette):
+def lookup(palette, slots=None):
     # Skip transparency, transfer colours and reserved slots. Red varies fastest.
     blue, green, red = np.indices((32, 32, 32)).reshape(3, -1)
     rgb = np.column_stack((red, green, blue)) * 255 / 31
-    indices = cKDTree(palette[1:249]).query(rgb)[1] + 1
+    if slots is None:
+        slots = np.arange(1, 249)
+    indices = slots[cKDTree(palette[slots]).query(rgb)[1]]
     return indices.astype(np.uint8).tobytes()
 
 
-def install_fighters(repo, table, body, fighters):
+def install_fighters(repo, table, body, fighters, *, shared_voxels=False):
     """Use the gallery source files for the port to avoid another copy in Git."""
     root = repo / "models/uw2"
     for name, folder in fighters:
         stem = body + "-" + name
         dest = repo / "port/uw2" / body / folder
         dest.mkdir(parents=True, exist_ok=True)
-        source = root / "voxels" / (stem + ".vox")
+        source = root / "voxels" / ((body if shared_voxels else stem) + ".vox")
         packed = source.with_suffix(".vox.xz")
         data = lzma.decompress(packed.read_bytes()) if packed.exists() else source.read_bytes()
         model, _ = uwvx.parse(data)
@@ -44,12 +47,27 @@ def install_fighters(repo, table, body, fighters):
         print(dest)
 
 
+def install_goblins(repo, palette):
+    for body, name in (("CR06", "unarmoured-goblin"), ("CR07", "armoured-goblin")):
+        # Match the tested Godot pack. Keep smooth colours in the goblin ramp.
+        _, colours = uwvc.read_uwvc(repo / "models/uw2/voxels" / (body + ".uwvc"))
+        ramp = [colours[0][i] for i in range(32)]
+        # Exclude transparent, black and shadow slots from the smooth lookup.
+        slots = cKDTree(palette[1:249]).query(ramp[2:31])[1] + 1
+        table = lookup(palette, slots)
+        install_fighters(repo, table, body, [(name, "0")], shared_voxels=True)
+        dest = repo / "port/uw2" / body / "0"
+        (dest / "model-palettes.json").write_text(json.dumps([ramp]))
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("uw2", type=Path, help="UW2 folder containing DATA/PALS.DAT")
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[1] / "port/uw2/CR30"
-    table = lookup(main_palette(args.uw2))
+    palette = main_palette(args.uw2)
+    table = lookup(palette)
+    install_goblins(root.parents[2], palette)
     for mesh in sorted(root.glob("*/0-smooth.glb")):
         voxels = mesh.with_name("motion.vox")
         data = gzip.decompress(mesh.with_name("motion.vox.gz").read_bytes())
