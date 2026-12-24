@@ -1,6 +1,6 @@
 # Ultima Underworld II · Creature models
 
-The collection has 105 smooth models in 87 entries. Each entry groups the characters that share one voxel animation. Named characters have individual models even when they share a sprite in the game.
+The collection has 106 smooth models in 88 entries. Each entry groups the characters that share one voxel animation. Named characters have individual models even when they share a sprite in the game.
 
 Choose a smooth model below to download it and open it in Blender. Extract files ending in `.gz` or `.xz` first. These use lossless compression to keep files under the repository's 50 MiB limit. The [manifest](manifest.json) lists each model's animation names and companion files.
 
@@ -44,6 +44,7 @@ These are development assets. Combat review models have eight slots. Where DOS r
 | CR20-rawstag | [Rawstag](editable/CR20-rawstag.glb) | 8 | [display](voxels/CR20-rawstag.uwvc) · [port](voxels/CR20-rawstag.vox) | Combat review |
 | CR21 | [hordling](editable/CR21-hordling.glb), [despoiler](editable/CR21-despoiler.glb), [destroyer](editable/CR21-destroyer.glb) | 9 | [display](voxels/CR21.uwvc) · [port](voxels/CR21.vox) | Combat approved |
 | CR22 | [earth golem](editable/CR22-earth-golem.glb), [ice golem](editable/CR22-ice-golem.glb), [metal golem](editable/CR22-metal-golem.glb) | 8 | [display](voxels/CR22.uwvc.xz) · [port](voxels/CR22.vox.xz) | Combat review |
+| CR22-sentinel-868 | [Sentinel 868](editable/CR22-sentinel-868.glb) | 8 | [display](voxels/CR22-sentinel-868.uwvc) · [port](voxels/CR22-sentinel-868.vox) | Combat review |
 | CR23 | [fire elemental](editable/CR23-fire-elemental.glb.gz) | 8 | [display](voxels/CR23.uwvc.xz) · [port](voxels/CR23.vox.xz) | Combat review |
 | CR24 | [reaper](editable/CR24-reaper.glb), [dire reaper](editable/CR24-dire-reaper.glb) | 8 | [display](voxels/CR24.uwvc.xz) · [port](voxels/CR24.vox.xz) | Combat review |
 | CR25-british | [Lord British](editable/CR25-lord-british.glb) | 8 | [display](voxels/CR25-british.uwvc) · [port](voxels/CR25-british.vox) | Combat review |
@@ -143,3 +144,9 @@ Run `python tools/uw2_fighter_palette.py /path/to/UW2` to build `port/uw2/CR20/1
 Rawstag shares the great troll sprite with Garg and Blog. His model has a darker beard and violet eyes. Each eye occupies one voxel in every pose. Both stone throws release on the fourth pose.
 
 Run `python tools/uw2_fighter_palette.py /path/to/UW2` to build `port/uw2/CR20/86`. The matching Godot override selects identity 86 on level 69, object 242. Godot draws the blue outline separately. The gallery shows the underlying model.
+
+## Sentinel 868
+
+Sentinel 868 uses portrait 73 and the ice golem sprite. He folds his arms at rest, and his eyes turn red in the combat stance. All four attack slots use the same right-handed punch. The death animation breaks the body into 104 fragments.
+
+Run `python tools/uw2_fighter_palette.py /path/to/UW2` to build `port/uw2/CR22/74`. The matching Godot override selects identity 74 on level 25, object 230. Other ice golems keep their existing appearance.
