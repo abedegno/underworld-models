@@ -6,9 +6,11 @@ Choose a smooth model below to download it and open it in Blender. Extract files
 
 The **display** files include voxel poses and colours in UWVC format. The **port** files contain the matching UWVX geometry with colour indices. The .vox extension here means UWVX, not MagicaVoxel. Use the [UWVC reader](../../tools/uwmodels/uwvc.py) to get the colour tables in the order shown for each row.
 
+The published gallery loads smooth models and browser-ready voxel files from the same Git commit on raw.githubusercontent.com. Local builds with `python site/build.py . _site` include those files locally.
+
 The gallery build converts XZ archives to gzip for browser playback. For local use, run `python3 unpack.py` here to extract all compressed files without overwriting existing models. Use the matching display palette for models with extra effects. For example, the CR27 staff and sparks use colour indices 32–34.
 
-These are development assets. Drafts often cover only a single loop. Review versions may share motion between attack slots. Frozen versions are the archived goblin builds. Browse the [UW2 gallery](https://abedegno.github.io/underworld-models/?kind=uw2) to compare the smooth and voxel models. Lethe uses the compact 182-cell version online. The UW1 packing tools only support the first game.
+These are development assets. Combat review models have eight slots. Where DOS repeats an animation, multiple slots may show the same motion. For example, the generic ghosts reuse idle for stab and secondary. Review versions may share motion between attack slots. Frozen versions are the archived goblin builds. Browse the [UW2 gallery](https://abedegno.github.io/underworld-models/?kind=uw2) to compare the smooth and voxel models. Lethe uses the compact 182-cell version online. The UW1 packing tools only support the first game.
 
 | ID | Smooth models in slot order | Clips per model | Voxels | Stage |
 | --- | --- | ---: | --- | --- |
@@ -27,19 +29,19 @@ These are development assets. Drafts often cover only a single loop. Review vers
 | CR13 | [vorz](editable/CR13-vorz.glb) | 8 | [display](voxels/CR13.uwvc.xz) · [port](voxels/CR13.vox.xz) | Combat review |
 | CR14 | [headless](editable/CR14-headless.glb) | 8 | [display](voxels/CR14.uwvc.xz) · [port](voxels/CR14.vox.xz) | Combat review |
 | CR15 | [Talorid](editable/CR15-talorid.glb) | 8 | [display](voxels/CR15.uwvc) · [port](voxels/CR15.vox) | Motion draft |
-| CR16 | [ghost](editable/CR16-ghost.glb), [dire ghost](editable/CR16-dire-ghost.glb), [haunt](editable/CR16-haunt.glb) | 1 | [display](voxels/CR16.uwvc) · [port](voxels/CR16.vox) | Motion draft |
+| CR16 | [ghost](editable/CR16-ghost.glb), [dire ghost](editable/CR16-dire-ghost.glb), [haunt](editable/CR16-haunt.glb) | 8 | [display](voxels/CR16.uwvc.xz) · [port](voxels/CR16.vox.xz) | Combat review |
 | CR16-beatrice | [Beatrice](editable/CR16-beatrice.glb.gz) | 8 | [display](voxels/CR16-beatrice.uwvc.xz) · [port](voxels/CR16-beatrice.vox.xz) | Combat review |
 | CR16-helena | [Helena](editable/CR16-helena.glb.gz) | 8 | [display](voxels/CR16-helena.uwvc.xz) · [port](voxels/CR16-helena.vox.xz) | Combat review |
 | CR16-molloy | [Molloy](editable/CR16-molloy.glb.gz) | 8 | [display](voxels/CR16-molloy.uwvc.xz) · [port](voxels/CR16-molloy.vox.xz) | Combat review |
 | CR16-reef | [Reef](editable/CR16-reef.glb.gz) | 8 | [display](voxels/CR16-reef.uwvc.xz) · [port](voxels/CR16-reef.vox.xz) | Combat review |
 | CR16-silanus | [Silanus](editable/CR16-silanus.glb.gz) | 8 | [display](voxels/CR16-silanus.uwvc.xz) · [port](voxels/CR16-silanus.vox.xz) | Combat review |
 | CR16-trystero | [Trystero](editable/CR16-trystero.glb.gz) | 8 | [display](voxels/CR16-trystero.uwvc.xz) · [port](voxels/CR16-trystero.vox.xz) | Combat review |
-| CR17 | [brain creature](editable/CR17-brain-creature.glb) | 1 | [display](voxels/CR17.uwvc) · [port](voxels/CR17.vox) | Motion draft |
-| CR20 | [great troll](editable/CR20-great-troll.glb), [yeti](editable/CR20-yeti.glb) | 3 | [display](voxels/CR20.uwvc) · [port](voxels/CR20.vox) | Motion draft |
+| CR17 | [brain creature](editable/CR17-brain-creature.glb) | 8 | [display](voxels/CR17.uwvc.xz) · [port](voxels/CR17.vox.xz) | Combat review |
+| CR20 | [great troll](editable/CR20-great-troll.glb), [yeti](editable/CR20-yeti.glb) | 8 | [display](voxels/CR20.uwvc.xz) · [port](voxels/CR20.vox.xz) | Combat review |
 | CR21 | [hordling](editable/CR21-hordling.glb), [despoiler](editable/CR21-despoiler.glb), [destroyer](editable/CR21-destroyer.glb) | 9 | [display](voxels/CR21.uwvc) · [port](voxels/CR21.vox) | Combat approved |
-| CR22 | [earth golem](editable/CR22-earth-golem.glb), [ice golem](editable/CR22-ice-golem.glb), [metal golem](editable/CR22-metal-golem.glb) | 1 | [display](voxels/CR22.uwvc) · [port](voxels/CR22.vox) | Motion draft |
+| CR22 | [earth golem](editable/CR22-earth-golem.glb), [ice golem](editable/CR22-ice-golem.glb), [metal golem](editable/CR22-metal-golem.glb) | 8 | [display](voxels/CR22.uwvc.xz) · [port](voxels/CR22.vox.xz) | Combat review |
 | CR23 | [fire elemental](editable/CR23-fire-elemental.glb.gz) | 8 | [display](voxels/CR23.uwvc.xz) · [port](voxels/CR23.vox.xz) | Combat review |
-| CR24 | [reaper](editable/CR24-reaper.glb), [dire reaper](editable/CR24-dire-reaper.glb) | 1 | [display](voxels/CR24.uwvc) · [port](voxels/CR24.vox) | Motion draft |
+| CR24 | [reaper](editable/CR24-reaper.glb), [dire reaper](editable/CR24-dire-reaper.glb) | 8 | [display](voxels/CR24.uwvc.xz) · [port](voxels/CR24.vox.xz) | Combat review |
 | CR25-british | [Lord British](editable/CR25-lord-british.glb) | 8 | [display](voxels/CR25-british.uwvc) · [port](voxels/CR25-british.vox) | Combat review |
 | CR25-thibris | [Lord Thibris](editable/CR25-lord-thibris.glb.gz) | 8 | [display](voxels/CR25-thibris.uwvc) · [port](voxels/CR25-thibris.vox) | Combat review |
 | CR25-umbria | [Lord Umbria](editable/CR25-lord-umbria.glb) | 8 | [display](voxels/CR25-umbria.uwvc) · [port](voxels/CR25-umbria.vox) | Combat review |
@@ -90,8 +92,8 @@ These are development assets. Drafts often cover only a single loop. Review vers
 | CR33-kintara | [Kintara](editable/CR33-kintara.glb) | 8 | [display](voxels/CR33-kintara.uwvc.xz) · [port](voxels/CR33-kintara.vox.xz) | Combat review |
 | CR33-mystell | [Mystell](editable/CR33-mystell.glb) | 8 | [display](voxels/CR33-mystell.uwvc.xz) · [port](voxels/CR33-mystell.vox.xz) | Combat review |
 | CR33-mystell-ethereal | [Mystell (Ethereal)](editable/CR33-mystell-ethereal.glb) | 8 | [display](voxels/CR33-mystell-ethereal.uwvc.xz) · [port](voxels/CR33-mystell-ethereal.vox.xz) | Combat review |
-| CR34 | [stickman](editable/CR34-stickman.glb) | 2 | [display](voxels/CR34.uwvc) · [port](voxels/CR34.vox) | Motion review |
-| CR35 | [gazer](editable/CR35-gazer.glb) | 2 | [display](voxels/CR35.uwvc) · [port](voxels/CR35.vox) | Motion review |
+| CR34 | [stickman](editable/CR34-stickman.glb) | 8 | [display](voxels/CR34.uwvc.xz) · [port](voxels/CR34.vox.xz) | Combat review |
+| CR35 | [gazer](editable/CR35-gazer.glb) | 8 | [display](voxels/CR35.uwvc.xz) · [port](voxels/CR35.vox.xz) | Combat review |
 | CR36-lethe | [Lethe](editable/CR36-lethe.glb) | 8 | [display](voxels/CR36-lethe.uwvc) · [port](voxels/CR36-lethe.vox) | Motion review |
 | CR37-0 | [Unnamed 0](editable/CR37-0-unnamed-0.glb) | 2 | [display](voxels/CR37-0.uwvc) · [port](voxels/CR37-0.vox) | Motion review |
 | CR37-1 | [Unnamed 1](editable/CR37-1-unnamed-1.glb) | 2 | [display](voxels/CR37-1.uwvc) · [port](voxels/CR37-1.vox) | Motion review |

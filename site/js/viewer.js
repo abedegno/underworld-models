@@ -289,6 +289,8 @@ async function showMode(mode) {
   scene.remove(...scene.children.filter(o => o.userData.model));
   object.userData.model = true;
   scene.add(object);
+  // Generic ghosts carry alpha in the GLB only. Fade the whole voxel surface once.
+  if (m.id === "CR16") renderer.domElement.style.opacity = mode === "voxels" ? "0.83" : "1";
   fit(object);   // before the colouring's texture arrives, so a slow one never leaves the view empty
   if (mode === "smooth" && mixer && !action && $("clip").value) playClip($("clip").value);   // first shown after the voxels
   if (mode === "smooth" && m.colourings.length) setColouring(Number($("colour").value || 0));
