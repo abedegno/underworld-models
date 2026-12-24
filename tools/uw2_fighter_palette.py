@@ -61,7 +61,7 @@ def install_named_goblins(repo, palette):
     table = lookup(palette, np.arange(1, 240))
     groups = {
         "CR06": [("milenus", "16"), ("dripper", "146"), ("rogwump", "147")],
-        "CR07": [("borne", "3")],
+        "CR07": [("borne", "3"), ("freemis", "11"), ("janar", "17")],
     }
     for body, goblins in groups.items():
         install_fighters(repo, table, body, goblins)

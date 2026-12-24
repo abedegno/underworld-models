@@ -47,3 +47,9 @@ test("Borne uses CHARHEAD 2 without changing the shared armoured goblin", () => 
   assert.deepEqual(spriteIdentity({id: "CR07-borne"}), [2, 0]);
   assert.deepEqual(spriteIdentity({id: "CR07", slot: 0}), [null, 0]);
 });
+
+test("Freemis and Janar share GHED 10 and the armoured goblin palette", () => {
+  for (const id of ["CR07-freemis", "CR07-janar"]) {
+    assert.deepEqual(spriteIdentity({id}), [10, 0, "GHED"]);
+  }
+});
