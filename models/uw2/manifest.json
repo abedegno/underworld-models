@@ -357,6 +357,46 @@
     "uwvc": "voxels/CR07-borne.uwvc",
     "vox": "voxels/CR07-borne.vox"
   },
+  "CR07-freemis": {
+    "status": "Combat review",
+    "smooth": {
+      "Freemis": {
+        "file": "editable/CR07-freemis.glb",
+        "animations": [
+          "idle",
+          "walking",
+          "idle_combat",
+          "attack_bash",
+          "attack_slash",
+          "attack_stab",
+          "attack_secondary",
+          "death"
+        ]
+      }
+    },
+    "uwvc": "voxels/CR07-freemis.uwvc",
+    "vox": "voxels/CR07-freemis.vox"
+  },
+  "CR07-janar": {
+    "status": "Combat review",
+    "smooth": {
+      "Janar": {
+        "file": "editable/CR07-janar.glb",
+        "animations": [
+          "idle",
+          "walking",
+          "idle_combat",
+          "attack_bash",
+          "attack_slash",
+          "attack_stab",
+          "attack_secondary",
+          "death"
+        ]
+      }
+    },
+    "uwvc": "voxels/CR07-janar.uwvc",
+    "vox": "voxels/CR07-janar.vox"
+  },
   "CR10": {
     "status": "Combat review",
     "smooth": {
