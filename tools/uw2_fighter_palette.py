@@ -56,13 +56,16 @@ def install_morphius(repo, palette):
     (repo / "port/uw2/CR05/30/model-palettes.json").write_text(json.dumps([ramp]))
 
 
-def install_garg(repo, palette):
+def install_great_trolls(repo, palette):
     table = lookup(palette, np.arange(1, 240))
-    install_fighters(repo, table, "CR20", [("garg", "4")])
-    _, colours = uwvc.read_uwvc(repo / "models/uw2/voxels/CR20-garg.uwvc")
-    # Slot 32 carries the stone. The game loader expects 35 entries for extended palettes.
-    ramp = [colours[0][i] for i in range(35)]
-    (repo / "port/uw2/CR20/4/model-palettes.json").write_text(json.dumps([ramp]))
+    fighters = [("garg", "4"), ("blog", "101")]
+    install_fighters(repo, table, "CR20", fighters)
+    for name, identity in fighters:
+        _, colours = uwvc.read_uwvc(repo / f"models/uw2/voxels/CR20-{name}.uwvc")
+        # Slot 32 carries the stone in the extended palette.
+        ramp = [colours[0][i] for i in range(35)]
+        folder = repo / "port/uw2/CR20" / identity
+        (folder / "model-palettes.json").write_text(json.dumps([ramp]))
 
 
 def install_goblins(repo, palette):
@@ -86,7 +89,7 @@ if __name__ == "__main__":
     palette = main_palette(args.uw2)
     table = lookup(palette)
     install_morphius(root.parents[2], palette)
-    install_garg(root.parents[2], palette)
+    install_great_trolls(root.parents[2], palette)
     install_goblins(root.parents[2], palette)
     for mesh in sorted(root.glob("*/0-smooth.glb")):
         voxels = mesh.with_name("motion.vox")

@@ -2,30 +2,33 @@ import json
 from pathlib import Path
 
 import numpy as np
+import pytest
 
-from uw2_fighter_palette import install_garg
+from uw2_fighter_palette import install_great_trolls
 from uwmodels import uwvc, uwvx
 
 
-def test_garg_install(tmp_path):
+@pytest.mark.parametrize("name,identity", [("Garg", "4"), ("Blog", "101")])
+def test_troll_install(tmp_path, name, identity):
+    key = "CR20-" + name.lower()
     source = Path(__file__).resolve().parents[2] / "models/uw2"
     (tmp_path / "models").mkdir()
     (tmp_path / "models/uw2").symlink_to(source, target_is_directory=True)
-    install_garg(tmp_path, np.arange(256, dtype=np.uint8)[:, None].repeat(3, axis=1))
-    folder = tmp_path / "port/uw2/CR20/4"
+    install_great_trolls(tmp_path, np.arange(256, dtype=np.uint8)[:, None].repeat(3, axis=1))
+    folder = tmp_path / "port/uw2/CR20" / identity
     manifest = json.loads((source / "manifest.json").read_text())
-    assert {"CR20", "CR20-garg"} <= manifest.keys()
-    entry = manifest["CR20-garg"]
-    smooth = entry["smooth"]["Garg"]
+    assert {"CR20", key} <= manifest.keys()
+    entry = manifest[key]
+    smooth = entry["smooth"][name]
     assert (folder / "0-smooth.glb").read_bytes() == (source / smooth["file"]).read_bytes()
     model, colours = uwvc.read_uwvc(source / entry["uwvc"])
     assert (folder / "motion.vox").read_bytes() == uwvx.tobytes(model)
     assert set(model.clips) == set(smooth["animations"])
-    for name, frames in model.clips.items():
-        assert len(frames) == (5 if name in ("attack_bash", "attack_slash") else 6)
+    for clip, frames in model.clips.items():
+        assert len(frames) == (5 if clip in ("attack_bash", "attack_slash") else 6)
         for i, frame in enumerate(frames):
             assert len(frame) <= 50000
-            held = name in ("attack_stab", "attack_secondary") and i in (1, 2)
+            held = clip in ("attack_stab", "attack_secondary") and i in (1, 2)
             assert np.any(frame[:, 3] == 32) == held
     assert json.loads((folder / "model-palettes.json").read_text()) == [
         [list(colours[0][i]) for i in range(35)]
@@ -34,10 +37,11 @@ def test_garg_install(tmp_path):
     assert len(lut) == 32768 and 0 < min(lut) <= max(lut) < 240
 
 
-def test_garg_thumb_weights():
+@pytest.mark.parametrize("slug", ["garg", "blog"])
+def test_troll_thumb_weights(slug):
     from uwmodels import gltf
 
-    asset = Path(__file__).resolve().parents[2] / "models/uw2/editable/CR20-garg.glb"
+    asset = Path(__file__).resolve().parents[2] / f"models/uw2/editable/CR20-{slug}.glb"
     model = gltf.read(asset)
     skin = model.json["skins"][0]
     names = [model.json["nodes"][i]["name"] for i in skin["joints"]]

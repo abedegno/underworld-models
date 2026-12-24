@@ -668,6 +668,26 @@
     "uwvc": "voxels/CR20.uwvc.xz",
     "vox": "voxels/CR20.vox.xz"
   },
+  "CR20-blog": {
+    "status": "Combat review",
+    "smooth": {
+      "Blog": {
+        "file": "editable/CR20-blog.glb",
+        "animations": [
+          "idle",
+          "walking",
+          "idle_combat",
+          "attack_bash",
+          "attack_slash",
+          "attack_stab",
+          "attack_secondary",
+          "death"
+        ]
+      }
+    },
+    "uwvc": "voxels/CR20-blog.uwvc",
+    "vox": "voxels/CR20-blog.vox"
+  },
   "CR20-garg": {
     "status": "Combat review",
     "smooth": {
