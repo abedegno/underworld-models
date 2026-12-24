@@ -36,3 +36,9 @@ test("CR16 named ghosts select their own portrait and DOS palette", () => {
     assert.deepEqual(spriteIdentity({id: "CR16", slot}), [null, slot]);
   }
 });
+
+test("named unarmoured goblins resolve their own DOS portraits", () => {
+  assert.deepEqual(spriteIdentity({id: "CR06-milenus"}), [15, 0]);
+  assert.deepEqual(spriteIdentity({id: "CR06-dripper"}), [145, 0]);
+  assert.deepEqual(spriteIdentity({id: "CR06-rogwump"}), [9, 0, "GHED"]);
+});

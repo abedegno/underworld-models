@@ -297,6 +297,26 @@
     "uwvc": "voxels/CR06-dripper.uwvc",
     "vox": "voxels/CR06-dripper.vox"
   },
+  "CR06-rogwump": {
+    "status": "Combat review",
+    "smooth": {
+      "Rogwump": {
+        "file": "editable/CR06-rogwump.glb",
+        "animations": [
+          "idle",
+          "walking",
+          "idle_combat",
+          "attack_bash",
+          "attack_slash",
+          "attack_stab",
+          "attack_secondary",
+          "death"
+        ]
+      }
+    },
+    "uwvc": "voxels/CR06-rogwump.uwvc",
+    "vox": "voxels/CR06-rogwump.vox"
+  },
   "CR07": {
     "status": "Combat review",
     "smooth": {
