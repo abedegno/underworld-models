@@ -7,6 +7,7 @@ const identities = {
   "CR05-morphius": [29, 1],
   "CR16-molloy": [23, 0], "CR16-helena": [24, 1], "CR16-trystero": [25, 0],
   "CR16-reef": [27, 1], "CR16-silanus": [33, 0], "CR16-beatrice": [72, 1],
+  "CR20-garg": [3, 0],
   "CR25-british": [141, 0], "CR25-thibris": [49, 0], "CR25-umbria": [30, 1],
   "CR26-merzan": [104, 1], "CR26-praecor-loth": [31, 2],
   "CR26-nelson": [138, 0], "CR26-nystul": [129, 1], "CR26-zoranthus": [95, 1],
