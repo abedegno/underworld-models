@@ -277,6 +277,26 @@
     "uwvc": "voxels/CR06-milenus.uwvc",
     "vox": "voxels/CR06-milenus.vox"
   },
+  "CR06-dripper": {
+    "status": "Combat review",
+    "smooth": {
+      "The Dripper": {
+        "file": "editable/CR06-dripper.glb",
+        "animations": [
+          "idle",
+          "walking",
+          "idle_combat",
+          "attack_bash",
+          "attack_slash",
+          "attack_stab",
+          "attack_secondary",
+          "death"
+        ]
+      }
+    },
+    "uwvc": "voxels/CR06-dripper.uwvc",
+    "vox": "voxels/CR06-dripper.vox"
+  },
   "CR07": {
     "status": "Combat review",
     "smooth": {
