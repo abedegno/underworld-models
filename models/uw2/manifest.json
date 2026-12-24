@@ -708,6 +708,26 @@
     "uwvc": "voxels/CR20-garg.uwvc",
     "vox": "voxels/CR20-garg.vox"
   },
+  "CR20-rawstag": {
+    "status": "Combat review",
+    "smooth": {
+      "Rawstag": {
+        "file": "editable/CR20-rawstag.glb",
+        "animations": [
+          "idle",
+          "walking",
+          "idle_combat",
+          "attack_bash",
+          "attack_slash",
+          "attack_stab",
+          "attack_secondary",
+          "death"
+        ]
+      }
+    },
+    "uwvc": "voxels/CR20-rawstag.uwvc",
+    "vox": "voxels/CR20-rawstag.vox"
+  },
   "CR21": {
     "status": "Combat approved",
     "smooth": {

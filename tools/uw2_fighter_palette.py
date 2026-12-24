@@ -58,7 +58,7 @@ def install_morphius(repo, palette):
 
 def install_great_trolls(repo, palette):
     table = lookup(palette, np.arange(1, 240))
-    fighters = [("garg", "4"), ("blog", "101")]
+    fighters = [("garg", "4"), ("blog", "101"), ("rawstag", "86")]
     install_fighters(repo, table, "CR20", fighters)
     for name, identity in fighters:
         _, colours = uwvc.read_uwvc(repo / f"models/uw2/voxels/CR20-{name}.uwvc")
