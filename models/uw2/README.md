@@ -1,6 +1,6 @@
 # Ultima Underworld II · Creature models
 
-The collection has 117 smooth models in 99 entries. Each entry groups the characters that share one voxel animation. Named characters have individual models even when they share a sprite in the game.
+The collection has 118 smooth models in 100 entries. Each entry groups the characters that share one voxel animation. Named characters have individual models even when they share a sprite in the game.
 
 Choose a smooth model below to download it and open it in Blender. Extract files ending in `.gz` or `.xz` first. These use lossless compression to keep files under the repository's 50 MiB limit. The [manifest](manifest.json) lists each model's animation names and companion files.
 
@@ -19,6 +19,7 @@ These are development assets. Combat review models have eight slots. Where DOS r
 | CR02 | [Tan giant rat](editable/CR02-tan-giant-rat.glb), [Grey giant rat](editable/CR02-grey-giant-rat.glb) | 8 | [display](voxels/CR02.uwvc) · [port](voxels/CR02.vox) | Combat review |
 | CR03 | [flesh slug](editable/CR03-flesh-slug.glb), [acid slug](editable/CR03-acid-slug.glb) | 8 | [display](voxels/CR03.uwvc.xz) · [port](voxels/CR03.vox.xz) | Combat review |
 | CR04 | [imp](editable/CR04-imp.glb), [mongbat](editable/CR04-mongbat.glb) | 8 | [display](voxels/CR04.uwvc.xz) · [port](voxels/CR04.vox.xz) | Combat approved |
+| CR04-listener | [The Listener](editable/CR04-listener.glb) | 8 | [display](voxels/CR04-listener.uwvc.xz) · [port](voxels/CR04-listener.vox.xz) | Combat approved |
 | CR05-liche | [liche](editable/CR05-liche.glb) | 8 | [display](voxels/CR05-liche.uwvc) · [port](voxels/CR05-liche.vox) | Motion draft |
 | CR05-morphius | [Morphius](editable/CR05-morphius.glb) | 8 | [display](voxels/CR05-morphius.uwvc) · [port](voxels/CR05-morphius.vox) | Combat review |
 | CR05-skeleton | [skeleton](editable/CR05-skeleton.glb) | 8 | [display](voxels/CR05-skeleton.uwvc) · [port](voxels/CR05-skeleton.vox) | Motion draft |
@@ -214,3 +215,9 @@ Borne uses portrait 2 from CHARHEAD. He shares Rogwump’s facial likeness and c
 Sentinel 868 uses portrait 73 and the ice golem sprite. He folds his arms at rest, and his eyes turn red in the combat stance. All four attack slots use the same right-handed punch. The death animation breaks the body into 104 fragments.
 
 Run `python tools/uw2_fighter_palette.py /path/to/UW2` to build `port/uw2/CR22/74`. The matching Godot override selects identity 74 on level 25, object 230. Other ice golems keep their existing appearance.
+
+## Imps and Mongbats
+
+Run `python tools/uw2_fighter_palette.py /path/to/UW2` to install the three appearances under `port/uw2/CR04/`. A Godot build with CR04 support selects the shared Imp in folder `0` for item 75 and the Mongbat in `1` for item 71. The two share motion with separate colour tables.
+
+The Listener uses folder `145` on level 4 at object 201. His larger ears and lowered claws distinguish him from the shared Imp. The gallery pairs him with CHARHEAD 144 and the original Imp sprite. If the named files are missing, Godot uses the shared Imp.

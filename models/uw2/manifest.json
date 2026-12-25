@@ -177,6 +177,26 @@
     "uwvc": "voxels/CR04.uwvc.xz",
     "vox": "voxels/CR04.vox.xz"
   },
+  "CR04-listener": {
+    "status": "Combat approved",
+    "smooth": {
+      "The Listener": {
+        "file": "editable/CR04-listener.glb",
+        "animations": [
+          "idle",
+          "walking",
+          "idle_combat",
+          "attack_bash",
+          "attack_slash",
+          "attack_stab",
+          "attack_secondary",
+          "death"
+        ]
+      }
+    },
+    "uwvc": "voxels/CR04-listener.uwvc.xz",
+    "vox": "voxels/CR04-listener.vox.xz"
+  },
   "CR05-liche": {
     "status": "Motion draft",
     "smooth": {
