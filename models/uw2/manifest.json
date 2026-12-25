@@ -610,7 +610,7 @@
     "vox": "voxels/CR14.vox.xz"
   },
   "CR15": {
-    "status": "Motion draft",
+    "status": "Combat review",
     "smooth": {
       "Talorid": {
         "file": "editable/CR15-talorid.glb",
@@ -628,6 +628,46 @@
     },
     "uwvc": "voxels/CR15.uwvc",
     "vox": "voxels/CR15.vox"
+  },
+  "CR15-vorz-ductosnore": {
+    "status": "Combat review",
+    "smooth": {
+      "Vorz Ductosnore": {
+        "file": "editable/CR15-vorz-ductosnore.glb",
+        "animations": [
+          "idle",
+          "walking",
+          "idle_combat",
+          "attack_bash",
+          "attack_slash",
+          "attack_stab",
+          "attack_secondary",
+          "death"
+        ]
+      }
+    },
+    "uwvc": "voxels/CR15-vorz-ductosnore.uwvc",
+    "vox": "voxels/CR15-vorz-ductosnore.vox"
+  },
+  "CR15-historian": {
+    "status": "Combat review",
+    "smooth": {
+      "Historian": {
+        "file": "editable/CR15-historian.glb",
+        "animations": [
+          "idle",
+          "walking",
+          "idle_combat",
+          "attack_bash",
+          "attack_slash",
+          "attack_stab",
+          "attack_secondary",
+          "death"
+        ]
+      }
+    },
+    "uwvc": "voxels/CR15-historian.uwvc",
+    "vox": "voxels/CR15-historian.vox"
   },
   "CR16": {
     "status": "Combat review",

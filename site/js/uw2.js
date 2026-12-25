@@ -8,6 +8,7 @@ const identities = {
   "CR06-milenus": [15, 0], "CR06-dripper": [145, 0], "CR06-rogwump": [9, 0, "GHED"],
   "CR07-borne": [2, 0], "CR07-freemis": [10, 0, "GHED"], "CR07-janar": [10, 0, "GHED"],
   "CR12-blackie": [23, 1, "GHED"], "CR12-josie": [23, 1, "GHED"], "CR12-beauty": [23, 1, "GHED"],
+  "CR15": [20, 0, "GHED"], "CR15-vorz-ductosnore": [152, 0], "CR15-historian": [155, 0],
   "CR16-molloy": [23, 0], "CR16-helena": [24, 1], "CR16-trystero": [25, 0],
   "CR16-reef": [27, 1], "CR16-silanus": [33, 0], "CR16-beatrice": [72, 1],
   "CR20-blog": [100, 0], "CR20-garg": [3, 0], "CR20-rawstag": [85, 0],
