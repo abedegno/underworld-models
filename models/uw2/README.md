@@ -10,7 +10,7 @@ The published gallery loads smooth models and browser-ready voxel files from the
 
 The gallery build converts XZ archives to gzip for browser playback. For local use, run `python3 unpack.py` here to extract all compressed files without overwriting existing models. Use the matching display palette for models with extra effects. For example, the CR27 staff and sparks use colour indices 32–34.
 
-These are development assets. Combat review models have eight slots. Where DOS repeats an animation, multiple slots may show the same motion. For example, the generic ghosts reuse idle for stab and secondary. Review versions may share motion between attack slots. The goblins share a centred head and body. CR06 carries a club and repeats one bash across all four attacks. CR07 carries a sword and wears mail, boots and a helmet that comes off during the fall. Browse the [UW2 gallery](https://abedegno.github.io/underworld-models/?kind=uw2) to compare the smooth and voxel models. Lethe uses the compact 182-cell version online. The UW1 packing tools only support the first game.
+These are development assets. Combat review models have eight slots. Where DOS repeats an animation, multiple slots may show the same motion. For example, the generic ghosts reuse idle for stab and secondary. Review versions may share motion between attack slots. The goblins share a centred head and body. CR06 carries a club and repeats one bash across all four attacks. CR07 carries a sword and wears mail, boots and a helmet that comes off during the fall. Browse the [UW2 gallery](https://abedegno.github.io/underworld-models/?kind=uw2) to compare the smooth and voxel models. The gallery uses the same Lethe revision as the Godot pack. The UW1 packing tools only support the first game.
 
 | ID | Smooth models in slot order | Clips per model | Voxels | Stage |
 | --- | --- | ---: | --- | --- |
@@ -117,9 +117,15 @@ These are development assets. Combat review models have eight slots. Where DOS r
 
 See the [CR31 setup guide](../../port/uw2/CR31/) for Julia, Mors Gotha, Syria, the castle guards and the level 57 warriors in Godot.
 
-## Lethe in Godot
+## Worms, bats, rats, Lethe and the Ethereal Void
 
-The [standalone viewer](lethe/) includes two additional voxel versions of Lethe. From this directory run the following command with Python 3 to extract the compressed models alongside their archives. It skips files that already exist.
+Run `python tools/uw2_fighter_palette.py /path/to/UW2` from the repository root with the original DATA and CRIT directories present. Point the Godot model path at `port`. Use [UnderworldGodot with creature support](https://github.com/abedegno/UnderworldGodot/commit/63015bc08bb835e8d2652a763e35657ebd255096) or a compatible build.
+
+The installer selects colour indices from the local game for CR00 (three worms), CR01 (two bats) and CR02 (two rats). CR36/29 contains Lethe with her Sunblade and Sunshield. CR37 uses a shared colour lookup for six models. The winged skull sits at the root alongside the hound, mouth, fish, bare skull and eye folders. Godot draws the spiral and lightning procedurally.
+
+## Earlier Lethe standalone viewer
+
+The [standalone viewer](lethe/) preserves two voxel versions of the earlier design. From this directory run the following command with Python 3 to extract the compressed models alongside their archives. It skips files that already exist.
 
 ```sh
 python3 unpack.py

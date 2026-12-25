@@ -1,4 +1,4 @@
-"""Unpack CR04, CR05, CR06, CR07, CR12, CR15, CR16, CR20, CR22, CR26 and CR30–CR33 voxels and build the local RGB-to-palette index table from a UW2 installation."""
+"""Unpack CR00–CR02, CR04, CR05, CR06, CR07, CR12, CR15, CR16, CR20, CR22, CR26 CR30–CR33, CR36 and CR37 models and build the local RGB-to-palette index table from a UW2 installation."""
 import argparse
 import gzip
 import json
@@ -10,7 +10,7 @@ import numpy as np
 from scipy.spatial import cKDTree
 
 from uwmodels import uwvc, uwvx
-from uwmodels.game import main_palette
+from uwmodels.game import _find, main_palette
 
 
 def lookup(palette, slots=None):
@@ -45,6 +45,38 @@ def install_fighters(repo, table, body, fighters, *, shared_voxels=False):
         (dest / "motion.vox").write_bytes(data)
         (dest / "colours.lut").write_bytes(table)
         print(dest)
+
+
+def install_small_creatures(repo, palette, uw2):
+    # Preserve DOS indices except for extra shades added to the model ramps.
+    for body, names, start, stop in (
+        ("CR00", ("rotworm", "bloodworm", "white-worm"), 18, 27),
+        ("CR01", ("cave-bat", "vampire-bat"), 25, 32),
+        ("CR02", ("tan-giant-rat", "grey-giant-rat"), 32, 32),
+    ):
+        source = repo / "models/uw2/voxels" / (body + ".uwvc")
+        if not source.exists():
+            source = source.with_suffix(".uwvc.xz")
+        _, ramps = uwvc.read_uwvc(source)
+        raw = _find(uw2, "CRIT", body + ".00").read_bytes()
+        for slot, (name, ramp) in enumerate(zip(names, ramps, strict=True)):
+            colours = [ramp[i] for i in range(32)]
+            indices = np.frombuffer(raw, np.uint8, 32, slot * 32).copy()
+            if start < stop:
+                indices[start:stop] = 1 + cKDTree(palette[1:224]).query(colours[start:stop])[1]
+            used = np.unique(indices[1:])
+            table = lookup(palette, used[used != 0])
+            install_fighters(repo, table, body, [(name, str(slot))], shared_voxels=True)
+            dest = repo / "port/uw2" / body / str(slot)
+            (dest / "model-palettes.json").write_text(json.dumps([colours]))
+
+
+def install_lethe(repo, palette):
+    install_fighters(repo, lookup(palette, np.arange(1, 240)), "CR36", [("lethe", "29")])
+    _, (ramp,) = uwvc.read_uwvc(repo / "models/uw2/voxels/CR36-lethe.uwvc")
+    # Include the equipment shades beyond the normal 32 colours.
+    colours = [ramp[i] for i in range(35)]
+    (repo / "port/uw2/CR36/29/model-palettes.json").write_text(json.dumps([colours]))
 
 
 def install_imps(repo, palette):
@@ -168,6 +200,9 @@ if __name__ == "__main__":
     root = Path(__file__).resolve().parents[1] / "port/uw2/CR30"
     palette = main_palette(args.uw2)
     table = lookup(palette)
+    install_small_creatures(root.parents[2], palette, args.uw2)
+    install_lethe(root.parents[2], palette)
+    (root.parent / "CR37/colours.lut").write_bytes(table)
     install_imps(root.parents[2], palette)
     install_morphius(root.parents[2], palette)
     install_named_goblins(root.parents[2], palette)

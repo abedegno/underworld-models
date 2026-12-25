@@ -127,8 +127,7 @@ def build_uw2(repo: Path, out: Path, pages_commit=None):
     manifest = root / "manifest.json"
     groups = json.loads(manifest.read_text()) if manifest.exists() else {}
     for code, group in groups.items():
-        # The compact Lethe bake includes his equipment on the same grid.
-        source = next((f for f in group.get("compact", []) if f.endswith(".uwvc.gz")), group.get("uwvc"))
+        source = group.get("uwvc")
         voxels = publish(source) if source else None
         for slot, (name, model) in enumerate(group["smooth"].items()):
             smooth = publish(model["file"])
