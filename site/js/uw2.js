@@ -4,6 +4,7 @@ import { VIEWS, viewFor } from "./spritelogic.js";
 const clips = ["idle", "walking", "idle_combat", "attack_bash", "attack_slash", "attack_stab", "attack_secondary", "death"];
 // Conversation head number and DOS palette for models sharing one body.
 const identities = {
+  "CR04-listener": [144, 0],
   "CR05-morphius": [29, 1],
   "CR06-milenus": [15, 0], "CR06-dripper": [145, 0], "CR06-rogwump": [9, 0, "GHED"],
   "CR07-borne": [2, 0], "CR07-freemis": [10, 0, "GHED"], "CR07-janar": [10, 0, "GHED"],

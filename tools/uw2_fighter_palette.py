@@ -1,4 +1,4 @@
-"""Unpack CR05, CR06, CR07, CR12, CR15, CR16, CR20, CR22, CR26 and CR30–CR33 voxels and build the local RGB-to-palette index table from a UW2 installation."""
+"""Unpack CR04, CR05, CR06, CR07, CR12, CR15, CR16, CR20, CR22, CR26 and CR30–CR33 voxels and build the local RGB-to-palette index table from a UW2 installation."""
 import argparse
 import gzip
 import json
@@ -45,6 +45,21 @@ def install_fighters(repo, table, body, fighters, *, shared_voxels=False):
         (dest / "motion.vox").write_bytes(data)
         (dest / "colours.lut").write_bytes(table)
         print(dest)
+
+
+def install_imps(repo, palette):
+    """Install shared CR04 motion with two palettes and the named Imp rig."""
+    table = lookup(palette, np.arange(1, 240))
+    for key, variants in [
+        ("CR04", [("imp", "0"), ("mongbat", "1")]),
+        ("CR04-listener", [("listener", "145")]),
+    ]:
+        _, colours = uwvc.read_uwvc(repo / "models/uw2/voxels" / f"{key}.uwvc.xz")
+        install_fighters(repo, table, "CR04", variants, shared_voxels=key == "CR04")
+        for (_, folder), colour in zip(variants, colours, strict=True):
+            dest = repo / "port/uw2/CR04" / folder
+            ramp = [colour[i] for i in range(32)]
+            (dest / "model-palettes.json").write_text(json.dumps([ramp]))
 
 
 def install_morphius(repo, palette):
@@ -153,6 +168,7 @@ if __name__ == "__main__":
     root = Path(__file__).resolve().parents[1] / "port/uw2/CR30"
     palette = main_palette(args.uw2)
     table = lookup(palette)
+    install_imps(root.parents[2], palette)
     install_morphius(root.parents[2], palette)
     install_named_goblins(root.parents[2], palette)
     install_felines(root.parents[2], palette)

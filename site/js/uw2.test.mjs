@@ -65,3 +65,8 @@ test("Talorids use three portraits with the same CR15 sprite palette", () => {
   assert.deepEqual(spriteIdentity({id: "CR15-vorz-ductosnore"}), [152, 0]);
   assert.deepEqual(spriteIdentity({id: "CR15-historian"}), [155, 0]);
 });
+
+test("The Listener uses the Imp palette and his own portrait index", () => {
+  assert.deepEqual(spriteIdentity({id: "CR04-listener"}), [144, 0]);
+  assert.deepEqual(spriteIdentity({id: "CR04", slot: 1}), [null, 1]);
+});
