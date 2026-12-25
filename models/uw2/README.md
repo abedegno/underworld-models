@@ -1,6 +1,6 @@
 # Ultima Underworld II · Creature models
 
-The collection has 112 smooth models in 94 entries. Each entry groups the characters that share one voxel animation. Named characters have individual models even when they share a sprite in the game.
+The collection has 115 smooth models in 97 entries. Each entry groups the characters that share one voxel animation. Named characters have individual models even when they share a sprite in the game.
 
 Choose a smooth model below to download it and open it in Blender. Extract files ending in `.gz` or `.xz` first. These use lossless compression to keep files under the repository's 50 MiB limit. The [manifest](manifest.json) lists each model's animation names and companion files.
 
@@ -33,6 +33,9 @@ These are development assets. Combat review models have eight slots. Where DOS r
 | CR10 | [Giant spider](editable/CR10-giant-spider.glb), [Wolf spider](editable/CR10-wolf-spider.glb), [Dread spider](editable/CR10-dread-spider.glb) | 8 | [display](voxels/CR10.uwvc) · [port](voxels/CR10.vox) | Combat review |
 | CR11 | [lurker](editable/CR11-lurker.glb), [deep lurker](editable/CR11-deep-lurker.glb) | 8 | [display](voxels/CR11.uwvc.xz) · [port](voxels/CR11.vox.xz) | Combat review |
 | CR12 | [snow cat](editable/CR12-snow-cat.glb), [trilkhun](editable/CR12-trilkhun.glb) | 8 | [display](voxels/CR12.uwvc.xz) · [port](voxels/CR12.vox.xz) | Combat review |
+| CR12-blackie | [Blackie](editable/CR12-blackie.glb) | 8 | [display](voxels/CR12-blackie.uwvc) · [port](voxels/CR12-blackie.vox) | Combat review |
+| CR12-josie | [Josie](editable/CR12-josie.glb) | 8 | [display](voxels/CR12-josie.uwvc) · [port](voxels/CR12-josie.vox) | Combat review |
+| CR12-beauty | [Beauty](editable/CR12-beauty.glb) | 8 | [display](voxels/CR12-beauty.uwvc) · [port](voxels/CR12-beauty.vox) | Combat review |
 | CR13 | [vorz](editable/CR13-vorz.glb) | 8 | [display](voxels/CR13.uwvc.xz) · [port](voxels/CR13.vox.xz) | Combat review |
 | CR14 | [headless](editable/CR14-headless.glb) | 8 | [display](voxels/CR14.uwvc.xz) · [port](voxels/CR14.vox.xz) | Combat review |
 | CR15 | [Talorid](editable/CR15-talorid.glb) | 8 | [display](voxels/CR15.uwvc) · [port](voxels/CR15.vox) | Motion draft |
@@ -129,7 +132,15 @@ Run `python tools/uw2_fighter_palette.py /path/to/UW2` from the repository root.
 
 ## Snow Cat and Trilkhun in Godot
 
-Run `python tools/uw2_fighter_palette.py /path/to/UW2` to install the Snow Cat (item 81) in `port/uw2/CR12/0/` and the Trilkhun (item 87) in `port/uw2/CR12/1/`. Use a Godot build with CR12 bindings. Blackie, Josie and Beauty use the shared Trilkhun model.
+Run `python tools/uw2_fighter_palette.py /path/to/UW2` to install the Snow Cat (item 81) in `port/uw2/CR12/0/` and the Trilkhun (item 87) in `port/uw2/CR12/1/`. Use a Godot build with CR12 bindings. The installer also adds three named Trilkhun. Godot builds with named CR12 support select them on level 17. Older builds continue to use the shared Trilkhun.
+
+| Name | Folder under `port/uw2/CR12/` | Object | Markings |
+|---|---|---|---|
+| Blackie | `53/` | 248 | Silver muzzle and darker shoulders |
+| Josie | `54/` | 250 | Fine cheek spots and a narrow bib |
+| Beauty | `55/` | 247 | Broad cream bib and dark eye stripe |
+
+All three share DOS portrait GHED 23, palette 1 and the Trilkhun rig. The individual markings are artistic interpretations.
 
 Both cats have a forward-facing head and a 29-joint rig with separate jaw, tongue, paw pads and claws. They share eight clips and one voxel animation with two colour palettes. The DOS secondary attack repeats the stab. For playback, sample the loops over 4, 6 and 5 DOS frames and include the last pose for each five-frame attack and death. The resting paws sit at Y = −0.59 in model space.
 

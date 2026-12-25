@@ -53,3 +53,9 @@ test("Freemis and Janar share GHED 10 and the armoured goblin palette", () => {
     assert.deepEqual(spriteIdentity({id}), [10, 0, "GHED"]);
   }
 });
+
+test("Named Trilkhun share GHED 23 and the golden coat sprite", () => {
+  for (const id of ["CR12-blackie", "CR12-josie", "CR12-beauty"]) {
+    assert.deepEqual(spriteIdentity({id}), [23, 1, "GHED"]);
+  }
+});
