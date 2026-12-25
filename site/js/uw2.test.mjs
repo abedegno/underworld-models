@@ -59,3 +59,9 @@ test("Named Trilkhun share GHED 23 and the golden coat sprite", () => {
     assert.deepEqual(spriteIdentity({id}), [23, 1, "GHED"]);
   }
 });
+
+test("Talorids use three portraits with the same CR15 sprite palette", () => {
+  assert.deepEqual(spriteIdentity({id: "CR15"}), [20, 0, "GHED"]);
+  assert.deepEqual(spriteIdentity({id: "CR15-vorz-ductosnore"}), [152, 0]);
+  assert.deepEqual(spriteIdentity({id: "CR15-historian"}), [155, 0]);
+});

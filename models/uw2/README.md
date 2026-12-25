@@ -1,6 +1,6 @@
 # Ultima Underworld II · Creature models
 
-The collection has 115 smooth models in 97 entries. Each entry groups the characters that share one voxel animation. Named characters have individual models even when they share a sprite in the game.
+The collection has 117 smooth models in 99 entries. Each entry groups the characters that share one voxel animation. Named characters have individual models even when they share a sprite in the game.
 
 Choose a smooth model below to download it and open it in Blender. Extract files ending in `.gz` or `.xz` first. These use lossless compression to keep files under the repository's 50 MiB limit. The [manifest](manifest.json) lists each model's animation names and companion files.
 
@@ -38,7 +38,9 @@ These are development assets. Combat review models have eight slots. Where DOS r
 | CR12-beauty | [Beauty](editable/CR12-beauty.glb) | 8 | [display](voxels/CR12-beauty.uwvc) · [port](voxels/CR12-beauty.vox) | Combat review |
 | CR13 | [vorz](editable/CR13-vorz.glb) | 8 | [display](voxels/CR13.uwvc.xz) · [port](voxels/CR13.vox.xz) | Combat review |
 | CR14 | [headless](editable/CR14-headless.glb) | 8 | [display](voxels/CR14.uwvc.xz) · [port](voxels/CR14.vox.xz) | Combat review |
-| CR15 | [Talorid](editable/CR15-talorid.glb) | 8 | [display](voxels/CR15.uwvc) · [port](voxels/CR15.vox) | Motion draft |
+| CR15 | [Talorid](editable/CR15-talorid.glb) | 8 | [display](voxels/CR15.uwvc) · [port](voxels/CR15.vox) | Combat review |
+| CR15-vorz-ductosnore | [Vorz Ductosnore](editable/CR15-vorz-ductosnore.glb) | 8 | [display](voxels/CR15-vorz-ductosnore.uwvc) · [port](voxels/CR15-vorz-ductosnore.vox) | Combat review |
+| CR15-historian | [Historian](editable/CR15-historian.glb) | 8 | [display](voxels/CR15-historian.uwvc) · [port](voxels/CR15-historian.vox) | Combat review |
 | CR16 | [ghost](editable/CR16-ghost.glb), [dire ghost](editable/CR16-dire-ghost.glb), [haunt](editable/CR16-haunt.glb) | 8 | [display](voxels/CR16.uwvc.xz) · [port](voxels/CR16.vox.xz) | Combat review |
 | CR16-beatrice | [Beatrice](editable/CR16-beatrice.glb.gz) | 8 | [display](voxels/CR16-beatrice.uwvc.xz) · [port](voxels/CR16-beatrice.vox.xz) | Combat review |
 | CR16-helena | [Helena](editable/CR16-helena.glb.gz) | 8 | [display](voxels/CR16-helena.uwvc.xz) · [port](voxels/CR16-helena.vox.xz) | Combat review |
@@ -129,6 +131,18 @@ Both versions have eight animation slots and 121 poses. The compact version fits
 ## Goblins in Godot
 
 Run `python tools/uw2_fighter_palette.py /path/to/UW2` from the repository root. The installer uses the local game palette and writes the goblin packs to `port/uw2/CR06/0` and `port/uw2/CR07/0`. Set the model path to the absolute path of `port` in a Godot build with the UW2 goblin bindings. Items 73 and 74 use palette 0. Select `model` or `voxel` for 3D playback.
+
+## Talorids in Godot
+
+Run `python tools/uw2_fighter_palette.py /path/to/UW2` to install all three CR15 appearances for item 84. The game needs CR15 support to select them. The gallery shows the underlying colours. Godot blends the nimbus with the scenery and keeps the core opaque.
+
+| Appearance | Folder under `port/uw2/CR15/` | Godot placement | DOS portrait |
+|---|---|---|---|
+| Shared Talorid | `0/` | Other placements and fallback | GHED 20 |
+| Vorz Ductosnore | `153/` | Level 34, object 255 | CHARHEAD 152 |
+| Historian | `156/` | Level 33, object 251 | CHARHEAD 155 |
+
+All three use the same DOS sprite and palette. The pink-white nimbus and the dark marking on the Historian’s core are interpretations of the portraits. The four attack clips repeat the same frontal flash.
 
 ## Snow Cat and Trilkhun in Godot
 

@@ -1,4 +1,4 @@
-"""Unpack CR05, CR06, CR07, CR12, CR16, CR20, CR22, CR26 and CR30–CR33 voxels and build the local RGB-to-palette index table from a UW2 installation."""
+"""Unpack CR05, CR06, CR07, CR12, CR15, CR16, CR20, CR22, CR26 and CR30–CR33 voxels and build the local RGB-to-palette index table from a UW2 installation."""
 import argparse
 import gzip
 import json
@@ -91,6 +91,27 @@ def install_felines(repo, palette):
         (dest / "model-palettes.json").write_text(json.dumps([ramp]))
 
 
+def install_talorids(repo, palette):
+    """Keep the red flash and the nimbus highlights on their reviewed DOS ramps."""
+    base = lookup(palette, np.arange(1, 240))
+    for name, folder, accents in [
+        ("talorid", "0", [76, 74, 33]),
+        ("vorz-ductosnore", "153", [88, 87, 33, 29, 27]),
+        ("historian", "156", [155, 152, 33]),
+    ]:
+        shared = folder == "0"
+        stem = "CR15" if shared else "CR15-" + name
+        _, (colour,) = uwvc.read_uwvc(repo / f"models/uw2/voxels/{stem}.uwvc")
+        ramp = [colour[i] for i in range(32)]
+        table = bytearray(base)
+        for slot, index in enumerate(accents, start=2):
+            r, g, b = np.rint(np.asarray(ramp[slot], dtype=float) * 31 / 255).astype(int)
+            table[r + 32 * g + 1024 * b] = index
+        install_fighters(repo, table, "CR15", [(name, folder)], shared_voxels=shared)
+        dest = repo / "port/uw2/CR15" / folder
+        (dest / "model-palettes.json").write_text(json.dumps([ramp]))
+
+
 def install_sentinel(repo, palette):
     # Match the reviewed pack, excluding the high transfer and reserved slots.
     table = lookup(palette, np.arange(1, 240))
@@ -135,6 +156,7 @@ if __name__ == "__main__":
     install_morphius(root.parents[2], palette)
     install_named_goblins(root.parents[2], palette)
     install_felines(root.parents[2], palette)
+    install_talorids(root.parents[2], palette)
     install_sentinel(root.parents[2], palette)
     install_great_trolls(root.parents[2], palette)
     install_goblins(root.parents[2], palette)
