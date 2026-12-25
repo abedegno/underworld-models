@@ -72,12 +72,20 @@ def install_named_goblins(repo, palette):
 
 
 def install_felines(repo, palette):
-    """The two CR12 coats share motion. Palette order matches the DOS slots."""
+    """Install the shared DOS slots and individual named coats."""
     table = lookup(palette, np.arange(1, 240))
     _, colours = uwvc.read_uwvc(repo / "models/uw2/voxels/CR12.uwvc.xz")
     cats = [("snow-cat", "0"), ("trilkhun", "1")]
     install_fighters(repo, table, "CR12", cats, shared_voxels=True)
     for (_, folder), colour in zip(cats, colours, strict=True):
+        dest = repo / "port/uw2/CR12" / folder
+        ramp = [colour[i] for i in range(32)]
+        (dest / "model-palettes.json").write_text(json.dumps([ramp]))
+
+    named = [("blackie", "53"), ("josie", "54"), ("beauty", "55")]
+    install_fighters(repo, table, "CR12", named)
+    for name, folder in named:
+        _, (colour,) = uwvc.read_uwvc(repo / f"models/uw2/voxels/CR12-{name}.uwvc")
         dest = repo / "port/uw2/CR12" / folder
         ramp = [colour[i] for i in range(32)]
         (dest / "model-palettes.json").write_text(json.dumps([ramp]))

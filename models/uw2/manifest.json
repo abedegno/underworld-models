@@ -509,6 +509,66 @@
     "uwvc": "voxels/CR12.uwvc.xz",
     "vox": "voxels/CR12.vox.xz"
   },
+  "CR12-blackie": {
+    "status": "Combat review",
+    "smooth": {
+      "Blackie": {
+        "file": "editable/CR12-blackie.glb",
+        "animations": [
+          "attack_bash",
+          "attack_secondary",
+          "attack_slash",
+          "attack_stab",
+          "death",
+          "idle",
+          "idle_combat",
+          "walking"
+        ]
+      }
+    },
+    "uwvc": "voxels/CR12-blackie.uwvc",
+    "vox": "voxels/CR12-blackie.vox"
+  },
+  "CR12-josie": {
+    "status": "Combat review",
+    "smooth": {
+      "Josie": {
+        "file": "editable/CR12-josie.glb",
+        "animations": [
+          "attack_bash",
+          "attack_secondary",
+          "attack_slash",
+          "attack_stab",
+          "death",
+          "idle",
+          "idle_combat",
+          "walking"
+        ]
+      }
+    },
+    "uwvc": "voxels/CR12-josie.uwvc",
+    "vox": "voxels/CR12-josie.vox"
+  },
+  "CR12-beauty": {
+    "status": "Combat review",
+    "smooth": {
+      "Beauty": {
+        "file": "editable/CR12-beauty.glb",
+        "animations": [
+          "attack_bash",
+          "attack_secondary",
+          "attack_slash",
+          "attack_stab",
+          "death",
+          "idle",
+          "idle_combat",
+          "walking"
+        ]
+      }
+    },
+    "uwvc": "voxels/CR12-beauty.uwvc",
+    "vox": "voxels/CR12-beauty.vox"
+  },
   "CR13": {
     "status": "Combat review",
     "smooth": {
