@@ -127,6 +127,12 @@ Both versions have eight animation slots and 121 poses. The compact version fits
 
 Run `python tools/uw2_fighter_palette.py /path/to/UW2` from the repository root. The installer uses the local game palette and writes the goblin packs to `port/uw2/CR06/0` and `port/uw2/CR07/0`. Set the model path to the absolute path of `port` in a Godot build with the UW2 goblin bindings. Items 73 and 74 use palette 0. Select `model` or `voxel` for 3D playback.
 
+## Snow Cat and Trilkhun in Godot
+
+Run `python tools/uw2_fighter_palette.py /path/to/UW2` to install the Snow Cat (item 81) in `port/uw2/CR12/0/` and the Trilkhun (item 87) in `port/uw2/CR12/1/`. Use a Godot build with CR12 bindings. Blackie, Josie and Beauty use the shared Trilkhun model.
+
+Both cats have a forward-facing head and a 29-joint rig with separate jaw, tongue, paw pads and claws. They share eight clips and one voxel animation with two colour palettes. The DOS secondary attack repeats the stab. For playback, sample the loops over 4, 6 and 5 DOS frames and include the last pose for each five-frame attack and death. The resting paws sit at Y = −0.59 in model space.
+
 ## Morphius
 
 Morphius shares the CR05 liche sprite. His portrait inspired the glowing eyes, earrings and blue tunic. The model keeps both arms attached for the overhead blow and claw sweep. Both strikes land on frame four of six. Stab and secondary reuse those two motions.

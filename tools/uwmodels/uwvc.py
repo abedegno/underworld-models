@@ -3,6 +3,7 @@
 "UWVC" followed by a UWVX file's bytes after its magic, then a u8 colouring count, and per colouring a u16 entry count
 and per entry a slot byte and its R, G, B. Only the slots the model uses are listed, never a whole palette.
 """
+import lzma
 import struct
 from pathlib import Path
 
@@ -31,7 +32,10 @@ def write_uwvc(model: uwvx.Model, colourings: list, path):
 
 
 def read_uwvc(path):
-    d = Path(path).read_bytes()
+    path = Path(path)
+    d = path.read_bytes()
+    if path.suffix == ".xz":
+        d = lzma.decompress(d)
     if d[:4] != b"UWVC":
         raise ValueError(f"{path}: not a display voxel file")
     model, at = uwvx.parse(b"UWVX" + d[4:])

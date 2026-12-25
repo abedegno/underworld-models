@@ -1,4 +1,4 @@
-"""Unpack CR05, CR06, CR07, CR16, CR20, CR22, CR26 and CR30–CR33 voxels and build the local RGB-to-palette index table from a UW2 installation."""
+"""Unpack CR05, CR06, CR07, CR12, CR16, CR20, CR22, CR26 and CR30–CR33 voxels and build the local RGB-to-palette index table from a UW2 installation."""
 import argparse
 import gzip
 import json
@@ -71,6 +71,18 @@ def install_named_goblins(repo, palette):
             (repo / "port/uw2" / body / identity / "model-palettes.json").write_text(json.dumps([ramp]))
 
 
+def install_felines(repo, palette):
+    """The two CR12 coats share motion. Palette order matches the DOS slots."""
+    table = lookup(palette, np.arange(1, 240))
+    _, colours = uwvc.read_uwvc(repo / "models/uw2/voxels/CR12.uwvc.xz")
+    cats = [("snow-cat", "0"), ("trilkhun", "1")]
+    install_fighters(repo, table, "CR12", cats, shared_voxels=True)
+    for (_, folder), colour in zip(cats, colours, strict=True):
+        dest = repo / "port/uw2/CR12" / folder
+        ramp = [colour[i] for i in range(32)]
+        (dest / "model-palettes.json").write_text(json.dumps([ramp]))
+
+
 def install_sentinel(repo, palette):
     # Match the reviewed pack, excluding the high transfer and reserved slots.
     table = lookup(palette, np.arange(1, 240))
@@ -114,6 +126,7 @@ if __name__ == "__main__":
     table = lookup(palette)
     install_morphius(root.parents[2], palette)
     install_named_goblins(root.parents[2], palette)
+    install_felines(root.parents[2], palette)
     install_sentinel(root.parents[2], palette)
     install_great_trolls(root.parents[2], palette)
     install_goblins(root.parents[2], palette)
