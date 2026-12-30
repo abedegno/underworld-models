@@ -1,0 +1,1190 @@
+{
+  "uw1": {
+    "OBJ00f": {
+      "category": "Game logic",
+      "detail": "Unarmed combat entry"
+    },
+    "OBJ011": {
+      "category": "Native 3D ammunition",
+      "detail": "3 direct placements."
+    },
+    "OBJ012": {
+      "category": "Native 3D ammunition",
+      "detail": "4 direct placements."
+    },
+    "OBJ013": {
+      "category": "Native 3D ammunition",
+      "detail": "Rendered as geometry in DOS."
+    },
+    "OBJ014": {
+      "category": "Effect",
+      "detail": "Review as a visual effect."
+    },
+    "OBJ015": {
+      "category": "Effect",
+      "detail": "Review as a visual effect."
+    },
+    "OBJ016": {
+      "category": "Effect",
+      "detail": "Review as a visual effect."
+    },
+    "OBJ017": {
+      "category": "Effect",
+      "detail": "Review as a visual effect."
+    },
+    "OBJ02f": {
+      "category": "Indirect evidence",
+      "detail": "Linked, crafted or created during play."
+    },
+    "OBJ081": {
+      "category": "State variant",
+      "detail": "Alternate state of a base item."
+    },
+    "OBJ083": {
+      "category": "State variant",
+      "detail": "Alternate state of a base item."
+    },
+    "OBJ085": {
+      "category": "State variant",
+      "detail": "Alternate state of a base item."
+    },
+    "OBJ087": {
+      "category": "State variant",
+      "detail": "Alternate state of a base item."
+    },
+    "OBJ089": {
+      "category": "State variant",
+      "detail": "Alternate state of a base item."
+    },
+    "OBJ08b": {
+      "category": "State variant",
+      "detail": "Alternate state of a base item."
+    },
+    "OBJ094": {
+      "category": "State variant",
+      "detail": "Alternate state of a base item."
+    },
+    "OBJ095": {
+      "category": "State variant",
+      "detail": "Alternate state of a base item."
+    },
+    "OBJ096": {
+      "category": "State variant",
+      "detail": "Alternate state of a base item."
+    },
+    "OBJ097": {
+      "category": "State variant",
+      "detail": "Alternate state of a base item."
+    },
+    "OBJ09c": {
+      "category": "State variant",
+      "detail": "Alternate state of a base item."
+    },
+    "OBJ09e": {
+      "category": "State variant",
+      "detail": "Alternate state of a base item."
+    },
+    "OBJ0b7": {
+      "category": "Indirect evidence",
+      "detail": "Linked, crafted or created during play."
+    },
+    "OBJ0e1": {
+      "category": "Indirect evidence",
+      "detail": "Linked, crafted or created during play. Compare the parts with the Key of Infinity (231)."
+    },
+    "OBJ0e2": {
+      "category": "Indirect evidence",
+      "detail": "Linked, crafted or created during play. Compare the parts with the Key of Infinity (231)."
+    },
+    "OBJ0e3": {
+      "category": "Placed item",
+      "detail": "1 direct placement. Compare the parts with the Key of Infinity (231)."
+    },
+    "OBJ0e4": {
+      "category": "Indirect evidence",
+      "detail": "Linked, crafted or created during play. Compare the parts with the Key of Infinity (231)."
+    },
+    "OBJ0e5": {
+      "category": "Indirect evidence",
+      "detail": "Linked, crafted or created during play. Compare the parts with the Key of Infinity (231)."
+    },
+    "OBJ0e6": {
+      "category": "Indirect evidence",
+      "detail": "Linked, crafted or created during play. Compare the parts with the Key of Infinity (231)."
+    },
+    "OBJ0e8": {
+      "category": "Shared runestone",
+      "detail": "1 direct placement."
+    },
+    "OBJ0e9": {
+      "category": "Shared runestone",
+      "detail": "Uses the common rune model."
+    },
+    "OBJ0ea": {
+      "category": "Shared runestone",
+      "detail": "Uses the common rune model."
+    },
+    "OBJ0eb": {
+      "category": "Shared runestone",
+      "detail": "Uses the common rune model."
+    },
+    "OBJ0ec": {
+      "category": "Shared runestone",
+      "detail": "1 direct placement."
+    },
+    "OBJ0ed": {
+      "category": "Shared runestone",
+      "detail": "Uses the common rune model."
+    },
+    "OBJ0ee": {
+      "category": "Shared runestone",
+      "detail": "Uses the common rune model."
+    },
+    "OBJ0ef": {
+      "category": "Shared runestone",
+      "detail": "1 direct placement."
+    },
+    "OBJ0f0": {
+      "category": "Shared runestone",
+      "detail": "1 direct placement."
+    },
+    "OBJ0f1": {
+      "category": "Shared runestone",
+      "detail": "3 direct placements."
+    },
+    "OBJ0f2": {
+      "category": "Shared runestone",
+      "detail": "Uses the common rune model."
+    },
+    "OBJ0f3": {
+      "category": "Shared runestone",
+      "detail": "Uses the common rune model."
+    },
+    "OBJ0f4": {
+      "category": "Shared runestone",
+      "detail": "1 direct placement."
+    },
+    "OBJ0f5": {
+      "category": "Shared runestone",
+      "detail": "Uses the common rune model."
+    },
+    "OBJ0f6": {
+      "category": "Shared runestone",
+      "detail": "1 direct placement."
+    },
+    "OBJ0f7": {
+      "category": "Shared runestone",
+      "detail": "Uses the common rune model."
+    },
+    "OBJ0f8": {
+      "category": "Shared runestone",
+      "detail": "Uses the common rune model."
+    },
+    "OBJ0f9": {
+      "category": "Shared runestone",
+      "detail": "Uses the common rune model."
+    },
+    "OBJ0fa": {
+      "category": "Shared runestone",
+      "detail": "2 direct placements."
+    },
+    "OBJ0fb": {
+      "category": "Shared runestone",
+      "detail": "1 direct placement."
+    },
+    "OBJ0fc": {
+      "category": "Shared runestone",
+      "detail": "Uses the common rune model."
+    },
+    "OBJ0fd": {
+      "category": "Shared runestone",
+      "detail": "1 direct placement."
+    },
+    "OBJ0fe": {
+      "category": "Shared runestone",
+      "detail": "Uses the common rune model."
+    },
+    "OBJ0ff": {
+      "category": "Shared runestone",
+      "detail": "Uses the common rune model."
+    },
+    "OBJ10f": {
+      "category": "Game logic",
+      "detail": "Lock record attached to another object"
+    },
+    "OBJ115": {
+      "category": "State variant",
+      "detail": "Alternate state of a base item."
+    },
+    "OBJ120": {
+      "category": "Game logic",
+      "detail": "Spell data attached to an item"
+    },
+    "OBJ122": {
+      "category": "Indirect evidence",
+      "detail": "Linked, crafted or created during play."
+    },
+    "OBJ134": {
+      "category": "Usage unconfirmed",
+      "detail": "No placement or creation route found in this audit."
+    },
+    "OBJ140": {
+      "category": "Native 3D scenery",
+      "detail": "45 direct placements."
+    },
+    "OBJ141": {
+      "category": "Native 3D scenery",
+      "detail": "25 direct placements."
+    },
+    "OBJ142": {
+      "category": "Native 3D scenery",
+      "detail": "16 direct placements."
+    },
+    "OBJ143": {
+      "category": "Native 3D scenery",
+      "detail": "30 direct placements."
+    },
+    "OBJ144": {
+      "category": "Native 3D scenery",
+      "detail": "25 direct placements."
+    },
+    "OBJ145": {
+      "category": "Native 3D scenery",
+      "detail": "27 direct placements."
+    },
+    "OBJ146": {
+      "category": "Native 3D scenery",
+      "detail": "13 direct placements."
+    },
+    "OBJ147": {
+      "category": "Native 3D scenery",
+      "detail": "29 direct placements."
+    },
+    "OBJ148": {
+      "category": "Native 3D scenery",
+      "detail": "3 direct placements."
+    },
+    "OBJ149": {
+      "category": "Native 3D scenery",
+      "detail": "Rendered as geometry in DOS."
+    },
+    "OBJ14a": {
+      "category": "Native 3D scenery",
+      "detail": "Rendered as geometry in DOS."
+    },
+    "OBJ14b": {
+      "category": "Native 3D scenery",
+      "detail": "Rendered as geometry in DOS."
+    },
+    "OBJ14c": {
+      "category": "Native 3D scenery",
+      "detail": "Rendered as geometry in DOS."
+    },
+    "OBJ14d": {
+      "category": "Native 3D scenery",
+      "detail": "Rendered as geometry in DOS."
+    },
+    "OBJ14e": {
+      "category": "Native 3D scenery",
+      "detail": "3 direct placements."
+    },
+    "OBJ14f": {
+      "category": "Native 3D scenery",
+      "detail": "Rendered as geometry in DOS."
+    },
+    "OBJ150": {
+      "category": "Native 3D scenery",
+      "detail": "31 direct placements."
+    },
+    "OBJ151": {
+      "category": "Native 3D ammunition",
+      "detail": "Rendered as geometry in DOS."
+    },
+    "OBJ152": {
+      "category": "Native 3D ammunition",
+      "detail": "Rendered as geometry in DOS."
+    },
+    "OBJ153": {
+      "category": "Native 3D scenery",
+      "detail": "3 direct placements."
+    },
+    "OBJ154": {
+      "category": "Native 3D scenery",
+      "detail": "4 direct placements."
+    },
+    "OBJ155": {
+      "category": "Native 3D scenery",
+      "detail": "14 direct placements."
+    },
+    "OBJ156": {
+      "category": "Native 3D scenery",
+      "detail": "9 direct placements."
+    },
+    "OBJ157": {
+      "category": "Native 3D scenery",
+      "detail": "11 direct placements."
+    },
+    "OBJ158": {
+      "category": "Native 3D scenery",
+      "detail": "Rendered as geometry in DOS."
+    },
+    "OBJ159": {
+      "category": "Native 3D scenery",
+      "detail": "Rendered as geometry in DOS."
+    },
+    "OBJ15a": {
+      "category": "Native 3D scenery",
+      "detail": "5 direct placements."
+    },
+    "OBJ15b": {
+      "category": "Native 3D scenery",
+      "detail": "12 direct placements."
+    },
+    "OBJ15c": {
+      "category": "Native 3D scenery",
+      "detail": "6 direct placements."
+    },
+    "OBJ15d": {
+      "category": "Native 3D scenery",
+      "detail": "3 direct placements."
+    },
+    "OBJ15e": {
+      "category": "Native 3D scenery",
+      "detail": "2 direct placements."
+    },
+    "OBJ15f": {
+      "category": "Lotus Easter egg",
+      "detail": "Documented for floppy UW2. Absent from both GOG maps."
+    },
+    "OBJ160": {
+      "category": "Native 3D scenery",
+      "detail": "122 direct placements."
+    },
+    "OBJ161": {
+      "category": "Native 3D scenery",
+      "detail": "9 direct placements."
+    },
+    "OBJ162": {
+      "category": "Native 3D scenery",
+      "detail": "Rendered as geometry in DOS."
+    },
+    "OBJ164": {
+      "category": "Native 3D scenery",
+      "detail": "97 direct placements."
+    },
+    "OBJ165": {
+      "category": "Native 3D scenery",
+      "detail": "32 direct placements."
+    },
+    "OBJ166": {
+      "category": "Native 3D scenery",
+      "detail": "75 direct placements."
+    },
+    "OBJ16d": {
+      "category": "Mapped surface",
+      "detail": "112 direct placements."
+    },
+    "OBJ16e": {
+      "category": "Mapped surface",
+      "detail": "188 direct placements."
+    },
+    "OBJ16f": {
+      "category": "Mapped surface",
+      "detail": "6 direct placements."
+    },
+    "OBJ170": {
+      "category": "Mapped surface",
+      "detail": "1 direct placement."
+    },
+    "OBJ171": {
+      "category": "Mapped surface",
+      "detail": "5 direct placements."
+    },
+    "OBJ172": {
+      "category": "Mapped surface",
+      "detail": "Uses a textured surface in DOS."
+    },
+    "OBJ173": {
+      "category": "Mapped surface",
+      "detail": "2 direct placements."
+    },
+    "OBJ174": {
+      "category": "Mapped surface",
+      "detail": "2 direct placements."
+    },
+    "OBJ175": {
+      "category": "Mapped surface",
+      "detail": "8 direct placements."
+    },
+    "OBJ176": {
+      "category": "Mapped surface",
+      "detail": "3 direct placements."
+    },
+    "OBJ177": {
+      "category": "Mapped surface",
+      "detail": "2 direct placements."
+    },
+    "OBJ178": {
+      "category": "Mapped surface",
+      "detail": "2 direct placements."
+    },
+    "OBJ179": {
+      "category": "Mapped surface",
+      "detail": "4 direct placements."
+    },
+    "OBJ17a": {
+      "category": "Mapped surface",
+      "detail": "Uses a textured surface in DOS."
+    },
+    "OBJ17b": {
+      "category": "Mapped surface",
+      "detail": "Uses a textured surface in DOS."
+    },
+    "OBJ17c": {
+      "category": "Mapped surface",
+      "detail": "Uses a textured surface in DOS."
+    },
+    "OBJ17d": {
+      "category": "Mapped surface",
+      "detail": "7 direct placements."
+    },
+    "OBJ17e": {
+      "category": "Mapped surface",
+      "detail": "2 direct placements."
+    },
+    "OBJ17f": {
+      "category": "Mapped surface",
+      "detail": "1 direct placement."
+    }
+  },
+  "uw2": {
+    "OBJ00e": {
+      "category": "Placed item",
+      "detail": "3 direct placements."
+    },
+    "OBJ00f": {
+      "category": "Game logic",
+      "detail": "Unarmed combat entry"
+    },
+    "OBJ010": {
+      "category": "Placed item",
+      "detail": "11 direct placements."
+    },
+    "OBJ011": {
+      "category": "Native 3D ammunition",
+      "detail": "5 direct placements."
+    },
+    "OBJ012": {
+      "category": "Native 3D ammunition",
+      "detail": "6 direct placements."
+    },
+    "OBJ013": {
+      "category": "Effect",
+      "detail": "9 direct placements."
+    },
+    "OBJ014": {
+      "category": "Effect",
+      "detail": "1 direct placement."
+    },
+    "OBJ015": {
+      "category": "Effect",
+      "detail": "3 direct placements."
+    },
+    "OBJ016": {
+      "category": "Effect",
+      "detail": "2 direct placements."
+    },
+    "OBJ017": {
+      "category": "Effect",
+      "detail": "3 direct placements."
+    },
+    "OBJ01a": {
+      "category": "Placed item",
+      "detail": "3 direct placements."
+    },
+    "OBJ01b": {
+      "category": "Effect",
+      "detail": "Review as a visual effect."
+    },
+    "OBJ01c": {
+      "category": "Effect",
+      "detail": "1 direct placement."
+    },
+    "OBJ01d": {
+      "category": "Effect",
+      "detail": "32 direct placements."
+    },
+    "OBJ01e": {
+      "category": "Effect",
+      "detail": "Review as a visual effect."
+    },
+    "OBJ030": {
+      "category": "Placed item",
+      "detail": "2 direct placements."
+    },
+    "OBJ032": {
+      "category": "Usage unconfirmed",
+      "detail": "No placement or creation route found in this audit."
+    },
+    "OBJ034": {
+      "category": "Placed item",
+      "detail": "1 direct placement."
+    },
+    "OBJ035": {
+      "category": "Placed item",
+      "detail": "32 direct placements."
+    },
+    "OBJ037": {
+      "category": "Placed item",
+      "detail": "1 direct placement. Consider one base mesh with material variants."
+    },
+    "OBJ038": {
+      "category": "Placed item",
+      "detail": "6 direct placements. Consider one base mesh with material variants."
+    },
+    "OBJ039": {
+      "category": "Indirect evidence",
+      "detail": "Linked, crafted or created during play. Consider one base mesh with material variants."
+    },
+    "OBJ03a": {
+      "category": "Placed item",
+      "detail": "9 direct placements. Consider one base mesh with material variants."
+    },
+    "OBJ093": {
+      "category": "Placed item",
+      "detail": "2 direct placements."
+    },
+    "OBJ097": {
+      "category": "State variant",
+      "detail": "Alternate state of a base item."
+    },
+    "OBJ09b": {
+      "category": "Placed item",
+      "detail": "6 direct placements. Compare with wand 154 for reuse."
+    },
+    "OBJ09c": {
+      "category": "State variant",
+      "detail": "1 direct placement."
+    },
+    "OBJ09d": {
+      "category": "State variant",
+      "detail": "2 direct placements."
+    },
+    "OBJ09e": {
+      "category": "State variant",
+      "detail": "2 direct placements."
+    },
+    "OBJ09f": {
+      "category": "State variant",
+      "detail": "8 direct placements."
+    },
+    "OBJ0a3": {
+      "category": "Placed item",
+      "detail": "6 direct placements. Compare with ruby 162 for reuse."
+    },
+    "OBJ0a4": {
+      "category": "Placed item",
+      "detail": "3 direct placements. Compare with ruby 162 for reuse."
+    },
+    "OBJ0a5": {
+      "category": "Placed item",
+      "detail": "6 direct placements. Compare with ruby 162 for reuse."
+    },
+    "OBJ0a6": {
+      "category": "Placed item",
+      "detail": "9 direct placements. Compare with ruby 162 for reuse."
+    },
+    "OBJ0a7": {
+      "category": "Placed item",
+      "detail": "4 direct placements. Compare with ruby 162 for reuse."
+    },
+    "OBJ0a8": {
+      "category": "Placed item",
+      "detail": "1 direct placement."
+    },
+    "OBJ0ab": {
+      "category": "Placed item",
+      "detail": "3 direct placements. Consider one base mesh with material variants."
+    },
+    "OBJ0ac": {
+      "category": "Placed item",
+      "detail": "2 direct placements. Consider one base mesh with material variants."
+    },
+    "OBJ0ad": {
+      "category": "Placed item",
+      "detail": "5 direct placements. Consider one base mesh with material variants."
+    },
+    "OBJ0b1": {
+      "category": "Placed item",
+      "detail": "26 direct placements. Compare with meat 176 for reuse."
+    },
+    "OBJ0b7": {
+      "category": "Placed item",
+      "detail": "3 direct placements."
+    },
+    "OBJ0bc": {
+      "category": "Placed item",
+      "detail": "84 direct placements. Compare with ale bottle 187 for reuse."
+    },
+    "OBJ0bd": {
+      "category": "Placed item",
+      "detail": "24 direct placements. Compare with ale bottle 187 for reuse."
+    },
+    "OBJ0bf": {
+      "category": "Placed item",
+      "detail": "6 direct placements."
+    },
+    "OBJ0c1": {
+      "category": "Ground detail",
+      "detail": "127 direct placements."
+    },
+    "OBJ0c3": {
+      "category": "Placed item",
+      "detail": "114 direct placements. Compare with skull 194 for reuse."
+    },
+    "OBJ0c5": {
+      "category": "Placed item",
+      "detail": "143 direct placements. Compare with bone 196 for reuse."
+    },
+    "OBJ0cd": {
+      "category": "Placed item",
+      "detail": "27 direct placements."
+    },
+    "OBJ0d0": {
+      "category": "Ground detail",
+      "detail": "90 direct placements."
+    },
+    "OBJ0d1": {
+      "category": "Ground detail",
+      "detail": "76 direct placements."
+    },
+    "OBJ0d6": {
+      "category": "Ground detail",
+      "detail": "37 direct placements."
+    },
+    "OBJ0d8": {
+      "category": "Placed item",
+      "detail": "3 direct placements."
+    },
+    "OBJ0dc": {
+      "category": "Ground detail",
+      "detail": "30 direct placements."
+    },
+    "OBJ0de": {
+      "category": "Ground detail",
+      "detail": "17 direct placements."
+    },
+    "OBJ0df": {
+      "category": "Ground detail",
+      "detail": "138 direct placements."
+    },
+    "OBJ0e2": {
+      "category": "Placed item",
+      "detail": "8 direct placements. Compare with potion 225 for reuse."
+    },
+    "OBJ0e3": {
+      "category": "Placed item",
+      "detail": "11 direct placements. Compare with potion 225 for reuse."
+    },
+    "OBJ0e4": {
+      "category": "Placed item",
+      "detail": "8 direct placements. Compare with potion 225 for reuse."
+    },
+    "OBJ0e5": {
+      "category": "Placed item",
+      "detail": "5 direct placements. Compare with potion 225 for reuse."
+    },
+    "OBJ0e6": {
+      "category": "Placed item",
+      "detail": "6 direct placements. Compare with potion 225 for reuse."
+    },
+    "OBJ0e7": {
+      "category": "Placed item",
+      "detail": "4 direct placements. Compare with potion 225 for reuse."
+    },
+    "OBJ0e8": {
+      "category": "Shared runestone",
+      "detail": "2 direct placements."
+    },
+    "OBJ0e9": {
+      "category": "Shared runestone",
+      "detail": "2 direct placements."
+    },
+    "OBJ0ea": {
+      "category": "Shared runestone",
+      "detail": "1 direct placement."
+    },
+    "OBJ0eb": {
+      "category": "Shared runestone",
+      "detail": "1 direct placement."
+    },
+    "OBJ0ec": {
+      "category": "Shared runestone",
+      "detail": "1 direct placement."
+    },
+    "OBJ0ed": {
+      "category": "Shared runestone",
+      "detail": "Uses the common rune model."
+    },
+    "OBJ0ee": {
+      "category": "Shared runestone",
+      "detail": "2 direct placements."
+    },
+    "OBJ0ef": {
+      "category": "Shared runestone",
+      "detail": "1 direct placement."
+    },
+    "OBJ0f0": {
+      "category": "Shared runestone",
+      "detail": "1 direct placement."
+    },
+    "OBJ0f1": {
+      "category": "Shared runestone",
+      "detail": "1 direct placement."
+    },
+    "OBJ0f2": {
+      "category": "Shared runestone",
+      "detail": "68 direct placements."
+    },
+    "OBJ0f3": {
+      "category": "Shared runestone",
+      "detail": "Uses the common rune model."
+    },
+    "OBJ0f4": {
+      "category": "Shared runestone",
+      "detail": "2 direct placements."
+    },
+    "OBJ0f5": {
+      "category": "Shared runestone",
+      "detail": "Uses the common rune model."
+    },
+    "OBJ0f6": {
+      "category": "Shared runestone",
+      "detail": "1 direct placement."
+    },
+    "OBJ0f7": {
+      "category": "Shared runestone",
+      "detail": "1 direct placement."
+    },
+    "OBJ0f8": {
+      "category": "Shared runestone",
+      "detail": "Uses the common rune model."
+    },
+    "OBJ0f9": {
+      "category": "Shared runestone",
+      "detail": "2 direct placements."
+    },
+    "OBJ0fa": {
+      "category": "Shared runestone",
+      "detail": "1 direct placement."
+    },
+    "OBJ0fb": {
+      "category": "Shared runestone",
+      "detail": "2 direct placements."
+    },
+    "OBJ0fc": {
+      "category": "Shared runestone",
+      "detail": "2 direct placements."
+    },
+    "OBJ0fd": {
+      "category": "Shared runestone",
+      "detail": "4 direct placements."
+    },
+    "OBJ0fe": {
+      "category": "Shared runestone",
+      "detail": "2 direct placements."
+    },
+    "OBJ0ff": {
+      "category": "Shared runestone",
+      "detail": "2 direct placements."
+    },
+    "OBJ101": {
+      "category": "Placed item",
+      "detail": "6 direct placements."
+    },
+    "OBJ103": {
+      "category": "Placed item",
+      "detail": "1 direct placement. Compare with key 258 for reuse."
+    },
+    "OBJ104": {
+      "category": "Placed item",
+      "detail": "1 direct placement. Compare with key 258 for reuse."
+    },
+    "OBJ105": {
+      "category": "Indirect evidence",
+      "detail": "Linked, crafted or created during play. Compare with key 258 for reuse."
+    },
+    "OBJ106": {
+      "category": "Placed item",
+      "detail": "1 direct placement. Compare with key 258 for reuse."
+    },
+    "OBJ107": {
+      "category": "Usage unconfirmed",
+      "detail": "No placement or creation route found in this audit."
+    },
+    "OBJ108": {
+      "category": "Placed item",
+      "detail": "2 direct placements. Compare with key 258 for reuse."
+    },
+    "OBJ109": {
+      "category": "Usage unconfirmed",
+      "detail": "No placement or creation route found in this audit."
+    },
+    "OBJ10a": {
+      "category": "Indirect evidence",
+      "detail": "Linked, crafted or created during play. Compare with key 258 for reuse."
+    },
+    "OBJ10b": {
+      "category": "Usage unconfirmed",
+      "detail": "No placement or creation route found in this audit."
+    },
+    "OBJ10c": {
+      "category": "Placed item",
+      "detail": "1 direct placement. Compare with key 258 for reuse."
+    },
+    "OBJ10d": {
+      "category": "Indirect evidence",
+      "detail": "Linked, crafted or created during play. Compare with key 258 for reuse."
+    },
+    "OBJ10e": {
+      "category": "Placed item",
+      "detail": "1 direct placement. Compare with key 258 for reuse."
+    },
+    "OBJ10f": {
+      "category": "Game logic",
+      "detail": "Lock record attached to another object"
+    },
+    "OBJ118": {
+      "category": "Indirect evidence",
+      "detail": "Linked, crafted or created during play. Compare with blackrock gems 282, 285, 287 for reuse."
+    },
+    "OBJ119": {
+      "category": "Placed item",
+      "detail": "1 direct placement. Compare with blackrock gems 282, 285, 287 for reuse."
+    },
+    "OBJ11b": {
+      "category": "Placed item",
+      "detail": "1 direct placement. Compare with blackrock gems 282, 285, 287 for reuse."
+    },
+    "OBJ11c": {
+      "category": "Placed item",
+      "detail": "1 direct placement. Compare with blackrock gems 282, 285, 287 for reuse."
+    },
+    "OBJ11e": {
+      "category": "Indirect evidence",
+      "detail": "Linked, crafted or created during play. Compare with blackrock gems 282, 285, 287 for reuse."
+    },
+    "OBJ120": {
+      "category": "Game logic",
+      "detail": "Spell data attached to an item"
+    },
+    "OBJ125": {
+      "category": "Placed item",
+      "detail": "11 direct placements."
+    },
+    "OBJ126": {
+      "category": "Placed item",
+      "detail": "1 direct placement."
+    },
+    "OBJ127": {
+      "category": "Effect",
+      "detail": "26 direct placements."
+    },
+    "OBJ129": {
+      "category": "Effect",
+      "detail": "11 direct placements."
+    },
+    "OBJ131": {
+      "category": "Placed item",
+      "detail": "2 direct placements. Compare with book 304 for reuse."
+    },
+    "OBJ132": {
+      "category": "Placed item",
+      "detail": "6 direct placements. Compare with book 304 for reuse."
+    },
+    "OBJ133": {
+      "category": "Placed item",
+      "detail": "3 direct placements. Compare with book 304 for reuse."
+    },
+    "OBJ135": {
+      "category": "Placed item",
+      "detail": "12 direct placements. Compare with scroll 308 for reuse."
+    },
+    "OBJ136": {
+      "category": "Placed item",
+      "detail": "11 direct placements. Compare with scroll 308 for reuse."
+    },
+    "OBJ137": {
+      "category": "Placed item",
+      "detail": "22 direct placements. Compare with scroll 308 for reuse."
+    },
+    "OBJ138": {
+      "category": "Hidden only",
+      "detail": "Only hidden placements found."
+    },
+    "OBJ139": {
+      "category": "Placed item",
+      "detail": "3 direct placements."
+    },
+    "OBJ13a": {
+      "category": "Indirect evidence",
+      "detail": "Linked, crafted or created during play."
+    },
+    "OBJ13c": {
+      "category": "Placed item",
+      "detail": "4 direct placements."
+    },
+    "OBJ13e": {
+      "category": "Indirect evidence",
+      "detail": "Linked, crafted or created during play."
+    },
+    "OBJ13f": {
+      "category": "Effect",
+      "detail": "6 direct placements."
+    },
+    "OBJ140": {
+      "category": "Native 3D scenery",
+      "detail": "64 direct placements."
+    },
+    "OBJ141": {
+      "category": "Native 3D scenery",
+      "detail": "3 direct placements."
+    },
+    "OBJ142": {
+      "category": "Native 3D scenery",
+      "detail": "5 direct placements."
+    },
+    "OBJ143": {
+      "category": "Native 3D scenery",
+      "detail": "13 direct placements."
+    },
+    "OBJ144": {
+      "category": "Native 3D scenery",
+      "detail": "10 direct placements."
+    },
+    "OBJ145": {
+      "category": "Native 3D scenery",
+      "detail": "32 direct placements."
+    },
+    "OBJ146": {
+      "category": "Native 3D scenery",
+      "detail": "79 direct placements."
+    },
+    "OBJ147": {
+      "category": "Native 3D scenery",
+      "detail": "32 direct placements."
+    },
+    "OBJ148": {
+      "category": "Native 3D scenery",
+      "detail": "3 direct placements."
+    },
+    "OBJ149": {
+      "category": "Native 3D scenery",
+      "detail": "Rendered as geometry in DOS."
+    },
+    "OBJ14a": {
+      "category": "Native 3D scenery",
+      "detail": "Rendered as geometry in DOS."
+    },
+    "OBJ14b": {
+      "category": "Native 3D scenery",
+      "detail": "Rendered as geometry in DOS."
+    },
+    "OBJ14c": {
+      "category": "Native 3D scenery",
+      "detail": "Rendered as geometry in DOS."
+    },
+    "OBJ14d": {
+      "category": "Native 3D scenery",
+      "detail": "Rendered as geometry in DOS."
+    },
+    "OBJ14e": {
+      "category": "Native 3D scenery",
+      "detail": "18 direct placements."
+    },
+    "OBJ14f": {
+      "category": "Native 3D scenery",
+      "detail": "Rendered as geometry in DOS."
+    },
+    "OBJ150": {
+      "category": "Native 3D scenery",
+      "detail": "32 direct placements."
+    },
+    "OBJ151": {
+      "category": "Native 3D ammunition",
+      "detail": "Rendered as geometry in DOS."
+    },
+    "OBJ152": {
+      "category": "Native 3D ammunition",
+      "detail": "Rendered as geometry in DOS."
+    },
+    "OBJ153": {
+      "category": "Native 3D scenery",
+      "detail": "1 direct placement."
+    },
+    "OBJ154": {
+      "category": "Native 3D scenery",
+      "detail": "20 direct placements."
+    },
+    "OBJ155": {
+      "category": "Native 3D scenery",
+      "detail": "24 direct placements."
+    },
+    "OBJ156": {
+      "category": "Native 3D scenery",
+      "detail": "39 direct placements."
+    },
+    "OBJ157": {
+      "category": "Native 3D scenery",
+      "detail": "Rendered as geometry in DOS."
+    },
+    "OBJ158": {
+      "category": "Native 3D scenery",
+      "detail": "74 direct placements."
+    },
+    "OBJ159": {
+      "category": "Native 3D scenery",
+      "detail": "13 direct placements."
+    },
+    "OBJ15a": {
+      "category": "Native 3D scenery",
+      "detail": "71 direct placements."
+    },
+    "OBJ15b": {
+      "category": "Native 3D scenery",
+      "detail": "38 direct placements."
+    },
+    "OBJ15c": {
+      "category": "Native 3D scenery",
+      "detail": "61 direct placements."
+    },
+    "OBJ15d": {
+      "category": "Native 3D scenery",
+      "detail": "40 direct placements."
+    },
+    "OBJ15e": {
+      "category": "Native 3D scenery",
+      "detail": "10 direct placements."
+    },
+    "OBJ15f": {
+      "category": "Lotus Easter egg",
+      "detail": "Documented for floppy UW2. Absent from both GOG maps."
+    },
+    "OBJ160": {
+      "category": "Native 3D scenery",
+      "detail": "94 direct placements."
+    },
+    "OBJ161": {
+      "category": "Native 3D scenery",
+      "detail": "5 direct placements."
+    },
+    "OBJ162": {
+      "category": "Native 3D scenery",
+      "detail": "2 direct placements."
+    },
+    "OBJ163": {
+      "category": "Native 3D scenery",
+      "detail": "43 direct placements."
+    },
+    "OBJ164": {
+      "category": "Native 3D scenery",
+      "detail": "352 direct placements."
+    },
+    "OBJ165": {
+      "category": "Native 3D scenery",
+      "detail": "25 direct placements."
+    },
+    "OBJ166": {
+      "category": "Native 3D scenery",
+      "detail": "81 direct placements."
+    },
+    "OBJ167": {
+      "category": "Native 3D scenery",
+      "detail": "33 direct placements."
+    },
+    "OBJ168": {
+      "category": "Native 3D scenery",
+      "detail": "1 direct placement."
+    },
+    "OBJ169": {
+      "category": "Native 3D scenery",
+      "detail": "26 direct placements."
+    },
+    "OBJ16d": {
+      "category": "Mapped surface",
+      "detail": "4 direct placements."
+    },
+    "OBJ16e": {
+      "category": "Mapped surface",
+      "detail": "335 direct placements."
+    },
+    "OBJ16f": {
+      "category": "Mapped surface",
+      "detail": "83 direct placements."
+    },
+    "OBJ170": {
+      "category": "Mapped surface",
+      "detail": "24 direct placements."
+    },
+    "OBJ171": {
+      "category": "Mapped surface",
+      "detail": "23 direct placements."
+    },
+    "OBJ172": {
+      "category": "Mapped surface",
+      "detail": "26 direct placements."
+    },
+    "OBJ173": {
+      "category": "Mapped surface",
+      "detail": "21 direct placements."
+    },
+    "OBJ174": {
+      "category": "Mapped surface",
+      "detail": "16 direct placements."
+    },
+    "OBJ175": {
+      "category": "Mapped surface",
+      "detail": "28 direct placements."
+    },
+    "OBJ176": {
+      "category": "Mapped surface",
+      "detail": "11 direct placements."
+    },
+    "OBJ177": {
+      "category": "Mapped surface",
+      "detail": "12 direct placements."
+    },
+    "OBJ178": {
+      "category": "Mapped surface",
+      "detail": "5 direct placements."
+    },
+    "OBJ179": {
+      "category": "Mapped surface",
+      "detail": "4 direct placements."
+    },
+    "OBJ17a": {
+      "category": "Mapped surface",
+      "detail": "1 direct placement."
+    },
+    "OBJ17b": {
+      "category": "Mapped surface",
+      "detail": "4 direct placements."
+    },
+    "OBJ17c": {
+      "category": "Mapped surface",
+      "detail": "1 direct placement."
+    },
+    "OBJ17d": {
+      "category": "Mapped surface",
+      "detail": "11 direct placements."
+    },
+    "OBJ17e": {
+      "category": "Mapped surface",
+      "detail": "1 direct placement."
+    },
+    "OBJ17f": {
+      "category": "Mapped surface",
+      "detail": "1 direct placement."
+    }
+  }
+}

@@ -7,7 +7,7 @@
   const tabs = [...document.querySelectorAll(".tabs button")];
   const models = await (await fetch("data/models.json")).json();
   const availability = document.getElementById("availability");
-  const missing = await (await fetch("data/missing.json")).json();
+  const missing = await (await fetch("data/missing.json?v=usage1")).json();
   models.push(...missing);
   let uw2;
   async function loadUW2() {
@@ -21,7 +21,30 @@
   const versions = document.querySelectorAll("[data-version]");
   const packOnly = document.getElementById("packOnly");
   packOnly.checked = params.get("pack") === "1";
-  if (["missing", "ready"].includes(params.get("status"))) availability.value = params.get("status");
+  const isItem = () => kind === "item" || kind === "uw2item";
+  const candidate = m => ["Placed item", "Indirect evidence"].includes(m.category);
+  function filters(status) {
+    availability.replaceChildren(new Option("All entries", "all"), new Option("Models only", "ready"),
+      new Option(isItem() ? "Model candidates" : "Missing models", "missing"));
+    if (isItem()) {
+      availability.add(new Option("All without previews", "unpublished"));
+      const categories = new Set(missing.filter(m => m.kind === kind).map(m => m.category).filter(Boolean));
+      for (const category of [...categories].sort()) availability.add(new Option(category, category));
+    }
+    availability.value = status || "all";
+    if (!availability.value) availability.value = "all";
+    document.getElementById("usageNote").hidden = !isItem();
+  }
+  filters(params.get("status"));
+  function matches(m) {
+    switch (availability.value) {
+      case "all": return true;
+      case "ready": return !m.missing;
+      case "missing": return isItem() ? candidate(m) : m.missing;
+      case "unpublished": return m.missing;
+      default: return m.category === availability.value;
+    }
+  }
   search.value = params.get("q") || "";
 
   async function show() {
@@ -45,13 +68,18 @@
     const list = models.filter(m => m.kind === kind)
       .map(m => version === "1" && m.version === 2 ?
         (m.v1 || { ...m, missing: true, legacy: true }) : m)
-      .filter(m => availability.value === "all" || Boolean(m.missing) === (availability.value === "missing"))
-      .filter(m => m && (kind !== "item" || !packOnly.checked || m.pack) && (!q || m.name.toLowerCase().includes(q) || m.status?.toLowerCase().includes(q) || m.id.toLowerCase().includes(q) ||
+      .filter(matches)
+      .filter(m => m && (kind !== "item" || !packOnly.checked || m.pack) && (!q || m.name.toLowerCase().includes(q) || m.category?.toLowerCase().includes(q) || m.status?.toLowerCase().includes(q) || m.id.toLowerCase().includes(q) ||
         m.colourings?.some(c => c.name.toLowerCase().includes(q))));
     if (kind === "creature" && version === "1") list.sort((a,b) => a.name.localeCompare(b.name));
     grid.replaceChildren(...list.map(tile));
     const absent = list.filter(m => m.missing).length;
-    count.textContent = `${list.length} ${kind === "item" || kind === "uw2item" ? "items" : "creatures"}${q ? " found" : ""} · ${list.length - absent} available · ${absent} missing`;
+    if (isItem()) {
+      const candidates = list.filter(candidate).length;
+      count.textContent = `${list.length} items · ${list.length - absent} with previews · ${candidates} model candidates · ${absent - candidates} other entries`;
+      return;
+    }
+    count.textContent = `${list.length} creatures${q ? " found" : ""} · ${list.length - absent} available · ${absent} missing`;
   }
 
   function tile(m) {
@@ -76,6 +104,22 @@
         li.append(img);
       }
       li.append(label, status);
+      if (m.category) {
+        status.textContent = m.id + " · " + m.category;
+        const detail = document.createElement("small");
+        detail.textContent = m.detail;
+        li.append(detail);
+        if (candidate(m)) li.classList.add("candidate");
+        if (m.category === "Shared runestone") {
+          const base = models.find(entry => entry.kind === kind && entry.id === "OBJ0e0" && entry.key);
+          if (base) {
+            const link = document.createElement("a");
+            link.href = "model.html?id=" + encodeURIComponent(base.key);
+            link.textContent = "View shared model →";
+            li.append(link);
+          }
+        }
+      }
       return li;
     }
     const a = document.createElement("a");
@@ -118,6 +162,7 @@
   packOnly.addEventListener("change", navigate);
   tabs.forEach(t => t.addEventListener("click", () => {
     kind = t.dataset.kind;
+    filters(availability.value);
     navigate();
   }));
   availability.addEventListener("change", navigate);

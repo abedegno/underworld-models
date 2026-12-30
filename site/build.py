@@ -263,6 +263,8 @@ def missing_items(repo, entries):
     inventory = repo / "site/data/objects/inventory.json"
     if not inventory.exists():
         return []
+    usage_file = inventory.with_name("usage.json")
+    usage = json.loads(usage_file.read_text()) if usage_file.exists() else {}
     missing = []
     for game, names in json.loads(inventory.read_text()).items():
         kind = "item" if game == "uw1" else "uw2item"
@@ -278,7 +280,8 @@ def missing_items(repo, entries):
             thumb = f"sprites/{game}/items/{mid}.png"
             if not (repo / "site" / thumb).is_file():
                 raise FileNotFoundError(thumb)
-            missing.append(dict(kind=kind, id=mid, name=name, thumb=thumb, missing=True))
+            info = usage.get(game, {}).get(mid, {})
+            missing.append(dict(kind=kind, id=mid, name=name, thumb=thumb, missing=True, **info))
     return sorted(missing, key=lambda m: m["name"].lower())
 
 

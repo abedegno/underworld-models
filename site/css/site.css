@@ -105,3 +105,6 @@ input[type=search] { min-width: 0; flex: 1 1 200px; max-width: 320px; }
 .grid .placeholder a { display: grid; place-items: center; aspect-ratio: 1; height: auto; color: var(--accent); }
 .grid .placeholder canvas { display: block; width: 100%; image-rendering: pixelated; }
 .grid .placeholder small + a { display: block; aspect-ratio: auto; background: none; border: none; padding: 4px 0; font-size: .85rem; }
+.grid .placeholder small { display: block; margin-top: 4px; overflow-wrap: anywhere; }
+.grid .candidate small:first-of-type { color: var(--accent); font-weight: 600; }
+.grid .candidate { border-color: var(--accent); }
