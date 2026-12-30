@@ -206,6 +206,10 @@ def test_published_object_packs():
     pages = build.object_pages(ROOT)
     assert Counter(m["pack"] for m in pages) == {"uw1": 19, "uw2": 152}
     assert len({m["key"] for m in pages}) == 171
+    commit = "b" * 40
+    for local, remote in zip(pages, build.object_pages(ROOT, commit), strict=True):
+        url = f"https://raw.githubusercontent.com/abedegno/underworld-models/{commit}/site/{local['smooth']}"
+        assert remote == (local if local.get("prop") else dict(local, smooth=url, download=url))
     batch = [m for m in pages if m.get("batch") == "items22"]
     assert Counter(m["pack"] for m in batch) == {"uw1": 3, "uw2": 19}
     originals = [build.faithful(ROOT, row) for row in json.loads(

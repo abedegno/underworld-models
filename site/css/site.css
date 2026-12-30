@@ -108,3 +108,5 @@ input[type=search] { min-width: 0; flex: 1 1 200px; max-width: 320px; }
 .grid .placeholder small { display: block; margin-top: 4px; overflow-wrap: anywhere; }
 .grid .candidate small:first-of-type { color: var(--accent); font-weight: 600; }
 .grid .candidate { border-color: var(--accent); }
+#reviewNav { display: flex; gap: 6px; justify-content: space-between; align-items: center; }
+#reviewIndex { font-size: .85rem; font-variant-numeric: tabular-nums; white-space: nowrap; }

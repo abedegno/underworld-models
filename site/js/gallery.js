@@ -1,3 +1,4 @@
+import { reviewList, reviewParams } from "./review.mjs";
 // The front page: a grid of every model, with Creatures and Items tabs and a search over names.
 // Nothing 3D is loaded here; each tile is a still picture and a link to the model's page.
 (async function () {
@@ -67,13 +68,7 @@
       }
       if (kind !== "uw2") return;
     }
-    const list = models.filter(m => m.kind === kind)
-      .map(m => version === "1" && m.version === 2 ?
-        (m.v1 || { ...m, missing: true, legacy: true }) : m)
-      .filter(matches)
-      .filter(m => m && (kind !== "item" || !packOnly.checked || m.pack) && (!q || m.name.toLowerCase().includes(q) || m.category?.toLowerCase().includes(q) || m.status?.toLowerCase().includes(q) || m.id.toLowerCase().includes(q) ||
-        m.colourings?.some(c => c.name.toLowerCase().includes(q))));
-    if (kind === "creature" && version === "1") list.sort((a,b) => a.name.localeCompare(b.name));
+    const list = reviewList(models, kind, new URLSearchParams(location.search)).filter(matches);
     grid.replaceChildren(...list.map(tile));
     const absent = list.filter(m => m.missing).length;
     if (isItem()) {
@@ -125,7 +120,9 @@
       return li;
     }
     const a = document.createElement("a");
-    a.href = `model.html?id=${encodeURIComponent(m.key)}` + (kind === "creature" && version === "1" ? "&version=1" : "");
+    const linkParams = reviewParams(new URLSearchParams(location.search));
+    linkParams.set("id", m.key);
+    a.href = "model.html?" + linkParams;
     const img = document.createElement("img");
     img.src = m.thumb;
     img.alt = "";

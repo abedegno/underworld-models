@@ -1,3 +1,4 @@
+import { reviewList, reviewParams } from "./review.mjs";
 // A model's page: the model's voxels (shown first) or its smooth model (its glb, with its clips and colourings),
 // turned with the mouse.
 import * as THREE from "three";
@@ -553,6 +554,46 @@ if (!m.smooth) {
 }
 $("smooth").addEventListener("click", () => showMode("smooth"));
 $("voxels").addEventListener("click", () => showMode("voxels"));
+
+// Only models with a working page participate in keyboard review.
+$("playHint").hidden = $("play").hidden;
+const filters = reviewParams(params);
+const gallery = new URL("./", location.href);
+gallery.search = filters.toString();
+gallery.searchParams.set("kind", m.kind);
+$("back").href = gallery.href;
+const sequence = reviewList(models, m.kind, filters).filter(item => !item.missing);
+const position = sequence.findIndex(item => item.key === key);
+const canStep = position >= 0 && sequence.length > 1;
+$("reviewNav").hidden = !canStep;
+$("reviewIndex").textContent = (position + 1) + " / " + sequence.length;
+function move(delta) {
+  if (!canStep) return;
+  const next = sequence[(position + delta + sequence.length) % sequence.length];
+  const url = new URL("model.html", location.href);
+  url.search = filters.toString();
+  url.searchParams.set("id", next.key);
+  const mode = m.smooth && m.voxels ? showing : params.get("view") || showing;
+  url.searchParams.set("view", mode);
+  if (!$("clipRow").hidden && $("clip").value) url.searchParams.set("clip", $("clip").value);
+  location.assign(url);
+}
+$("previousModel").onclick = () => move(-1);
+$("nextModel").onclick = () => move(1);
+document.addEventListener("keydown", event => {
+  if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
+      event.target.isContentEditable || event.target.closest("input, textarea, select, [role=slider]")) return;
+  const k = event.key.toLowerCase();
+  if (k === " " && (event.target.closest("button, a") || $("play").hidden)) return;
+  const commands = {
+    arrowleft: () => move(-1), arrowright: () => move(1),
+    v: () => $("voxels").click(), s: () => $("smooth").click(),
+    " ": () => $("play").click(), escape: () => $("back").click()
+  };
+  if (!Object.hasOwn(commands, k)) return;
+  event.preventDefault();
+  if (!event.repeat) commands[k]();
+});
 
 // The sprite loads beside the model and never holds it up; a page without sprite files simply has no panel.
 let dos = null;

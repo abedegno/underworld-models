@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Underworld Models</title>
-<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/site.css?v=review22">
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
@@ -36,6 +36,12 @@
   <aside class="panel">
     <h2 id="name">Loading…</h2>
     <p id="meta" class="meta"></p>
+    <nav id="reviewNav" aria-label="Review models" hidden>
+      <button id="previousModel" aria-keyshortcuts="ArrowLeft">← Prev</button>
+      <span id="reviewIndex"></span>
+      <button id="nextModel" aria-keyshortcuts="ArrowRight">Next →</button>
+    </nav>
+    <p class="hint">S smooth · V voxels · Esc gallery<span id="playHint" hidden> · Space play/pause</span></p>
     <div id="versions" class="versions" hidden>
       <div class="switch" role="group" aria-label="Model version">
         <button data-version="2">V2 · Updated</button>
@@ -80,6 +86,6 @@
   </aside>
 </main>
 <footer class="foot">Ultima Underworld belongs to its owners. The models are fan-made; the licence (CC BY-SA 4.0) covers this project's own work only. The original sprites are the game's artwork, are not covered by the licence, and are shown only to compare the models with the original. <a href="https://github.com/abedegno/underworld-models">Source on GitHub</a>.</footer>
-<script type="module" src="js/viewer.js?v=items22"></script>
+<script type="module" src="js/viewer.js?v=review22"></script>
 </body>
 </html>

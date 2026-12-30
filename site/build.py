@@ -234,7 +234,7 @@ def versioned_creatures(repo, out, entries, pages_commit):
     return list(by_key.values())
 
 
-def object_pages(repo):
+def object_pages(repo, pages_commit=None):
     index = repo / "site/data/objects/index.json"
     if not index.exists():
         return []
@@ -253,6 +253,9 @@ def object_pages(repo):
             sprite=dict(image=sprite, scale=.02), download=stem + ".glb",
             github=GITHUB + "site/" + stem + ".glb",
             howto="https://github.com/abedegno/underworld-models/releases/tag/uw-items-v1"))
+        if pages_commit and not row.get("prop"):
+            url = f"https://raw.githubusercontent.com/abedegno/underworld-models/{pages_commit}/site/{stem}.glb"
+            pages[-1].update(smooth=url, download=url)
         if row.get("batch"):
             pages[-1]["batch"] = row["batch"]
             pages[-1]["howto"] = GITHUB + "README.md"
@@ -307,7 +310,13 @@ def build(repo: Path, out: Path, pages_commit=None) -> list:
         shutil.copyfile(repo / v["smooth"], dst)
     (out / "data").mkdir(exist_ok=True)
     entries = versioned_creatures(repo, out, entries, pages_commit)
-    order = sorted(entries + object_pages(repo), key=lambda e: e["name"].lower())
+    objects = object_pages(repo, pages_commit)
+    if pages_commit:
+        # Keep interactive prop parts local. Only omit the copies served from GitHub.
+        for item in objects:
+            if item["smooth"].startswith("https://"):
+                (out / item["thumb"]).with_suffix(".glb").unlink()
+    order = sorted(entries + objects, key=lambda e: e["name"].lower())
     with_variants = []
     for e in order:
         with_variants.append(e)
