@@ -204,8 +204,10 @@ def test_published_object_packs():
     from uwmodels import uwvc
 
     pages = build.object_pages(ROOT)
-    assert Counter(m["pack"] for m in pages) == {"uw1": 19, "uw2": 152}
-    assert len({m["key"] for m in pages}) == 171
+    assert Counter(m["pack"] for m in pages) == {"uw1": 25, "uw2": 152}
+    assert len({m["key"] for m in pages}) == 177
+    keys = [m for m in pages if m.get("batch") == "keys"]
+    assert [(m["pack"], m["id"]) for m in keys] == [("uw1", f"OBJ{i:03x}") for i in range(225, 232)]
     commit = "b" * 40
     for local, remote in zip(pages, build.object_pages(ROOT, commit), strict=True):
         url = f"https://raw.githubusercontent.com/abedegno/underworld-models/{commit}/site/{local['smooth']}"
@@ -216,7 +218,7 @@ def test_published_object_packs():
         (ROOT / "models/uw1/manifest.json").read_text()) if row["kind"] == "item"]
     missing = build.missing_items(ROOT, originals + pages)
     assert Counter(m["kind"] for m in missing if m.get("category") in
-                   ("Placed item", "Indirect evidence")) == {"item": 6, "uw2item": 44}
+                   ("Placed item", "Indirect evidence")) == {"uw2item": 44}
     assert not {(m["kind"], m["id"]) for m in batch}.intersection(
         (m["kind"], m["id"]) for m in missing)
     for m in pages:

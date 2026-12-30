@@ -49,12 +49,6 @@
   },
   {
     "game": "uw1",
-    "id": "OBJ0e7",
-    "name": "Key of Infinity",
-    "flat": true
-  },
-  {
-    "game": "uw1",
     "id": "OBJ113",
     "name": "Gem Cutter of Coulnes",
     "flat": true
@@ -1050,5 +1044,54 @@
     "name": "Stick",
     "flat": true,
     "batch": "items22"
+  },
+  {
+    "game": "uw1",
+    "id": "OBJ0e1",
+    "name": "Key of Truth",
+    "flat": true,
+    "batch": "keys"
+  },
+  {
+    "game": "uw1",
+    "id": "OBJ0e2",
+    "name": "Key of Love",
+    "flat": true,
+    "batch": "keys"
+  },
+  {
+    "game": "uw1",
+    "id": "OBJ0e3",
+    "name": "Key of Courage",
+    "flat": true,
+    "batch": "keys"
+  },
+  {
+    "game": "uw1",
+    "id": "OBJ0e4",
+    "name": "Two-part key \u00b7 Truth + Courage",
+    "flat": true,
+    "batch": "keys"
+  },
+  {
+    "game": "uw1",
+    "id": "OBJ0e5",
+    "name": "Two-part key \u00b7 Love + Courage",
+    "flat": true,
+    "batch": "keys"
+  },
+  {
+    "game": "uw1",
+    "id": "OBJ0e6",
+    "name": "Two-part key \u00b7 Truth + Love",
+    "flat": true,
+    "batch": "keys"
+  },
+  {
+    "game": "uw1",
+    "id": "OBJ0e7",
+    "name": "Key of Infinity",
+    "flat": true,
+    "batch": "keys"
   }
 ]

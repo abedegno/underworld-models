@@ -1,4 +1,4 @@
-import { reviewList, reviewParams } from "./review.mjs";
+import { reviewList, reviewParams } from "./review.mjs?v=triad";
 // A model's page: the model's voxels (shown first) or its smooth model (its glb, with its clips and colourings),
 // turned with the mouse.
 import * as THREE from "three";
@@ -12,7 +12,7 @@ const FRAME_SECONDS = 1 / 8;   // voxel clips step at eight frames a second: one
 
 const params = new URLSearchParams(location.search);   // id; optionally view=smooth, colouring=N, clip=name, yaw=degrees
 const key = params.get("id");
-const models = await (await fetch(key?.startsWith("uw2-") ? "data/uw2.json" : "data/models.json?v=items22")).json();
+const models = await (await fetch(key?.startsWith("uw2-") ? "data/uw2.json" : "data/models.json?v=triad")).json();
 const entry = models.find(x => x.key === key);
 const m = params.get("version") === "1" && entry?.v1 ? entry.v1 : entry;
 const v2 = m?.version === 2;
@@ -163,9 +163,10 @@ function fit(object) {
   const r = Math.max(size.x, size.y, size.z) || 1;
 
   controls.target.copy(centre);
-  const yaw = params.has("yaw") ? (Number(params.get("yaw")) * Math.PI) / 180 : m.voidSequence ? (m.voidSequence === 1 ? -38 * Math.PI / 180 : 0) : v2 ? 0 : Math.atan2(m.flat ? -0.7 : 0.55, 1);
-  const direction = new THREE.Vector3(Math.sin(yaw), m.voidSequence ? 0 : coffer ? .75 : m.pack === "uw2" && m.id === "OBJ12a" ? .65 : m.flat ? 1.8 : v2 ? .06 : 0.3, Math.cos(yaw)).normalize();
-  const distance = v2 ? Math.max(size.y, size.x / camera.aspect, size.z * .65) * (m.id === "CR31" ? 3.4 : 2.6) + size.z * .38 : m.pack ? box.getBoundingSphere(new THREE.Sphere()).radius * 5 / Math.min(1, camera.aspect) : r * 2.9;
+  const keyReview = m.batch === "keys";
+  const yaw = params.has("yaw") ? (Number(params.get("yaw")) * Math.PI) / 180 : m.voidSequence ? (m.voidSequence === 1 ? -38 * Math.PI / 180 : 0) : (v2 || keyReview) ? 0 : Math.atan2(m.flat ? -0.7 : 0.55, 1);
+  const direction = new THREE.Vector3(Math.sin(yaw), keyReview ? 4 : m.voidSequence ? 0 : coffer ? .75 : m.pack === "uw2" && m.id === "OBJ12a" ? .65 : m.flat ? 1.8 : v2 ? .06 : 0.3, Math.cos(yaw)).normalize();
+  const distance = v2 ? Math.max(size.y, size.x / camera.aspect, size.z * .65) * (m.id === "CR31" ? 3.4 : 2.6) + size.z * .38 : m.pack ? box.getBoundingSphere(new THREE.Sphere()).radius * (keyReview ? 4.45 : 5) / Math.min(1, camera.aspect) : r * 2.9;
   camera.position.copy(centre).addScaledVector(direction, distance);
   camera.near = r / 100;
   camera.far = r * 100;

@@ -2,6 +2,7 @@
 
 Usage: python tools/object_pages.py ITEMS31 UW1_DIRECTORY UW2_DIRECTORY
 Append a reviewed overlay: python tools/object_pages.py --overlay ITEMS31/distinct/pack UW1_DIRECTORY UW2_DIRECTORY
+Refresh the seven UW1 keys: python tools/object_pages.py --keys TRIAD_PACK UW1_DIRECTORY
 """
 import json
 import sys
@@ -59,12 +60,17 @@ def prepare(base, folder, title):
     return entries
 
 
-def append_overlay(root, folders):
+def append_overlay(root, folders, batch="items22"):
     """Convert only reviewed pairs, retaining previously published items and props."""
     base = Path("site/data/objects")
     index = base / "index.json"
     items = json.loads(index.read_text())
     names = json.loads((base / "inventory.json").read_text())
+    keys = {f"OBJ{i:03x}" for i in range(225, 232)}
+    if batch == "keys":
+        if {src.stem for src in (root / "uw1").glob("OBJ???.glb")} != keys:
+            raise ValueError("Expected exactly the seven UW1 key models")
+        items = [r for r in items if r["game"] != "uw1" or r["id"] not in keys]
     known = {(r["game"], r["id"]) for r in items}
     for title, folder in zip(("uw1", "uw2"), folders):
         palette = game.main_palette(folder)
@@ -73,15 +79,23 @@ def append_overlay(root, folders):
             if (title, mid) in known:
                 raise ValueError(f"Already published: {title}/{mid}")
             name = names[title][mid]
+            if batch == "keys":
+                name = {"OBJ0e4": "Two-part key · Truth + Courage",
+                        "OBJ0e5": "Two-part key · Love + Courage",
+                        "OBJ0e6": "Two-part key · Truth + Love"}.get(mid, name)
             dst = base / title / mid
             size = display_pair(src, dst, palette)
             thumbs.render(dst.with_suffix(".uwvc")).save(dst.with_suffix(".png"))
             items.append(dict(game=title, id=mid, name=name, flat=bool(size[1] < .55 * max(size)),
-                              batch="items22"))
+                              batch=batch))
     index.write_text(json.dumps(items, indent=2) + "\n")
 
 
 if __name__ == "__main__":
+    if sys.argv[1:2] == ["--keys"]:
+        root, uw1 = map(Path, sys.argv[2:])
+        append_overlay(root, (uw1,), "keys")
+        sys.exit(0)
     if sys.argv[1:2] == ["--overlay"]:
         root, uw1, uw2 = map(Path, sys.argv[2:])
         append_overlay(root, (uw1, uw2))
@@ -91,5 +105,7 @@ if __name__ == "__main__":
     assert len(items) == len({(r["game"], r["id"]) for r in items}) == 145
     index = Path("site/data/objects/index.json")
     if index.exists():
-        items.extend(r for r in json.loads(index.read_text()) if r.get("prop") or r.get("batch"))
+        extras = [r for r in json.loads(index.read_text()) if r.get("prop") or r.get("batch")]
+        replaced = {(r["game"], r["id"]) for r in extras}
+        items = [r for r in items if (r["game"], r["id"]) not in replaced] + extras
     index.write_text(json.dumps(items, indent=2) + "\n")

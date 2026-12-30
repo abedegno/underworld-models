@@ -18,3 +18,10 @@ test("V1 review sorts by original names and flags models with no V1", () => {
   assert.deepEqual(list.filter(m => !m.missing).map(m=>m.key), [1, 0]);
   assert.equal(list[1].legacy, true);
 });
+
+test("key review follows recipe order and excludes matching UW2 IDs", () => {
+  const models = ["OBJ0e7", "OBJ0e1", "OBJ0e3"].map(id => ({kind:"item", batch:"keys", id}));
+  models.push({kind:"uw2item", id:"OBJ0e1"}, {kind:"item", id:"OBJ0e0"});
+  const list = reviewList(models, "item", new URLSearchParams("status=keys"));
+  assert.deepEqual(list.map(m => m.id), ["OBJ0e1", "OBJ0e3", "OBJ0e7"]);
+});

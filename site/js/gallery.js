@@ -1,4 +1,4 @@
-import { reviewList, reviewParams } from "./review.mjs";
+import { reviewList, reviewParams } from "./review.mjs?v=triad";
 // The front page: a grid of every model, with Creatures and Items tabs and a search over names.
 // Nothing 3D is loaded here; each tile is a still picture and a link to the model's page.
 (async function () {
@@ -6,9 +6,9 @@ import { reviewList, reviewParams } from "./review.mjs";
   const search = document.getElementById("search");
   const count = document.getElementById("count");
   const tabs = [...document.querySelectorAll(".tabs button")];
-  const models = await (await fetch("data/models.json?v=items22")).json();
+  const models = await (await fetch("data/models.json?v=triad")).json();
   const availability = document.getElementById("availability");
-  const missing = await (await fetch("data/missing.json?v=items22")).json();
+  const missing = await (await fetch("data/missing.json?v=triad")).json();
   models.push(...missing);
   let uw2;
   async function loadUW2() {
@@ -28,7 +28,8 @@ import { reviewList, reviewParams } from "./review.mjs";
     availability.replaceChildren(new Option("All entries", "all"), new Option("Models only", "ready"),
       new Option(isItem() ? "Model candidates" : "Missing models", "missing"));
     if (isItem()) {
-      availability.add(new Option("New item batch", "items22"));
+      if (kind === "item") availability.add(new Option("Keys of Infinity", "keys"));
+      availability.add(new Option("22-item batch", "items22"));
       availability.add(new Option("All without previews", "unpublished"));
       const categories = new Set(missing.filter(m => m.kind === kind).map(m => m.category).filter(Boolean));
       for (const category of [...categories].sort()) availability.add(new Option(category, category));
@@ -41,7 +42,8 @@ import { reviewList, reviewParams } from "./review.mjs";
   function matches(m) {
     switch (availability.value) {
       case "all": return true;
-      case "items22": return m.batch === "items22";
+      case "keys":
+      case "items22": return m.batch === availability.value;
       case "ready": return !m.missing;
       case "missing": return isItem() ? candidate(m) : m.missing;
       case "unpublished": return m.missing;
