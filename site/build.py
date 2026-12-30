@@ -16,7 +16,7 @@ import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from uwmodels import gltf, thumbs  # noqa: E402
+from uwmodels import gltf, thumbs, uwvx, uwvc  # noqa: E402
 from uwmodels.uwvc import read_uwvc  # noqa: E402
 
 GITHUB = "https://github.com/abedegno/underworld-models/blob/main/"
@@ -103,6 +103,43 @@ def variant_entry(repo, vdir, info, mid, known):
             "colourings": [], "download": rel, "github": GITHUB + rel, "howto": GITHUB + "docs/blender.md"}
 
 
+def void_models(repo, out, pages_commit=None):
+    root = Path("port/uw2/CR37")
+    if not (repo / root).exists():
+        return []
+    entries = []
+    for seq, folder, name in [(1, "hound", "Red hound"), (2, "mouth", "Fanged mouth"),
+                              (4, "fish", "Flying fish"), (6, "bare", "Bare skull"),
+                              (7, "eye", "Floating eye")]:
+        src = repo / root / folder
+        code = f"CR37-{folder}"
+        stem = "models/uw2/void/" + code
+        (out / stem).parent.mkdir(parents=True, exist_ok=True)
+        glb = root / folder / "0-smooth.glb"
+        if not (repo / glb).is_file():
+            raise FileNotFoundError(glb)
+        if pages_commit:
+            smooth = f"https://raw.githubusercontent.com/abedegno/underworld-models/{pages_commit}/{glb}"
+        else:
+            smooth = stem + ".glb"
+            shutil.copyfile(repo / glb, out / smooth)
+        model = uwvx.read(src / "motion.vox")
+        palette, = json.loads((src / "model-palettes.json").read_text())
+        colors = {i: palette[i] for i in uwvc.used_slots(model)}
+        voxel = out / (stem + ".uwvc")
+        uwvc.write_uwvc(model, [colors], voxel)
+        thumb = f"thumbs/uw2/{code}.png"
+        (out / thumb).parent.mkdir(parents=True, exist_ok=True)
+        thumbs.render(voxel, 0).save(out / thumb)
+        entries.append(dict(key="uw2-" + code, kind="uw2", id=code, name=name,
+                            status="Ethereal Void", voidSequence=seq, slot=0,
+                            thumb=thumb, smooth=smooth, voxels=stem + ".uwvc",
+                            clips=["idle"], colourings=[], download=smooth,
+                            github=GITHUB + str(root / folder / "0-smooth.glb"),
+                            howto=GITHUB + str(root / "README.md")))
+    return entries
+
+
 def build_uw2(repo: Path, out: Path, pages_commit=None):
     root = repo / "models/uw2"
     entries = []
@@ -157,6 +194,7 @@ def build_uw2(repo: Path, out: Path, pages_commit=None):
     for entry in entries:
         if entry["id"] in ("CR37-0", "CR37-1"):
             entry["name"] = "Red winged skull" if entry["id"] == "CR37-0" else "Green winged skull"
+    entries.extend(void_models(repo, out, pages_commit))
     entries.sort(key=lambda e: e["name"].lower())
     (out / "data/uw2.json").write_text(json.dumps(entries, separators=(",", ":")))
 
@@ -240,22 +278,15 @@ def missing_items(repo, entries):
             if not (repo / "site" / thumb).is_file():
                 raise FileNotFoundError(thumb)
             missing.append(dict(kind=kind, id=mid, name=name, thumb=thumb, missing=True))
-    # CR37 has eight encounter sequences. Both gallery meshes are sequence 0.
+    # Two procedural CR37 effects have no standalone meshes.
     sheet = repo / "site/sprites/uw2/CR37-0.json"
     if sheet.exists():
         frames = json.loads(sheet.read_text())["frames"]
-        branch = "https://github.com/abedegno/underworld-models/tree/b754f3adaa229d568a51431987a7cbb5a955a4e9/port/uw2/CR37/"
-        for sequence, (name, frame, folder) in enumerate([
-            ("Red hound", 3, "hound"), ("Fanged mouth", 7, "mouth"),
-            ("Spiral", 10, None), ("Flying fish", 14, "fish"),
-            ("Lightning", 18, None), ("Bare skull", 22, "bare"),
-            ("Floating eye", 26, "eye"),
-        ], 1):
+        for sequence, name, frame in [(3, "Spiral", 10), (5, "Lightning", 18)]:
             f = frames[frame]
             missing.append(dict(kind="uw2", id=f"CR37 seq {sequence}", name=name,
-                                missing=True, thumb="sprites/uw2/CR37-0.png",
-                                frame=[f[k] for k in ("sx", "sy", "w", "h")],
-                                source=branch + folder if folder else None))
+                                missing=True, thumb=f"sprites/uw2/CR37-{int(sequence == 5)}.png",
+                                frame=[f[k] for k in ("sx", "sy", "w", "h")]))
     return sorted(missing, key=lambda m: m["name"].lower())
 
 

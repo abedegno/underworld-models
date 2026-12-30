@@ -46,7 +46,7 @@
       .map(m => version === "1" && m.version === 2 ?
         (m.v1 || { ...m, missing: true, legacy: true }) : m)
       .filter(m => availability.value === "all" || Boolean(m.missing) === (availability.value === "missing"))
-      .filter(m => m && (kind !== "item" || !packOnly.checked || m.pack) && (!q || m.name.toLowerCase().includes(q) || m.id.toLowerCase().includes(q) ||
+      .filter(m => m && (kind !== "item" || !packOnly.checked || m.pack) && (!q || m.name.toLowerCase().includes(q) || m.status?.toLowerCase().includes(q) || m.id.toLowerCase().includes(q) ||
         m.colourings?.some(c => c.name.toLowerCase().includes(q))));
     if (kind === "creature" && version === "1") list.sort((a,b) => a.name.localeCompare(b.name));
     grid.replaceChildren(...list.map(tile));
@@ -74,15 +74,8 @@
             Math.floor((160-m.frame[3])/2), m.frame[2], m.frame[3]);
         };
         image.src = m.thumb;
-        status.textContent = m.id + (m.source ? " · Preview pending" : " · Godot effect");
+        status.textContent = m.id + " · Godot effect";
         li.append(canvas);
-        if (m.source) {
-          const link = document.createElement("a");
-          link.href = m.source;
-          link.textContent = "Model files ↗";
-          li.append(label, status, link);
-          return li;
-        }
       } else if (m.legacy) {
         const link = document.createElement("a");
         link.href = "model.html?id=" + encodeURIComponent(m.key);

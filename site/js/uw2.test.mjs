@@ -90,3 +90,9 @@ test("each UW2 appearance has a published sheet with a front view and valid anim
     }
   }
 });
+
+test("CR37 fish uses the green DOS palette independently of its single voxel palette", () => {
+  assert.deepEqual(spriteIdentity({id:"CR37-fish",slot:0}), [null,1]);
+  for (const name of ["bare","hound","mouth","eye"])
+    assert.deepEqual(spriteIdentity({id:"CR37-"+name,slot:0}), [null,0]);
+});

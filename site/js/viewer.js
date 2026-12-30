@@ -156,8 +156,8 @@ function fit(object) {
   const r = Math.max(size.x, size.y, size.z) || 1;
 
   controls.target.copy(centre);
-  const yaw = params.has("yaw") ? (Number(params.get("yaw")) * Math.PI) / 180 : v2 ? 0 : Math.atan2(m.flat ? -0.7 : 0.55, 1);
-  const direction = new THREE.Vector3(Math.sin(yaw), coffer ? .75 : m.pack === "uw2" && m.id === "OBJ12a" ? .65 : m.flat ? 1.8 : v2 ? .06 : 0.3, Math.cos(yaw)).normalize();
+  const yaw = params.has("yaw") ? (Number(params.get("yaw")) * Math.PI) / 180 : m.voidSequence ? (m.voidSequence === 1 ? -38 * Math.PI / 180 : 0) : v2 ? 0 : Math.atan2(m.flat ? -0.7 : 0.55, 1);
+  const direction = new THREE.Vector3(Math.sin(yaw), m.voidSequence ? 0 : coffer ? .75 : m.pack === "uw2" && m.id === "OBJ12a" ? .65 : m.flat ? 1.8 : v2 ? .06 : 0.3, Math.cos(yaw)).normalize();
   const distance = v2 ? Math.max(size.y, size.x / camera.aspect, size.z * .65) * (m.id === "CR31" ? 3.4 : 2.6) + size.z * .38 : m.pack ? box.getBoundingSphere(new THREE.Sphere()).radius * 5 / Math.min(1, camera.aspect) : r * 2.9;
   camera.position.copy(centre).addScaledVector(direction, distance);
   camera.near = r / 100;
@@ -176,9 +176,12 @@ new ResizeObserver(resize).observe(view);
 
 // --- voxels -----------------------------------------------------------------------------------------------
 // Static items can share one surface mesh across frames and flame instances.
-// The packed items use a 64- or 80-cube grid with one empty cell of padding here.
+// Leave an empty cell on each side for neighbour checks, including larger Void grids.
 function itemSurface(data, cells, box) {
-  const stride = m.prop ? 82 : 66;
+  let stride = 0;
+  for (let i = 0; i < cells.length; i += 4)
+    stride = Math.max(stride, cells[i], cells[i+1], cells[i+2]);
+  stride += 3;
   const filled = new Uint8Array(stride ** 3);
   const offset = (x, y, z) => x + 1 + stride * (y + 1 + stride * (z + 1));
   for (let i = 0; i < cells.length; i += 4)
@@ -230,7 +233,7 @@ class Voxels {
     const k = `${clip}/${f}/${this.colouring}`;
     if (!this.meshes.has(k)) {
       const v = this.data.clips.get(clip)[f], n = v.length / 4, s = this.data.size, o = this.data.origin;
-      if (m.pack) {
+      if (m.pack || m.voidSequence >= 6) {
         const surface = itemSurface(this.data, v, this.box);
         this.meshes.set(k, surface);
         return surface;
@@ -517,6 +520,7 @@ if (clipNames.length > 1 || m.kind === "creature" || (m.kind === "uw2" && clipNa
     $("stepRow").hidden = playing;
   });
   const stepFrame = n => {   // one frame of the sprite and one key (an eighth of a second) of the model
+    if (m.voidSequence) return sampleVoid(n / 6);
     if (v2) return seekPose((Math.floor(poseTime/FRAME_SECONDS) + n) * FRAME_SECONDS);
     if (sprite) sprite.stepFrame(n);
     if (action) { action.time = Math.max(0, Math.min(action.getClip().duration, action.time + n / 8)); mixer.update(0); }
@@ -561,6 +565,35 @@ if (m.kind === "uw2") {
   }));
 }
 
+// CR37 uses encounter sequences instead of camera directions. Match void_fx.gd:
+// six DOS frames a second, 24 baked poses a second and two single-pose effects.
+let voidTime = 0;
+function sampleVoid(delta) {
+  voidTime = (voidTime + delta + 4) % 4;
+  const body = showing === "smooth" ? smooth : voxels?.group;
+  if (!body) return;
+  const phase = 3 * Math.PI * voidTime;
+  if (m.voidSequence === 6) {
+    const gain = .778 + .222*Math.cos(phase) - .033*Math.sin(phase)**2;
+    body.traverse(o => { if (o.isMesh) o.material.color.setScalar(gain); });
+    body.position.set(Math.max(0, -Math.cos(phase))**2 * 2/94,
+                      -1 * Math.max(0, -Math.sin(phase))**2 * 2/94, 0);
+  } else if (m.voidSequence === 7) {
+    const lift = (1 - Math.cos(2 * phase)) / 94;
+    body.position.set(-lift, 2*lift, 0);
+    body.rotation.z = .019 * Math.sin(2 * phase);
+  } else if (showing === "smooth" && action) {
+    action.time = voidTime % (4 / 3);
+    mixer.update(0);
+  } else if (showing === "voxels") {
+    const frame = Math.round(voidTime * 24) % 32;
+    if (frame !== voxels.frame) {
+      voxels.frame = frame;
+      voxels.show();
+    }
+  }
+}
+
 function drawDOS() {
   const angle = Math.atan2(camera.position.x - controls.target.x, camera.position.z - controls.target.z);
   let phase = 0;
@@ -568,6 +601,10 @@ function drawDOS() {
   if (showing === "voxels" && voxels) {
     const count = voxels.data.clips.get(voxels.clip).length;
     phase = (voxels.frame + voxels.time / FRAME_SECONDS) / count;
+  }
+  if (m.voidSequence) {
+    const length = {1:4, 2:3, 4:4, 6:4, 7:2}[m.voidSequence];
+    phase = (voidTime * 6 % length) / length;
   }
   const label = dos.draw($("sprite"), angle, $("clip").value || "idle", phase);
   if ($("spriteView").textContent !== label) $("spriteView").textContent = label;
@@ -661,7 +698,8 @@ renderer.setAnimationLoop(() => {
     const pulse = (i % fire.count);
     part.scale.y = part.scale.x * (.91 + .20 * Math.sin(clock.elapsedTime * 6.28 / (.343 + pulse * .031)));
   });
-  if (v2) seekPose(poseTime + (playing ? dt : 0));
+  if (m.voidSequence) sampleVoid(playing ? dt : 0);
+  else if (v2) seekPose(poseTime + (playing ? dt : 0));
   else if (playing) {
     if (mixer && showing === "smooth") mixer.update(dt);
     if (voxels && showing === "voxels") voxels.step(dt);

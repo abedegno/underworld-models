@@ -264,8 +264,24 @@ def test_missing_gallery_coverage():
     assert keys.isdisjoint((m["kind"], m["id"]) for m in entries)
     assert ("item", "OBJ08b") in keys
     assert ("uw2item", "OBJ095") not in keys
-    assert sum(m["kind"] == "uw2" for m in missing) == 7
+    assert {m["name"] for m in missing if m["kind"] == "uw2"} == {"Spiral", "Lightning"}
     assert all((ROOT / "site" / m["thumb"]).is_file() for m in missing)
     for part in ("body", "lid"):
         for ext in ("glb", "uwvc"):
             assert (ROOT / f"site/data/objects/uw2/OBJ08a-{part}.{ext}").is_file()
+
+
+def test_void_models(tmp_path):
+    rows = build.void_models(ROOT, tmp_path)
+    assert [row["voidSequence"] for row in rows] == [1, 2, 4, 6, 7]
+    for row in rows:
+        for field in ("smooth", "voxels", "thumb"):
+            assert (tmp_path / row[field]).is_file()
+        model, colors = build.read_uwvc(tmp_path / row["voxels"])
+        assert len(model.clips["idle"]) == (1 if row["voidSequence"] >= 6 else 32)
+        assert set(colors[0]) == set(build.uwvc.used_slots(model))
+    remote = build.void_models(ROOT, tmp_path / "pages", "test-sha")
+    for row in remote:
+        assert row["smooth"].startswith("https://raw.githubusercontent.com/abedegno/underworld-models/test-sha/port/uw2/CR37/")
+        assert row["download"] == row["smooth"]
+    assert not list((tmp_path / "pages").rglob("*.glb"))
