@@ -253,6 +253,9 @@ def object_pages(repo):
             sprite=dict(image=sprite, scale=.02), download=stem + ".glb",
             github=GITHUB + "site/" + stem + ".glb",
             howto="https://github.com/abedegno/underworld-models/releases/tag/uw-items-v1"))
+        if row.get("batch"):
+            pages[-1]["batch"] = row["batch"]
+            pages[-1]["howto"] = GITHUB + "README.md"
         if row.get("prop"):
             pages[-1]["howto"] = GITHUB + "models/uw2/props/README.md"
             pages[-1]["prop"] = True

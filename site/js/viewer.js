@@ -11,7 +11,7 @@ const FRAME_SECONDS = 1 / 8;   // voxel clips step at eight frames a second: one
 
 const params = new URLSearchParams(location.search);   // id; optionally view=smooth, colouring=N, clip=name, yaw=degrees
 const key = params.get("id");
-const models = await (await fetch(key?.startsWith("uw2-") ? "data/uw2.json" : "data/models.json")).json();
+const models = await (await fetch(key?.startsWith("uw2-") ? "data/uw2.json" : "data/models.json?v=items22")).json();
 const entry = models.find(x => x.key === key);
 const m = params.get("version") === "1" && entry?.v1 ? entry.v1 : entry;
 const v2 = m?.version === 2;
@@ -57,7 +57,7 @@ if (m.pack) {
   $("meta").textContent = m.pack.toUpperCase() + " · " + m.id;
   $("back").textContent = "← " + m.pack.toUpperCase() + " items";
   $("download").textContent = "Download GLB";
-  $("howto").textContent = m.prop ? "Blender sources and preview" : "Object packs and video";
+  $("howto").textContent = m.batch ? "Collection notes" : m.prop ? "Blender sources and preview" : "Object packs and video";
   const link = $("download").cloneNode(false);
   link.id = "downloadVoxel";
   link.href = m.voxels;

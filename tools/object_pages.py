@@ -1,6 +1,7 @@
 """Prepare gallery files from the unpacked review workspace and each game's data.
 
 Usage: python tools/object_pages.py ITEMS31 UW1_DIRECTORY UW2_DIRECTORY
+Append a reviewed overlay: python tools/object_pages.py --overlay ITEMS31/distinct/pack UW1_DIRECTORY UW2_DIRECTORY
 """
 import json
 import sys
@@ -58,8 +59,37 @@ def prepare(base, folder, title):
     return entries
 
 
+def append_overlay(root, folders):
+    """Convert only reviewed pairs, retaining previously published items and props."""
+    base = Path("site/data/objects")
+    index = base / "index.json"
+    items = json.loads(index.read_text())
+    names = json.loads((base / "inventory.json").read_text())
+    known = {(r["game"], r["id"]) for r in items}
+    for title, folder in zip(("uw1", "uw2"), folders):
+        palette = game.main_palette(folder)
+        for src in sorted((root / title).glob("OBJ???.glb")):
+            mid = src.stem
+            if (title, mid) in known:
+                raise ValueError(f"Already published: {title}/{mid}")
+            name = names[title][mid]
+            dst = base / title / mid
+            size = display_pair(src, dst, palette)
+            thumbs.render(dst.with_suffix(".uwvc")).save(dst.with_suffix(".png"))
+            items.append(dict(game=title, id=mid, name=name, flat=bool(size[1] < .55 * max(size)),
+                              batch="items22"))
+    index.write_text(json.dumps(items, indent=2) + "\n")
+
+
 if __name__ == "__main__":
+    if sys.argv[1:2] == ["--overlay"]:
+        root, uw1, uw2 = map(Path, sys.argv[2:])
+        append_overlay(root, (uw1, uw2))
+        sys.exit(0)
     root, uw1, uw2 = map(Path, sys.argv[1:])
     items = prepare(root / "uw1", uw1, "uw1") + prepare(root, uw2, "uw2")
     assert len(items) == len({(r["game"], r["id"]) for r in items}) == 145
-    Path("site/data/objects/index.json").write_text(json.dumps(items, indent=2) + "\n")
+    index = Path("site/data/objects/index.json")
+    if index.exists():
+        items.extend(r for r in json.loads(index.read_text()) if r.get("prop") or r.get("batch"))
+    index.write_text(json.dumps(items, indent=2) + "\n")

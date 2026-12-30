@@ -5,9 +5,9 @@
   const search = document.getElementById("search");
   const count = document.getElementById("count");
   const tabs = [...document.querySelectorAll(".tabs button")];
-  const models = await (await fetch("data/models.json")).json();
+  const models = await (await fetch("data/models.json?v=items22")).json();
   const availability = document.getElementById("availability");
-  const missing = await (await fetch("data/missing.json?v=usage1")).json();
+  const missing = await (await fetch("data/missing.json?v=items22")).json();
   models.push(...missing);
   let uw2;
   async function loadUW2() {
@@ -27,6 +27,7 @@
     availability.replaceChildren(new Option("All entries", "all"), new Option("Models only", "ready"),
       new Option(isItem() ? "Model candidates" : "Missing models", "missing"));
     if (isItem()) {
+      availability.add(new Option("New item batch", "items22"));
       availability.add(new Option("All without previews", "unpublished"));
       const categories = new Set(missing.filter(m => m.kind === kind).map(m => m.category).filter(Boolean));
       for (const category of [...categories].sort()) availability.add(new Option(category, category));
@@ -39,6 +40,7 @@
   function matches(m) {
     switch (availability.value) {
       case "all": return true;
+      case "items22": return m.batch === "items22";
       case "ready": return !m.missing;
       case "missing": return isItem() ? candidate(m) : m.missing;
       case "unpublished": return m.missing;

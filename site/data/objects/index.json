@@ -896,5 +896,159 @@
     "name": "Lit lantern",
     "flat": false,
     "prop": true
+  },
+  {
+    "game": "uw1",
+    "id": "OBJ02f",
+    "name": "Pair of dragon skin boots",
+    "flat": false,
+    "batch": "items22"
+  },
+  {
+    "game": "uw1",
+    "id": "OBJ0b7",
+    "name": "Popcorn",
+    "flat": true,
+    "batch": "items22"
+  },
+  {
+    "game": "uw1",
+    "id": "OBJ122",
+    "name": "Silver seed",
+    "flat": false,
+    "batch": "items22"
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ00e",
+    "name": "Jeweled mace",
+    "flat": true,
+    "batch": "items22"
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ010",
+    "name": "Sling stone",
+    "flat": false,
+    "batch": "items22"
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ01a",
+    "name": "Crossbow",
+    "flat": true,
+    "batch": "items22"
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ030",
+    "name": "Crown",
+    "flat": true,
+    "batch": "items22"
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ034",
+    "name": "Fraznium circlet",
+    "flat": true,
+    "batch": "items22"
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ035",
+    "name": "Guardian signet ring",
+    "flat": true,
+    "batch": "items22"
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ093",
+    "name": "Light-sphere",
+    "flat": false,
+    "batch": "items22"
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ0a8",
+    "name": "Black pearl",
+    "flat": false,
+    "batch": "items22"
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ0b7",
+    "name": "Popcorn",
+    "flat": true,
+    "batch": "items22"
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ0bf",
+    "name": "Nutritious wafer",
+    "flat": true,
+    "batch": "items22"
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ0cd",
+    "name": "Piece of wood",
+    "flat": true,
+    "batch": "items22"
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ0d8",
+    "name": "Pole",
+    "flat": true,
+    "batch": "items22"
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ101",
+    "name": "Lockpick",
+    "flat": true,
+    "batch": "items22"
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ125",
+    "name": "Leeches",
+    "flat": true,
+    "batch": "items22"
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ126",
+    "name": "Moonstone",
+    "flat": false,
+    "batch": "items22"
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ139",
+    "name": "Bit of a map",
+    "flat": true,
+    "batch": "items22"
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ13a",
+    "name": "Map",
+    "flat": true,
+    "batch": "items22"
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ13c",
+    "name": "Dead plant",
+    "flat": false,
+    "batch": "items22"
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ13e",
+    "name": "Stick",
+    "flat": true,
+    "batch": "items22"
   }
 ]

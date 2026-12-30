@@ -204,8 +204,17 @@ def test_published_object_packs():
     from uwmodels import uwvc
 
     pages = build.object_pages(ROOT)
-    assert Counter(m["pack"] for m in pages) == {"uw1": 16, "uw2": 133}
-    assert len({m["key"] for m in pages}) == 149
+    assert Counter(m["pack"] for m in pages) == {"uw1": 19, "uw2": 152}
+    assert len({m["key"] for m in pages}) == 171
+    batch = [m for m in pages if m.get("batch") == "items22"]
+    assert Counter(m["pack"] for m in batch) == {"uw1": 3, "uw2": 19}
+    originals = [build.faithful(ROOT, row) for row in json.loads(
+        (ROOT / "models/uw1/manifest.json").read_text()) if row["kind"] == "item"]
+    missing = build.missing_items(ROOT, originals + pages)
+    assert Counter(m["kind"] for m in missing if m.get("category") in
+                   ("Placed item", "Indirect evidence")) == {"item": 6, "uw2item": 44}
+    assert not {(m["kind"], m["id"]) for m in batch}.intersection(
+        (m["kind"], m["id"]) for m in missing)
     for m in pages:
         assert m["key"] == f'pack-{m["pack"]}-{m["id"]}'
         assert m["sprite"]["image"] == f'sprites/{m["pack"]}/items/{m["id"]}.png'
