@@ -109,7 +109,8 @@ def void_models(repo, out, pages_commit=None):
         return []
     entries = []
     for seq, folder, name in [(1, "hound", "Red hound"), (2, "mouth", "Fanged mouth"),
-                              (4, "fish", "Flying fish"), (6, "bare", "Bare skull"),
+                              (3, "spiral", "Spiral"), (4, "fish", "Flying fish"),
+                              (5, "lightning", "Lightning"), (6, "bare", "Bare skull"),
                               (7, "eye", "Floating eye")]:
         src = repo / root / folder
         code = f"CR37-{folder}"
@@ -278,15 +279,6 @@ def missing_items(repo, entries):
             if not (repo / "site" / thumb).is_file():
                 raise FileNotFoundError(thumb)
             missing.append(dict(kind=kind, id=mid, name=name, thumb=thumb, missing=True))
-    # Two procedural CR37 effects have no standalone meshes.
-    sheet = repo / "site/sprites/uw2/CR37-0.json"
-    if sheet.exists():
-        frames = json.loads(sheet.read_text())["frames"]
-        for sequence, name, frame in [(3, "Spiral", 10), (5, "Lightning", 18)]:
-            f = frames[frame]
-            missing.append(dict(kind="uw2", id=f"CR37 seq {sequence}", name=name,
-                                missing=True, thumb=f"sprites/uw2/CR37-{int(sequence == 5)}.png",
-                                frame=[f[k] for k in ("sx", "sy", "w", "h")]))
     return sorted(missing, key=lambda m: m["name"].lower())
 
 

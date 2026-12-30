@@ -264,7 +264,7 @@ def test_missing_gallery_coverage():
     assert keys.isdisjoint((m["kind"], m["id"]) for m in entries)
     assert ("item", "OBJ08b") in keys
     assert ("uw2item", "OBJ095") not in keys
-    assert {m["name"] for m in missing if m["kind"] == "uw2"} == {"Spiral", "Lightning"}
+    assert not any(m["kind"] == "uw2" for m in missing)
     assert all((ROOT / "site" / m["thumb"]).is_file() for m in missing)
     for part in ("body", "lid"):
         for ext in ("glb", "uwvc"):
@@ -273,12 +273,12 @@ def test_missing_gallery_coverage():
 
 def test_void_models(tmp_path):
     rows = build.void_models(ROOT, tmp_path)
-    assert [row["voidSequence"] for row in rows] == [1, 2, 4, 6, 7]
+    assert [row["voidSequence"] for row in rows] == list(range(1, 8))
     for row in rows:
         for field in ("smooth", "voxels", "thumb"):
             assert (tmp_path / row[field]).is_file()
         model, colors = build.read_uwvc(tmp_path / row["voxels"])
-        assert len(model.clips["idle"]) == (1 if row["voidSequence"] >= 6 else 32)
+        assert len(model.clips["idle"]) == {3: 144, 5: 7, 6: 1, 7: 1}.get(row["voidSequence"], 32)
         assert set(colors[0]) == set(build.uwvc.used_slots(model))
     remote = build.void_models(ROOT, tmp_path / "pages", "test-sha")
     for row in remote:

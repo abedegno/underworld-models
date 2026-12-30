@@ -38,7 +38,7 @@ const identities = {
   "CR36-lethe": [28, 0]
 };
 export function spriteIdentity(model) {
-  return identities[model.id] ?? [null, {"CR05-liche": 1, "CR37-1": 1, "CR37-fish": 1}[model.id] ?? model.slot];
+  return identities[model.id] ?? [null, {"CR05-liche": 1, "CR37-1": 1, "CR37-fish": 1, "CR37-lightning": 1}[model.id] ?? model.slot];
 }
 
 const word = (a, p) => a[p] | (a[p + 1] << 8);

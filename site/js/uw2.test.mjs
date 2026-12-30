@@ -96,3 +96,8 @@ test("CR37 fish uses the green DOS palette independently of its single voxel pal
   for (const name of ["bare","hound","mouth","eye"])
     assert.deepEqual(spriteIdentity({id:"CR37-"+name,slot:0}), [null,0]);
 });
+
+test("Void effects use their encounter palettes", () => {
+  assert.deepEqual(spriteIdentity({id:"CR37-lightning",slot:0}), [null,1]);
+  assert.deepEqual(spriteIdentity({id:"CR37-spiral",slot:0}), [null,0]);
+});

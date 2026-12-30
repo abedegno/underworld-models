@@ -82,6 +82,12 @@ if (v2 || m.kind === "uw2") {
 }
 
 const view = $("view");
+const effect = m.voidSequence === 3 || m.voidSequence === 5;
+if (effect) {
+  view.style.background = "#090c1c";
+  $("sprite").style.background = "#090c1c";
+  $("meta").textContent += " · Procedural effect";
+}
 const ghost = m.id.startsWith("CR16-");
 const spectral = ghost || m.id === "CR26-praecor-loth";
 if (spectral) view.style.background = "radial-gradient(circle, #252534, #10111b)";
@@ -149,7 +155,7 @@ function fail(text) {
 
 function fit(object) {
   object.updateMatrixWorld(true);
-  const bounds = m.bounds?.[$("clip").value];
+  const bounds = effect ? [[-1.12,-1.12,-.45],[1.12,1.12,.45]] : m.bounds?.[$("clip").value];
   const box = bounds ? new THREE.Box3(...bounds.map(p => new THREE.Vector3(...p)))
                      : new THREE.Box3().setFromObject(object, true);
   const size = box.getSize(new THREE.Vector3()), centre = box.getCenter(new THREE.Vector3());
@@ -222,6 +228,7 @@ class Voxels {
     this.group = new THREE.Group();
     this.box = new THREE.BoxGeometry(data.size, data.size, data.size);
     this.material = new THREE.MeshLambertMaterial();
+    if (effect) this.material = new THREE.MeshBasicMaterial();
     if (spectral) spectralMaterial(this.material);
     this.meshes = new Map();   // "clip/frame" -> InstancedMesh, built when first shown
     this.colouring = 0;
@@ -306,6 +313,11 @@ async function loadSmooth() {
       }
     });
     smooth.traverse(o => {
+      if (effect && o.isMesh) {
+        o.material.blending = THREE.AdditiveBlending;
+        o.material.depthWrite = false;
+        o.material.forceSinglePass = true;
+      }
       if (o.isSkinnedMesh) o.frustumCulled = false;   // its bounds are those of the bind pose, not the clip's
       if (spectral && o.isMesh) spectralMaterial(o.material);
       if (m.kind !== "uw2" && o.isMesh && o.material.emissive) o.material.emissive.setRGB(0, 0, 0);   // a glow would wash the colours out to white
@@ -567,13 +579,27 @@ if (m.kind === "uw2") {
 
 // CR37 uses encounter sequences instead of camera directions. Match void_fx.gd:
 // six DOS frames a second, 24 baked poses a second and two single-pose effects.
+const effectDuration = m.voidSequence === 3 ? 4/.63 : 7/11;
 let voidTime = 0;
 function sampleVoid(delta) {
-  voidTime = (voidTime + delta + 4) % 4;
+  voidTime += delta;
+  if (voidTime < 0) voidTime += effect ? effectDuration : 4;
   const body = showing === "smooth" ? smooth : voxels?.group;
   if (!body) return;
   const phase = 3 * Math.PI * voidTime;
-  if (m.voidSequence === 6) {
+  if (effect) {
+    const fraction = (voidTime % effectDuration) / effectDuration;
+    if (showing === "smooth" && action) {
+      action.time = fraction * action.getClip().duration;
+      mixer.update(0);
+    } else if (showing === "voxels") {
+      const frame = Math.floor(fraction * voxels.data.clips.get("idle").length);
+      if (voxels.frame !== frame) {
+        voxels.frame = frame;
+        voxels.show();
+      }
+    }
+  } else if (m.voidSequence === 6) {
     const gain = .778 + .222*Math.cos(phase) - .033*Math.sin(phase)**2;
     body.traverse(o => { if (o.isMesh) o.material.color.setScalar(gain); });
     body.position.set(Math.max(0, -Math.cos(phase))**2 * 2/94,
@@ -603,7 +629,7 @@ function drawDOS() {
     phase = (voxels.frame + voxels.time / FRAME_SECONDS) / count;
   }
   if (m.voidSequence) {
-    const length = {1:4, 2:3, 4:4, 6:4, 7:2}[m.voidSequence];
+    const length = {1:4, 2:3, 3:4, 4:4, 5:4, 6:4, 7:2}[m.voidSequence];
     phase = (voidTime * 6 % length) / length;
   }
   const label = dos.draw($("sprite"), angle, $("clip").value || "idle", phase);

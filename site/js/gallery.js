@@ -63,20 +63,7 @@
       label.textContent = m.name;
       const status = document.createElement("small");
       status.textContent = m.id + (m.legacy ? " · No V1 model" : " · No 3D model");
-      if (m.frame) {
-        const canvas = document.createElement("canvas");
-        canvas.width = canvas.height = 160;
-        const image = new Image();
-        image.onload = () => {
-          const ctx = canvas.getContext("2d");
-          ctx.imageSmoothingEnabled = false;
-          ctx.drawImage(image, ...m.frame, Math.floor((160-m.frame[2])/2),
-            Math.floor((160-m.frame[3])/2), m.frame[2], m.frame[3]);
-        };
-        image.src = m.thumb;
-        status.textContent = m.id + " · Godot effect";
-        li.append(canvas);
-      } else if (m.legacy) {
+      if (m.legacy) {
         const link = document.createElement("a");
         link.href = "model.html?id=" + encodeURIComponent(m.key);
         link.textContent = "View V2 →";
