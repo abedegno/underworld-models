@@ -92,3 +92,8 @@ input[type=search] { min-width: 0; flex: 1 1 200px; max-width: 320px; }
   .preview h2 { margin: 0; }
   .preview input { max-width: 100%; }
 }
+
+.versions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin: 14px 0; }
+.versions .switch { display: flex; gap: 4px; }
+.panel .versions .switch { width: 100%; }
+.versions button:disabled { opacity: .55; }

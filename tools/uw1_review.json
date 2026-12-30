@@ -1,0 +1,332 @@
+{
+  "CR00": {
+    "name": "Goblin / Club",
+    "sequences": null
+  },
+  "CR01": {
+    "name": "Skeleton",
+    "sequences": null
+  },
+  "CR02": {
+    "name": "Green Lizardman",
+    "sequences": null
+  },
+  "CR03": {
+    "name": "Cave Bat",
+    "sequences": null
+  },
+  "CR04": {
+    "name": "Hooded Mage",
+    "sequences": null
+  },
+  "CR05": {
+    "name": "Giant Spider",
+    "sequences": null
+  },
+  "CR06": {
+    "name": "Gazer",
+    "sequences": null
+  },
+  "CR07": {
+    "name": "Troll",
+    "sequences": null
+  },
+  "CR10": {
+    "name": "Blue Mage",
+    "sequences": null
+  },
+  "CR11": {
+    "name": "Flesh Slug",
+    "sequences": null
+  },
+  "CR12": {
+    "name": "Fire Elemental",
+    "sequences": {
+      "idle": [
+        36,
+        37,
+        38,
+        39
+      ],
+      "walking": [
+        36,
+        37,
+        38,
+        39
+      ],
+      "idle_combat": [
+        0,
+        1,
+        2,
+        1
+      ],
+      "attack_bash": [
+        1,
+        3,
+        4,
+        5,
+        6
+      ],
+      "attack_slash": [
+        1,
+        3,
+        4,
+        5,
+        6
+      ],
+      "attack_stab": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "cast": [
+        7,
+        8,
+        9,
+        10,
+        19
+      ],
+      "death": [
+        15,
+        16,
+        17,
+        18
+      ]
+    }
+  },
+  "CR13": {
+    "name": "Ghoul",
+    "sequences": null
+  },
+  "CR14": {
+    "name": "Horned Demon",
+    "sequences": null
+  },
+  "CR15": {
+    "name": "Ghost",
+    "sequences": null
+  },
+  "CR16": {
+    "name": "Goblin / Sword",
+    "sequences": null
+  },
+  "CR17": {
+    "name": "Reaper",
+    "sequences": null
+  },
+  "CR20": {
+    "name": "Giant Rat",
+    "sequences": null
+  },
+  "CR21": {
+    "name": "Fighter",
+    "sequences": null
+  },
+  "CR22": {
+    "name": "Imp",
+    "sequences": null
+  },
+  "CR23": {
+    "name": "Earth Golem",
+    "sequences": null
+  },
+  "CR24": {
+    "name": "Headless",
+    "sequences": null
+  },
+  "CR25": {
+    "name": "Staff Mage",
+    "sequences": null
+  },
+  "CR26": {
+    "name": "Rotworm",
+    "sequences": null
+  },
+  "CR27": {
+    "name": "Wisp",
+    "sequences": {
+      "idle": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "walking": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "idle_combat": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "attack_bash": [
+        0,
+        1,
+        2,
+        3,
+        2
+      ],
+      "attack_slash": [
+        0,
+        1,
+        2,
+        3,
+        2
+      ],
+      "attack_stab": [
+        0,
+        1,
+        2,
+        3,
+        2
+      ],
+      "cast": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "death": [
+        0,
+        1,
+        2,
+        3
+      ]
+    }
+  },
+  "CR30": {
+    "name": "Void / Four apparitions",
+    "sequences": {
+      "idle": [
+        0,
+        1,
+        2,
+        1
+      ],
+      "jaws": [
+        3,
+        4,
+        5,
+        4
+      ],
+      "spiral": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "walking": [
+        10,
+        11,
+        12,
+        13
+      ]
+    }
+  },
+  "CR31": {
+    "name": "Lurker",
+    "sequences": null
+  },
+  "CR32": {
+    "name": "Outcast",
+    "sequences": null
+  },
+  "CR33": {
+    "name": "Mountainman",
+    "sequences": null
+  },
+  "CR34": {
+    "name": "Shadow Beast",
+    "sequences": {
+      "idle": [
+        13,
+        13,
+        13,
+        13
+      ],
+      "walking": [
+        22,
+        23,
+        24,
+        25
+      ],
+      "idle_combat": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "attack_bash": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "attack_slash": [
+        0,
+        5,
+        6,
+        7,
+        8
+      ],
+      "attack_stab": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "death": [
+        9,
+        10,
+        11,
+        12
+      ]
+    }
+  },
+  "CR35": {
+    "name": "Red Mage",
+    "sequences": null
+  },
+  "CR36": {
+    "name": "Void / Eye and skull",
+    "sequences": {
+      "idle": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "skull": [
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  },
+  "CR37": {
+    "name": "Void / Lightning and fish",
+    "sequences": {
+      "idle": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "fish": [
+        4,
+        5,
+        6,
+        7
+      ]
+    }
+  }
+}

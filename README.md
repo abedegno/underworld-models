@@ -2,6 +2,10 @@
 
 Fan-made 3D models of the creatures and objects of Ultima Underworld (1992), made to stay true to the game's own sprites.
 
+The [UW1 gallery](https://abedegno.github.io/underworld-models/) opens on **V2** with all 32 Pass 31 creature families. Choose [V1](https://abedegno.github.io/underworld-models/?version=1) for the earlier 26, or switch on a creature page. Direct links such as [Goblin V2](https://abedegno.github.io/underworld-models/model.html?id=CR00) and [Goblin V1](https://abedegno.github.io/underworld-models/model.html?id=CR00&version=1) select a version. The [chaptered comparison video](https://github.com/abedegno/underworld-models/releases/tag/uw1-creatures-v2) shows the original DOS sprites beside smooth and voxel renders.
+
+The V2 browser previews in `models/uw1/v2/` use the game colours and animation poses. The browser approximates game shader effects. The Shadow Beast opens on walking because it disappears at idle. The two extra worm attacks have no corresponding DOS sequence. To regenerate the previews, run `python tools/uw1_review.py UW1_DIR PATH_TO_EXTRACTED_PASS31/uw1` at the repository root.
+
 Browse the [UW2 gallery](https://abedegno.github.io/underworld-models/?kind=uw2) to turn the models and play their animations. The [Ultima Underworld II collection](models/uw2/) includes smooth and voxel creatures, individual NPCs and a standalone Godot viewer for Lethe.
 
 Compare the [129 UW2 items](https://abedegno.github.io/underworld-models/?kind=uw2item) and [16 UW1 items](https://abedegno.github.io/underworld-models/?kind=item&pack=1) with their DOS sprites. Switch between smooth and voxel views, or try the light toggle on the torch and candle. The [Godot packs and comparison video](https://github.com/abedegno/underworld-models/releases/tag/uw-items-v1) are available separately.

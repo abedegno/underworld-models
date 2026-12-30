@@ -12,7 +12,9 @@ const FRAME_SECONDS = 1 / 8;   // voxel clips step at eight frames a second: one
 const params = new URLSearchParams(location.search);   // id; optionally view=smooth, colouring=N, clip=name, yaw=degrees
 const key = params.get("id");
 const models = await (await fetch(key?.startsWith("uw2-") ? "data/uw2.json" : "data/models.json")).json();
-const m = models.find(x => x.key === key);
+const entry = models.find(x => x.key === key);
+const m = params.get("version") === "1" && entry?.v1 ? entry.v1 : entry;
+const v2 = m?.version === 2;
 if (!m) fail(`No model called ${key}.`);
 
 document.title = `${m.name} · Underworld Models`;
@@ -26,6 +28,31 @@ $("download").href = m.download;
 $("howto").href = m.howto;
 $("github").href = m.github;
 
+if (entry.version === 2) {
+  $("versions").hidden = !entry.v1;
+  $("meta").textContent = `UW1 · ${m.id} · ${v2 ? "V2" : "V1"}${entry.v1 ? "" : " only"}`;
+  $("back").href = v2 ? "./" : "./?version=1";
+  $("back").textContent = "← UW1 creatures";
+  for (const b of $("versions").querySelectorAll("button")) {
+    const active = b.dataset.version === (v2 ? "2" : "1");
+    b.setAttribute("aria-pressed", String(active));
+    b.onclick = () => {
+      if (active) return;
+      const next = v2 ? entry.v1 : entry;
+      const url = new URL(location.href);
+      if (v2) url.searchParams.set("version","1");
+      else url.searchParams.delete("version");
+      url.searchParams.set("view",showing);
+      const clip = $("clip").value;
+      if (next.clips.includes(clip)) url.searchParams.set("clip",clip);
+      else url.searchParams.delete("clip");
+      const aux = m.colourings[Number($("colour").value || 0)]?.aux;
+      const slot = next.colourings.findIndex(c => c.aux === aux);
+      url.searchParams.set("colouring",String(Math.max(slot,0)));
+      location.href = url;
+    };
+  }
+}
 if (m.pack) {
   $("meta").textContent = m.pack.toUpperCase() + " · " + m.id;
   $("back").textContent = "← " + m.pack.toUpperCase() + " items";
@@ -38,9 +65,9 @@ if (m.pack) {
   $("download").after(link);
 }
 
-if (m.kind === "uw2") {
-  $("back").textContent = "← UW2 creatures";
-  $("howto").textContent = "Collection notes";
+if (v2 || m.kind === "uw2") {
+  if (!v2) $("back").textContent = "← UW2 creatures";
+  $("howto").textContent = v2 ? "V2 comparison video" : "Collection notes";
   $("download").textContent = m.smooth.endsWith(".gz") ? "Download GLB (.gz)" : "Download GLB";
   if (m.voxels) {
     const link = $("download").cloneNode(false);
@@ -73,6 +100,8 @@ controls.enableDamping = true;
 
 let smooth = null, mixer = null, action = null, voxels = null, playing = true, showing = m.voxels ? "voxels" : "smooth", sprite = null;
 const clock = new THREE.Clock();
+let poseTime = 0, fitted = false;
+if (v2 && m.id === "CR31") renderer.clippingPlanes = [new THREE.Plane(new THREE.Vector3(0, 1, 0), 0)];
 
 // Write the nearest surface into the transparent canvas. Blending each
 // individual cube would make the interior of the voxel ghost opaque.
@@ -120,13 +149,16 @@ function fail(text) {
 
 function fit(object) {
   object.updateMatrixWorld(true);
-  const box = new THREE.Box3().setFromObject(object, true);   // precise: a skinned mesh's posed vertices
+  const bounds = m.bounds?.[$("clip").value];
+  const box = bounds ? new THREE.Box3(...bounds.map(p => new THREE.Vector3(...p)))
+                     : new THREE.Box3().setFromObject(object, true);
   const size = box.getSize(new THREE.Vector3()), centre = box.getCenter(new THREE.Vector3());
   const r = Math.max(size.x, size.y, size.z) || 1;
+
   controls.target.copy(centre);
-  const yaw = params.has("yaw") ? (Number(params.get("yaw")) * Math.PI) / 180 : Math.atan2(m.flat ? -0.7 : 0.55, 1);
-  const direction = new THREE.Vector3(Math.sin(yaw), m.pack === "uw2" && m.id === "OBJ12a" ? .65 : m.flat ? 1.8 : 0.3, Math.cos(yaw)).normalize();
-  const distance = m.pack ? box.getBoundingSphere(new THREE.Sphere()).radius * 5 / Math.min(1, camera.aspect) : r * 2.9;
+  const yaw = params.has("yaw") ? (Number(params.get("yaw")) * Math.PI) / 180 : v2 ? 0 : Math.atan2(m.flat ? -0.7 : 0.55, 1);
+  const direction = new THREE.Vector3(Math.sin(yaw), m.pack === "uw2" && m.id === "OBJ12a" ? .65 : m.flat ? 1.8 : v2 ? .06 : 0.3, Math.cos(yaw)).normalize();
+  const distance = v2 ? Math.max(size.y, size.x / camera.aspect, size.z * .65) * (m.id === "CR31" ? 3.4 : 2.6) + size.z * .38 : m.pack ? box.getBoundingSphere(new THREE.Sphere()).radius * 5 / Math.min(1, camera.aspect) : r * 2.9;
   camera.position.copy(centre).addScaledVector(direction, distance);
   camera.near = r / 100;
   camera.far = r * 100;
@@ -247,6 +279,7 @@ async function loadVoxels() {
   if (!voxels) {
     const buffer = await modelBytes(m.voxels);
     voxels = new Voxels(readUwvc(buffer));
+    if (v2 && m.grounded) voxels.data.origin[1] = -.12 / voxels.data.size;
     voxels.colouring = m.slot ?? Number($("colour").value || 0);
     voxels.clip = voxels.data.clips.has($("clip").value) ? $("clip").value : voxels.clip;
     voxels.show();
@@ -262,6 +295,12 @@ async function loadSmooth() {
       ? await loader.parseAsync(await modelBytes(m.smooth), "")
       : await loader.loadAsync(m.smooth);
     smooth = gltf.scene;
+    if (v2) smooth.traverse(o => {
+      if (o.isMesh) {
+        o.material.side = THREE.DoubleSide;
+        o.material.userData.baseMap = o.material.map;
+      }
+    });
     smooth.traverse(o => {
       if (o.isSkinnedMesh) o.frustumCulled = false;   // its bounds are those of the bind pose, not the clip's
       if (spectral && o.isMesh) spectralMaterial(o.material);
@@ -280,20 +319,43 @@ async function loadSmooth() {
   return smooth;
 }
 
+// Keep a single playhead for the three V2 representations. Non-looping
+// glTF actions also need an eighth of a second to display their final pose.
+function seekPose(t) {
+  const clip = $("clip").value;
+  const duration = m.frames[clip] * FRAME_SECONDS;
+  poseTime = ((t % duration) + duration) % duration;
+  if (sprite) sprite.time = poseTime;
+  if (action && showing === "smooth") {
+    action.time = poseTime;
+    mixer.update(0);
+  }
+  if (voxels && showing === "voxels") {
+    const frame = Math.floor(poseTime / FRAME_SECONDS);
+    if (voxels.frame !== frame) {
+      voxels.frame = frame;
+      voxels.show();
+    }
+  }
+}
+
 function playClip(name) {
+  if (v2) poseTime = 0;
   if (mixer) {
     const clip = smooth.userData.clips.find(c => c.name === name);
     if (action) action.stop();
     if (clip) {
       action = mixer.clipAction(clip);
+      if (v2) clip.duration = m.frames[name] * FRAME_SECONDS;
       action.reset().play();
+      if (v2) mixer.update(0);
       action.paused = !playing;
     }
   }
   if (sprite) sprite.setClip(name);
   if (voxels && voxels.data.clips.has(name)) {
     // Retain only the current loop of the larger UW2 models.
-    if (m.kind === "uw2" && voxels.clip !== name) {
+    if ((v2 || m.kind === "uw2") && voxels.clip !== name) {
       for (const mesh of voxels.meshes.values()) mesh.dispose();
       voxels.meshes.clear();
     }
@@ -312,14 +374,28 @@ async function setColouring(i) {
   }
   const c = m.colourings[i];
   if (smooth && c) {
+    if (v2 && !c.texture) {
+      smooth.traverse(o => {
+        if (!o.isMesh) return;
+        if (o.material.map !== o.material.userData.baseMap) o.material.map.dispose();
+        o.material.map = o.material.userData.baseMap;
+      });
+      return;
+    }
     const res = await fetch(c.texture);
     if (!res.ok) throw new Error(`${c.texture}: ${res.status}`);
     const tex = new THREE.Texture(await createImageBitmap(await res.blob(), { imageOrientation: "none" }));
+    if (v2 && Number($("colour").value || 0) !== i) { tex.dispose(); return; }
     tex.needsUpdate = true;
     tex.flipY = false;
     tex.colorSpace = THREE.SRGBColorSpace;
     tex.magFilter = THREE.NearestFilter;
-    smooth.traverse(o => { if (o.isMesh && o.material.map) { o.material.map = tex; o.material.needsUpdate = true; } });
+    smooth.traverse(o => {
+      if (!o.isMesh || !o.material.map) return;
+      if (v2 && o.material.map !== o.material.userData.baseMap) o.material.map.dispose();
+      o.material.map = tex;
+      o.material.needsUpdate = true;
+    });
   }
 }
 
@@ -378,7 +454,13 @@ async function showMode(mode) {
   scene.add(object);
   // Generic ghosts carry alpha in the GLB only. Fade the whole voxel surface once.
   if (m.id === "CR16") renderer.domElement.style.opacity = mode === "voxels" ? "0.83" : "1";
-  fit(object);   // before the colouring's texture arrives, so a slow one never leaves the view empty
+  if (v2 && mode === "smooth" && !action) {
+    const t = poseTime;
+    playClip($("clip").value);
+    seekPose(t);
+  }
+  if (!v2 || !fitted) fit(object);
+  fitted = true;
   if (mode === "smooth" && mixer && !action && $("clip").value) playClip($("clip").value);   // first shown after the voxels
   if (mode === "smooth" && m.colourings.length) setColouring(Number($("colour").value || 0));
 }
@@ -387,8 +469,16 @@ async function showMode(mode) {
 const clipNames = m.clips || [];
 if (clipNames.length > 1 || m.kind === "creature" || (m.kind === "uw2" && clipNames.length)) {
   $("clipRow").hidden = $("play").hidden = false;
-  $("clip").replaceChildren(...clipNames.map(n => new Option(n.replaceAll("_", " "), n)));
-  $("clip").addEventListener("change", () => playClip($("clip").value));
+  $("clip").replaceChildren(...clipNames.map(n => new Option((v2 && ({
+    CR30: {idle: "Winged skull", walking: "Hound", jaws: "Jaws", spiral: "Spiral"},
+    CR36: {idle: "Eye", skull: "Skull"}, CR37: {idle: "Lightning", fish: "Fish"},
+    CR34: {idle: "Idle (invisible)"}
+  })[m.id]?.[n]) || n.replaceAll("_", " "), n)));
+  $("clip").addEventListener("change", () => {
+    playClip($("clip").value);
+    const object = showing === "smooth" ? smooth : voxels?.group;
+    if (v2 && object) fit(object);
+  });
   if (clipNames.includes(params.get("clip"))) $("clip").value = params.get("clip");
   $("play").addEventListener("click", () => {
     playing = !playing;
@@ -397,6 +487,7 @@ if (clipNames.length > 1 || m.kind === "creature" || (m.kind === "uw2" && clipNa
     $("stepRow").hidden = playing;
   });
   const stepFrame = n => {   // one frame of the sprite and one key (an eighth of a second) of the model
+    if (v2) return seekPose((Math.floor(poseTime/FRAME_SECONDS) + n) * FRAME_SECONDS);
     if (sprite) sprite.stepFrame(n);
     if (action) { action.time = Math.max(0, Math.min(action.getClip().duration, action.time + n / 8)); mixer.update(0); }
     if (voxels && showing === "voxels") { const k = voxels.data.clips.get(voxels.clip).length; voxels.frame = (voxels.frame + n + k) % k; voxels.show(); }
@@ -527,10 +618,15 @@ renderer.setAnimationLoop(() => {
     const pulse = (i % fire.count);
     part.scale.y = part.scale.x * (.91 + .20 * Math.sin(clock.elapsedTime * 6.28 / (.343 + pulse * .031)));
   });
-  if (playing) {
+  if (v2) seekPose(poseTime + (playing ? dt : 0));
+  else if (playing) {
     if (mixer && showing === "smooth") mixer.update(dt);
     if (voxels && showing === "voxels") voxels.step(dt);
     if (sprite) sprite.step(dt);
+  }
+  if (v2 && m.id === "CR34") {
+    const active = showing === "smooth" ? smooth : voxels?.group;
+    if (active) active.visible = $("clip").value !== "idle";
   }
   controls.update();
   renderer.render(scene, camera);

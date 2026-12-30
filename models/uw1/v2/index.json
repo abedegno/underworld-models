@@ -1,0 +1,4159 @@
+[
+  {
+    "id": "CR00",
+    "name": "Goblin / Club",
+    "clips": [
+      "idle",
+      "idle_combat",
+      "walking",
+      "attack_bash",
+      "attack_slash",
+      "attack_stab",
+      "attack_secondary",
+      "death"
+    ],
+    "colourings": [
+      {
+        "aux": 0,
+        "name": "goblin (70)",
+        "texture": null
+      },
+      {
+        "aux": 1,
+        "name": "goblin (76)",
+        "texture": "CR00-1.png"
+      },
+      {
+        "aux": 2,
+        "name": "goblin (77)",
+        "texture": "CR00-2.png"
+      },
+      {
+        "aux": 3,
+        "name": "goblin (78)",
+        "texture": "CR00-3.png"
+      }
+    ],
+    "grounded": true,
+    "frames": {
+      "idle": 4,
+      "idle_combat": 4,
+      "walking": 4,
+      "attack_bash": 5,
+      "attack_slash": 5,
+      "attack_stab": 5,
+      "attack_secondary": 5,
+      "death": 4
+    },
+    "sequences": null,
+    "bounds": {
+      "idle": [
+        [
+          -0.24,
+          -0.12,
+          -0.09
+        ],
+        [
+          0.24,
+          0.6,
+          0.24
+        ]
+      ],
+      "idle_combat": [
+        [
+          -0.24,
+          -0.12,
+          -0.09
+        ],
+        [
+          0.2475,
+          0.6,
+          0.2475
+        ]
+      ],
+      "walking": [
+        [
+          -0.2775,
+          -0.12,
+          -0.2475
+        ],
+        [
+          0.2325,
+          0.6,
+          0.315
+        ]
+      ],
+      "attack_bash": [
+        [
+          -0.315,
+          -0.12,
+          -0.0975
+        ],
+        [
+          0.24,
+          0.825,
+          0.405
+        ]
+      ],
+      "attack_slash": [
+        [
+          -0.24,
+          -0.12,
+          -0.09
+        ],
+        [
+          0.2175,
+          0.6,
+          0.42
+        ]
+      ],
+      "attack_stab": [
+        [
+          -0.5775,
+          -0.12,
+          -0.0975
+        ],
+        [
+          0.2925,
+          0.6,
+          0.24
+        ]
+      ],
+      "attack_secondary": [
+        [
+          -0.345,
+          -0.12,
+          -0.09
+        ],
+        [
+          0.51,
+          0.645,
+          0.24
+        ]
+      ],
+      "death": [
+        [
+          -0.3375,
+          -0.12,
+          -0.525
+        ],
+        [
+          0.42,
+          0.6,
+          0.2625
+        ]
+      ]
+    }
+  },
+  {
+    "id": "CR01",
+    "name": "Skeleton",
+    "clips": [
+      "idle",
+      "attack_bash",
+      "attack_slash",
+      "attack_stab",
+      "death",
+      "idle_combat",
+      "walking"
+    ],
+    "colourings": [
+      {
+        "aux": 0,
+        "name": "skeleton (74)",
+        "texture": null
+      }
+    ],
+    "grounded": true,
+    "frames": {
+      "attack_bash": 5,
+      "attack_slash": 5,
+      "attack_stab": 5,
+      "death": 4,
+      "idle": 4,
+      "idle_combat": 4,
+      "walking": 4
+    },
+    "sequences": null,
+    "bounds": {
+      "attack_bash": [
+        [
+          -0.2925,
+          -0.12,
+          -0.0825
+        ],
+        [
+          0.195,
+          0.7425,
+          0.24
+        ]
+      ],
+      "attack_slash": [
+        [
+          -0.3,
+          -0.12,
+          -0.0825
+        ],
+        [
+          0.195,
+          0.66,
+          0.3525
+        ]
+      ],
+      "attack_stab": [
+        [
+          -0.2925,
+          -0.12,
+          -0.0825
+        ],
+        [
+          0.195,
+          0.72,
+          0.3525
+        ]
+      ],
+      "death": [
+        [
+          -0.42,
+          -0.12,
+          -0.0825
+        ],
+        [
+          0.375,
+          0.645,
+          0.2025
+        ]
+      ],
+      "idle": [
+        [
+          -0.21,
+          -0.12,
+          -0.0825
+        ],
+        [
+          0.1875,
+          0.645,
+          0.2025
+        ]
+      ],
+      "idle_combat": [
+        [
+          -0.21,
+          -0.12,
+          -0.0825
+        ],
+        [
+          0.195,
+          0.645,
+          0.2025
+        ]
+      ],
+      "walking": [
+        [
+          -0.2325,
+          -0.12,
+          -0.1875
+        ],
+        [
+          0.2025,
+          0.645,
+          0.21
+        ]
+      ]
+    }
+  },
+  {
+    "id": "CR02",
+    "name": "Green Lizardman",
+    "clips": [
+      "idle",
+      "attack_bash",
+      "attack_slash",
+      "attack_stab",
+      "death",
+      "idle_combat",
+      "walking"
+    ],
+    "colourings": [
+      {
+        "aux": 0,
+        "name": "green lizardman (85)",
+        "texture": null
+      },
+      {
+        "aux": 1,
+        "name": "red lizardman (88)",
+        "texture": "CR02-1.png"
+      },
+      {
+        "aux": 2,
+        "name": "gray lizardman (89)",
+        "texture": "CR02-2.png"
+      }
+    ],
+    "grounded": true,
+    "frames": {
+      "attack_bash": 5,
+      "attack_slash": 5,
+      "attack_stab": 5,
+      "death": 4,
+      "idle": 4,
+      "idle_combat": 4,
+      "walking": 4
+    },
+    "sequences": null,
+    "bounds": {
+      "attack_bash": [
+        [
+          -0.368,
+          -0.12,
+          -0.568
+        ],
+        [
+          0.28,
+          0.576,
+          0.552
+        ]
+      ],
+      "attack_slash": [
+        [
+          -0.304,
+          -0.12,
+          -0.568
+        ],
+        [
+          0.52,
+          0.616,
+          0.568
+        ]
+      ],
+      "attack_stab": [
+        [
+          -0.368,
+          -0.12,
+          -0.568
+        ],
+        [
+          0.28,
+          0.576,
+          0.552
+        ]
+      ],
+      "death": [
+        [
+          -0.328,
+          -0.12,
+          -0.568
+        ],
+        [
+          0.32,
+          0.56,
+          0.52
+        ]
+      ],
+      "idle": [
+        [
+          -0.304,
+          -0.12,
+          -0.568
+        ],
+        [
+          0.296,
+          0.568,
+          0.536
+        ]
+      ],
+      "idle_combat": [
+        [
+          -0.304,
+          -0.12,
+          -0.568
+        ],
+        [
+          0.28,
+          0.568,
+          0.536
+        ]
+      ],
+      "walking": [
+        [
+          -0.352,
+          -0.12,
+          -0.568
+        ],
+        [
+          0.336,
+          0.584,
+          0.584
+        ]
+      ]
+    }
+  },
+  {
+    "id": "CR03",
+    "name": "Cave Bat",
+    "clips": [
+      "idle",
+      "attack_bash",
+      "attack_slash",
+      "attack_stab",
+      "death",
+      "idle_combat",
+      "walking"
+    ],
+    "colourings": [
+      {
+        "aux": 0,
+        "name": "cave bat (66)",
+        "texture": null
+      },
+      {
+        "aux": 1,
+        "name": "vampire bat (73)",
+        "texture": "CR03-1.png"
+      }
+    ],
+    "grounded": false,
+    "frames": {
+      "attack_bash": 5,
+      "attack_slash": 5,
+      "attack_stab": 5,
+      "death": 4,
+      "idle": 4,
+      "idle_combat": 4,
+      "walking": 4
+    },
+    "sequences": null,
+    "bounds": {
+      "attack_bash": [
+        [
+          -0.21,
+          0.141,
+          -0.036
+        ],
+        [
+          0.21,
+          0.294,
+          0.087
+        ]
+      ],
+      "attack_slash": [
+        [
+          -0.21,
+          0.141,
+          -0.036
+        ],
+        [
+          0.21,
+          0.294,
+          0.087
+        ]
+      ],
+      "attack_stab": [
+        [
+          -0.204,
+          0.141,
+          -0.036
+        ],
+        [
+          0.204,
+          0.294,
+          0.087
+        ]
+      ],
+      "death": [
+        [
+          -0.186,
+          0.0,
+          -0.039
+        ],
+        [
+          0.186,
+          0.306,
+          0.069
+        ]
+      ],
+      "idle": [
+        [
+          -0.21,
+          0.141,
+          -0.036
+        ],
+        [
+          0.21,
+          0.294,
+          0.036
+        ]
+      ],
+      "idle_combat": [
+        [
+          -0.21,
+          0.141,
+          -0.036
+        ],
+        [
+          0.21,
+          0.294,
+          0.036
+        ]
+      ],
+      "walking": [
+        [
+          -0.21,
+          0.141,
+          -0.036
+        ],
+        [
+          0.21,
+          0.294,
+          0.036
+        ]
+      ]
+    }
+  },
+  {
+    "id": "CR04",
+    "name": "Hooded Mage",
+    "clips": [
+      "idle",
+      "attack_bash",
+      "attack_slash",
+      "attack_stab",
+      "cast",
+      "death",
+      "idle_combat",
+      "walking"
+    ],
+    "colourings": [
+      {
+        "aux": 0,
+        "name": "mage (103)",
+        "texture": null
+      },
+      {
+        "aux": 1,
+        "name": "mage (108)",
+        "texture": "CR04-1.png"
+      },
+      {
+        "aux": 2,
+        "name": "mage (109)",
+        "texture": "CR04-2.png"
+      }
+    ],
+    "grounded": true,
+    "frames": {
+      "attack_bash": 5,
+      "attack_slash": 5,
+      "attack_stab": 5,
+      "cast": 5,
+      "death": 4,
+      "idle": 4,
+      "idle_combat": 4,
+      "walking": 4
+    },
+    "sequences": null,
+    "bounds": {
+      "attack_bash": [
+        [
+          -0.1575,
+          -0.12,
+          -0.0975
+        ],
+        [
+          0.12,
+          0.6225,
+          0.2925
+        ]
+      ],
+      "attack_slash": [
+        [
+          -0.195,
+          -0.12,
+          -0.0975
+        ],
+        [
+          0.2025,
+          0.7125,
+          0.2025
+        ]
+      ],
+      "attack_stab": [
+        [
+          -0.12,
+          -0.12,
+          -0.0975
+        ],
+        [
+          0.1575,
+          0.6225,
+          0.27
+        ]
+      ],
+      "cast": [
+        [
+          -0.1575,
+          -0.12,
+          -0.0975
+        ],
+        [
+          0.12,
+          0.6225,
+          0.2925
+        ]
+      ],
+      "death": [
+        [
+          -0.3825,
+          -0.12,
+          -0.0975
+        ],
+        [
+          0.3825,
+          0.6225,
+          0.1575
+        ]
+      ],
+      "idle": [
+        [
+          -0.12,
+          -0.12,
+          -0.0975
+        ],
+        [
+          0.12,
+          0.6225,
+          0.1575
+        ]
+      ],
+      "idle_combat": [
+        [
+          -0.1275,
+          -0.12,
+          -0.0975
+        ],
+        [
+          0.1275,
+          0.6225,
+          0.1575
+        ]
+      ],
+      "walking": [
+        [
+          -0.135,
+          -0.12,
+          -0.1125
+        ],
+        [
+          0.135,
+          0.63,
+          0.1575
+        ]
+      ]
+    }
+  },
+  {
+    "id": "CR05",
+    "name": "Giant Spider",
+    "clips": [
+      "idle",
+      "attack_bash",
+      "attack_slash",
+      "attack_stab",
+      "cast",
+      "death",
+      "idle_combat",
+      "walking"
+    ],
+    "colourings": [
+      {
+        "aux": 0,
+        "name": "giant spider (68)",
+        "texture": null
+      },
+      {
+        "aux": 1,
+        "name": "wolf spider (83)",
+        "texture": "CR05-1.png"
+      },
+      {
+        "aux": 2,
+        "name": "dread spider (92)",
+        "texture": "CR05-2.png"
+      }
+    ],
+    "grounded": true,
+    "frames": {
+      "attack_bash": 5,
+      "attack_slash": 5,
+      "attack_stab": 5,
+      "cast": 5,
+      "death": 4,
+      "idle": 4,
+      "idle_combat": 4,
+      "walking": 4
+    },
+    "sequences": null,
+    "bounds": {
+      "attack_bash": [
+        [
+          -0.342,
+          -0.12,
+          -0.372
+        ],
+        [
+          0.324,
+          0.27,
+          0.408
+        ]
+      ],
+      "attack_slash": [
+        [
+          -0.33,
+          -0.12,
+          -0.372
+        ],
+        [
+          0.324,
+          0.27,
+          0.414
+        ]
+      ],
+      "attack_stab": [
+        [
+          -0.342,
+          -0.12,
+          -0.372
+        ],
+        [
+          0.324,
+          0.27,
+          0.408
+        ]
+      ],
+      "cast": [
+        [
+          -0.342,
+          -0.12,
+          -0.372
+        ],
+        [
+          0.324,
+          0.27,
+          0.408
+        ]
+      ],
+      "death": [
+        [
+          -0.33,
+          -0.12,
+          -0.372
+        ],
+        [
+          0.324,
+          0.192,
+          0.372
+        ]
+      ],
+      "idle": [
+        [
+          -0.336,
+          -0.12,
+          -0.372
+        ],
+        [
+          0.324,
+          0.156,
+          0.372
+        ]
+      ],
+      "idle_combat": [
+        [
+          -0.336,
+          -0.12,
+          -0.372
+        ],
+        [
+          0.324,
+          0.156,
+          0.372
+        ]
+      ],
+      "walking": [
+        [
+          -0.36,
+          -0.12,
+          -0.372
+        ],
+        [
+          0.354,
+          0.156,
+          0.372
+        ]
+      ]
+    }
+  },
+  {
+    "id": "CR06",
+    "name": "Gazer",
+    "clips": [
+      "idle",
+      "attack_bash",
+      "attack_slash",
+      "attack_stab",
+      "cast",
+      "death",
+      "idle_combat",
+      "walking"
+    ],
+    "colourings": [
+      {
+        "aux": 0,
+        "name": "gazer (102)",
+        "texture": null
+      }
+    ],
+    "grounded": false,
+    "frames": {
+      "attack_bash": 5,
+      "attack_slash": 5,
+      "attack_stab": 5,
+      "cast": 5,
+      "death": 4,
+      "idle": 4,
+      "idle_combat": 4,
+      "walking": 4
+    },
+    "sequences": null,
+    "bounds": {
+      "attack_bash": [
+        [
+          -0.29635,
+          0.0,
+          -0.12885
+        ],
+        [
+          0.32212,
+          0.60558,
+          0.34144
+        ]
+      ],
+      "attack_slash": [
+        [
+          -0.29635,
+          0.0451,
+          -0.12885
+        ],
+        [
+          0.29635,
+          0.60558,
+          0.19971
+        ]
+      ],
+      "attack_stab": [
+        [
+          -0.32212,
+          0.0,
+          -0.12885
+        ],
+        [
+          0.29635,
+          0.60558,
+          0.35433
+        ]
+      ],
+      "cast": [
+        [
+          -0.29635,
+          0.0451,
+          -0.12885
+        ],
+        [
+          0.29635,
+          0.60558,
+          0.19971
+        ]
+      ],
+      "death": [
+        [
+          -0.39942,
+          -0.1675,
+          -0.19971
+        ],
+        [
+          0.39942,
+          0.59269,
+          0.19971
+        ]
+      ],
+      "idle": [
+        [
+          -0.29635,
+          0.03865,
+          -0.12885
+        ],
+        [
+          0.29635,
+          0.59913,
+          0.12885
+        ]
+      ],
+      "idle_combat": [
+        [
+          -0.30279,
+          0.05154,
+          -0.12885
+        ],
+        [
+          0.29635,
+          0.60558,
+          0.14817
+        ]
+      ],
+      "walking": [
+        [
+          -0.29635,
+          0.05798,
+          -0.13529
+        ],
+        [
+          0.30923,
+          0.59269,
+          0.16106
+        ]
+      ]
+    }
+  },
+  {
+    "id": "CR07",
+    "name": "Troll",
+    "clips": [
+      "idle",
+      "attack_bash",
+      "attack_slash",
+      "attack_stab",
+      "cast",
+      "death",
+      "idle_combat",
+      "walking"
+    ],
+    "colourings": [
+      {
+        "aux": 0,
+        "name": "troll (96)",
+        "texture": null
+      },
+      {
+        "aux": 2,
+        "name": "feral troll (111)",
+        "texture": "CR07-2.png"
+      },
+      {
+        "aux": 1,
+        "name": "great troll (112)",
+        "texture": "CR07-1.png"
+      }
+    ],
+    "grounded": true,
+    "frames": {
+      "attack_bash": 5,
+      "attack_slash": 5,
+      "attack_stab": 5,
+      "cast": 4,
+      "death": 4,
+      "idle": 4,
+      "idle_combat": 4,
+      "walking": 4
+    },
+    "sequences": null,
+    "bounds": {
+      "attack_bash": [
+        [
+          -0.4425,
+          -0.12,
+          -0.165
+        ],
+        [
+          0.4425,
+          0.63,
+          0.4125
+        ]
+      ],
+      "attack_slash": [
+        [
+          -0.4275,
+          -0.12,
+          -0.165
+        ],
+        [
+          0.4425,
+          0.63,
+          0.4125
+        ]
+      ],
+      "attack_stab": [
+        [
+          -0.4425,
+          -0.12,
+          -0.165
+        ],
+        [
+          0.4425,
+          0.63,
+          0.4125
+        ]
+      ],
+      "cast": [
+        [
+          -0.315,
+          -0.12,
+          -0.165
+        ],
+        [
+          0.2475,
+          0.6675,
+          0.405
+        ]
+      ],
+      "death": [
+        [
+          -0.2475,
+          -0.12,
+          -0.375
+        ],
+        [
+          0.2475,
+          0.675,
+          0.4125
+        ]
+      ],
+      "idle": [
+        [
+          -0.2475,
+          -0.12,
+          -0.165
+        ],
+        [
+          0.2475,
+          0.6675,
+          0.135
+        ]
+      ],
+      "idle_combat": [
+        [
+          -0.4275,
+          -0.12,
+          -0.165
+        ],
+        [
+          0.4275,
+          0.6375,
+          0.2475
+        ]
+      ],
+      "walking": [
+        [
+          -0.2475,
+          -0.12,
+          -0.255
+        ],
+        [
+          0.2475,
+          0.6675,
+          0.2025
+        ]
+      ]
+    }
+  },
+  {
+    "id": "CR10",
+    "name": "Blue Mage",
+    "clips": [
+      "idle",
+      "attack_bash",
+      "attack_slash",
+      "attack_stab",
+      "cast",
+      "death",
+      "idle_combat",
+      "walking"
+    ],
+    "colourings": [
+      {
+        "aux": 0,
+        "name": "mage (107)",
+        "texture": null
+      }
+    ],
+    "grounded": true,
+    "frames": {
+      "attack_bash": 5,
+      "attack_slash": 5,
+      "attack_stab": 5,
+      "cast": 5,
+      "death": 4,
+      "idle": 4,
+      "idle_combat": 4,
+      "walking": 4
+    },
+    "sequences": null,
+    "bounds": {
+      "attack_bash": [
+        [
+          -0.1575,
+          -0.12,
+          -0.1275
+        ],
+        [
+          0.135,
+          0.6225,
+          0.3
+        ]
+      ],
+      "attack_slash": [
+        [
+          -0.1575,
+          -0.12,
+          -0.1275
+        ],
+        [
+          0.1875,
+          0.6225,
+          0.3075
+        ]
+      ],
+      "attack_stab": [
+        [
+          -0.135,
+          -0.12,
+          -0.1275
+        ],
+        [
+          0.15,
+          0.6225,
+          0.285
+        ]
+      ],
+      "cast": [
+        [
+          -0.165,
+          -0.12,
+          -0.1275
+        ],
+        [
+          0.1575,
+          0.6225,
+          0.3075
+        ]
+      ],
+      "death": [
+        [
+          -0.345,
+          -0.12,
+          -0.1275
+        ],
+        [
+          0.345,
+          0.6225,
+          0.1575
+        ]
+      ],
+      "idle": [
+        [
+          -0.135,
+          -0.12,
+          -0.1275
+        ],
+        [
+          0.135,
+          0.6225,
+          0.15
+        ]
+      ],
+      "idle_combat": [
+        [
+          -0.135,
+          -0.12,
+          -0.1275
+        ],
+        [
+          0.135,
+          0.6225,
+          0.15
+        ]
+      ],
+      "walking": [
+        [
+          -0.1425,
+          -0.12,
+          -0.1575
+        ],
+        [
+          0.1425,
+          0.6225,
+          0.15
+        ]
+      ]
+    }
+  },
+  {
+    "id": "CR11",
+    "name": "Flesh Slug",
+    "clips": [
+      "idle",
+      "attack_bash",
+      "attack_slash",
+      "attack_stab",
+      "cast",
+      "death",
+      "idle_combat",
+      "walking"
+    ],
+    "colourings": [
+      {
+        "aux": 0,
+        "name": "flesh slug (65)",
+        "texture": null
+      },
+      {
+        "aux": 1,
+        "name": "acid slug (69)",
+        "texture": "CR11-1.png"
+      }
+    ],
+    "grounded": false,
+    "frames": {
+      "attack_bash": 4,
+      "attack_slash": 4,
+      "attack_stab": 4,
+      "cast": 4,
+      "death": 4,
+      "idle": 4,
+      "idle_combat": 4,
+      "walking": 6
+    },
+    "sequences": null,
+    "bounds": {
+      "attack_bash": [
+        [
+          -0.112,
+          -0.12,
+          -0.316
+        ],
+        [
+          0.112,
+          0.052,
+          0.324
+        ]
+      ],
+      "attack_slash": [
+        [
+          -0.112,
+          -0.12,
+          -0.316
+        ],
+        [
+          0.112,
+          0.052,
+          0.324
+        ]
+      ],
+      "attack_stab": [
+        [
+          -0.256,
+          -0.12,
+          -0.316
+        ],
+        [
+          0.256,
+          0.024,
+          0.316
+        ]
+      ],
+      "cast": [
+        [
+          -0.1,
+          -0.12,
+          -0.304
+        ],
+        [
+          0.1,
+          0.052,
+          0.324
+        ]
+      ],
+      "death": [
+        [
+          -0.112,
+          -0.12,
+          -0.316
+        ],
+        [
+          0.112,
+          0.052,
+          0.324
+        ]
+      ],
+      "idle": [
+        [
+          -0.112,
+          -0.12,
+          -0.316
+        ],
+        [
+          0.112,
+          0.024,
+          0.316
+        ]
+      ],
+      "idle_combat": [
+        [
+          -0.112,
+          -0.12,
+          -0.316
+        ],
+        [
+          0.112,
+          0.032,
+          0.32
+        ]
+      ],
+      "walking": [
+        [
+          -0.112,
+          -0.12,
+          -0.328
+        ],
+        [
+          0.112,
+          0.048,
+          0.324
+        ]
+      ]
+    }
+  },
+  {
+    "id": "CR12",
+    "name": "Fire Elemental",
+    "clips": [
+      "idle",
+      "attack_bash",
+      "attack_slash",
+      "attack_stab",
+      "cast",
+      "death",
+      "idle_combat",
+      "walking"
+    ],
+    "colourings": [
+      {
+        "aux": 0,
+        "name": "fire elemental (120)",
+        "texture": null
+      }
+    ],
+    "grounded": true,
+    "frames": {
+      "attack_bash": 5,
+      "attack_slash": 5,
+      "attack_stab": 5,
+      "cast": 5,
+      "death": 4,
+      "idle": 4,
+      "idle_combat": 4,
+      "walking": 4
+    },
+    "sequences": {
+      "idle": [
+        36,
+        37,
+        38,
+        39
+      ],
+      "walking": [
+        36,
+        37,
+        38,
+        39
+      ],
+      "idle_combat": [
+        0,
+        1,
+        2,
+        1
+      ],
+      "attack_bash": [
+        1,
+        3,
+        4,
+        5,
+        6
+      ],
+      "attack_slash": [
+        1,
+        3,
+        4,
+        5,
+        6
+      ],
+      "attack_stab": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "cast": [
+        7,
+        8,
+        9,
+        10,
+        19
+      ],
+      "death": [
+        15,
+        16,
+        17,
+        18
+      ]
+    },
+    "bounds": {
+      "attack_bash": [
+        [
+          -0.425,
+          -0.12,
+          -0.289
+        ],
+        [
+          0.3655,
+          0.6365,
+          0.289
+        ]
+      ],
+      "attack_slash": [
+        [
+          -0.391,
+          -0.12,
+          -0.289
+        ],
+        [
+          0.3995,
+          0.628,
+          0.289
+        ]
+      ],
+      "attack_stab": [
+        [
+          -0.425,
+          -0.12,
+          -0.289
+        ],
+        [
+          0.3655,
+          0.6365,
+          0.289
+        ]
+      ],
+      "cast": [
+        [
+          -0.425,
+          -0.12,
+          -0.289
+        ],
+        [
+          0.3655,
+          0.6365,
+          0.289
+        ]
+      ],
+      "death": [
+        [
+          -0.2975,
+          -0.12,
+          -0.289
+        ],
+        [
+          0.3145,
+          0.628,
+          0.289
+        ]
+      ],
+      "idle": [
+        [
+          -0.3145,
+          -0.12,
+          -0.289
+        ],
+        [
+          0.3145,
+          0.628,
+          0.289
+        ]
+      ],
+      "idle_combat": [
+        [
+          -0.3145,
+          -0.12,
+          -0.289
+        ],
+        [
+          0.3145,
+          0.628,
+          0.289
+        ]
+      ],
+      "walking": [
+        [
+          -0.3145,
+          -0.12,
+          -0.289
+        ],
+        [
+          0.3145,
+          0.628,
+          0.289
+        ]
+      ]
+    }
+  },
+  {
+    "id": "CR13",
+    "name": "Ghoul",
+    "clips": [
+      "idle",
+      "attack_bash",
+      "attack_slash",
+      "attack_stab",
+      "death",
+      "idle_combat",
+      "walking"
+    ],
+    "colourings": [
+      {
+        "aux": 0,
+        "name": "ghoul (99)",
+        "texture": null
+      },
+      {
+        "aux": 1,
+        "name": "dark ghoul (105)",
+        "texture": "CR13-1.png"
+      },
+      {
+        "aux": 2,
+        "name": "ghoul (110)",
+        "texture": "CR13-2.png"
+      }
+    ],
+    "grounded": true,
+    "frames": {
+      "attack_bash": 5,
+      "attack_slash": 5,
+      "attack_stab": 5,
+      "death": 4,
+      "idle": 4,
+      "idle_combat": 4,
+      "walking": 4
+    },
+    "sequences": null,
+    "bounds": {
+      "attack_bash": [
+        [
+          -0.2025,
+          -0.12,
+          -0.2025
+        ],
+        [
+          0.315,
+          0.5925,
+          0.3
+        ]
+      ],
+      "attack_slash": [
+        [
+          -0.3,
+          -0.12,
+          -0.2025
+        ],
+        [
+          0.225,
+          0.5925,
+          0.3075
+        ]
+      ],
+      "attack_stab": [
+        [
+          -0.2925,
+          -0.12,
+          -0.2025
+        ],
+        [
+          0.3,
+          0.5925,
+          0.2925
+        ]
+      ],
+      "death": [
+        [
+          -0.2925,
+          -0.12,
+          -0.2025
+        ],
+        [
+          0.3225,
+          0.6,
+          0.1575
+        ]
+      ],
+      "idle": [
+        [
+          -0.18,
+          -0.12,
+          -0.2025
+        ],
+        [
+          0.195,
+          0.5925,
+          0.1575
+        ]
+      ],
+      "idle_combat": [
+        [
+          -0.21,
+          -0.12,
+          -0.2025
+        ],
+        [
+          0.24,
+          0.5925,
+          0.2325
+        ]
+      ],
+      "walking": [
+        [
+          -0.18,
+          -0.12,
+          -0.2925
+        ],
+        [
+          0.21,
+          0.5925,
+          0.1725
+        ]
+      ]
+    }
+  },
+  {
+    "id": "CR14",
+    "name": "Horned Demon",
+    "clips": [
+      "idle",
+      "attack_bash",
+      "attack_slash",
+      "attack_stab",
+      "cast",
+      "death",
+      "idle_combat",
+      "walking"
+    ],
+    "colourings": [
+      {
+        "aux": 0,
+        "name": "Horned Demon (124)",
+        "texture": null
+      }
+    ],
+    "grounded": true,
+    "frames": {
+      "attack_bash": 5,
+      "attack_slash": 5,
+      "attack_stab": 5,
+      "cast": 4,
+      "death": 4,
+      "idle": 4,
+      "idle_combat": 4,
+      "walking": 4
+    },
+    "sequences": null,
+    "bounds": {
+      "attack_bash": [
+        [
+          -0.5025,
+          -0.12,
+          -0.45
+        ],
+        [
+          0.3825,
+          0.9,
+          0.4875
+        ]
+      ],
+      "attack_slash": [
+        [
+          -0.3675,
+          -0.12,
+          -0.45
+        ],
+        [
+          0.3225,
+          0.9,
+          0.5175
+        ]
+      ],
+      "attack_stab": [
+        [
+          -0.375,
+          -0.12,
+          -0.45
+        ],
+        [
+          0.315,
+          0.9,
+          0.51
+        ]
+      ],
+      "cast": [
+        [
+          -0.42,
+          -0.12,
+          -0.405
+        ],
+        [
+          0.3525,
+          0.8775,
+          0.5775
+        ]
+      ],
+      "death": [
+        [
+          -0.42,
+          -0.12,
+          -0.3375
+        ],
+        [
+          0.3075,
+          0.8775,
+          0.3525
+        ]
+      ],
+      "idle": [
+        [
+          -0.42,
+          -0.12,
+          -0.4275
+        ],
+        [
+          0.3075,
+          0.8775,
+          0.3525
+        ]
+      ],
+      "idle_combat": [
+        [
+          -0.2775,
+          -0.12,
+          -0.45
+        ],
+        [
+          0.2775,
+          0.9,
+          0.3225
+        ]
+      ],
+      "walking": [
+        [
+          -0.42,
+          -0.12,
+          -0.4275
+        ],
+        [
+          0.315,
+          0.8925,
+          0.375
+        ]
+      ]
+    }
+  },
+  {
+    "id": "CR15",
+    "name": "Ghost",
+    "clips": [
+      "idle",
+      "idle_combat",
+      "walking",
+      "attack_bash",
+      "attack_slash",
+      "attack_stab",
+      "death",
+      "cast"
+    ],
+    "colourings": [
+      {
+        "aux": 0,
+        "name": "ghost (97)",
+        "texture": null
+      },
+      {
+        "aux": 1,
+        "name": "ghost (100)",
+        "texture": "CR15-1.png"
+      },
+      {
+        "aux": 2,
+        "name": "ghost (101)",
+        "texture": "CR15-2.png"
+      },
+      {
+        "aux": 3,
+        "name": "dire ghost (113)",
+        "texture": "CR15-3.png"
+      }
+    ],
+    "grounded": false,
+    "frames": {
+      "idle": 4,
+      "idle_combat": 4,
+      "walking": 6,
+      "attack_bash": 5,
+      "attack_slash": 5,
+      "attack_stab": 5,
+      "death": 4,
+      "cast": 5
+    },
+    "sequences": null,
+    "bounds": {
+      "idle": [
+        [
+          -0.282,
+          0.0,
+          -0.228
+        ],
+        [
+          0.282,
+          0.738,
+          0.228
+        ]
+      ],
+      "idle_combat": [
+        [
+          -0.282,
+          0.0,
+          -0.228
+        ],
+        [
+          0.282,
+          0.738,
+          0.228
+        ]
+      ],
+      "walking": [
+        [
+          -0.282,
+          0.0,
+          -0.228
+        ],
+        [
+          0.282,
+          0.738,
+          0.228
+        ]
+      ],
+      "attack_bash": [
+        [
+          -0.402,
+          -0.024,
+          -0.342
+        ],
+        [
+          0.408,
+          0.798,
+          0.228
+        ]
+      ],
+      "attack_slash": [
+        [
+          -0.444,
+          -0.03,
+          -0.228
+        ],
+        [
+          0.408,
+          0.798,
+          0.228
+        ]
+      ],
+      "attack_stab": [
+        [
+          -0.276,
+          -0.024,
+          -0.264
+        ],
+        [
+          0.276,
+          0.888,
+          0.372
+        ]
+      ],
+      "death": [
+        [
+          -0.396,
+          0.0,
+          -0.228
+        ],
+        [
+          0.384,
+          0.912,
+          0.522
+        ]
+      ],
+      "cast": [
+        [
+          -0.402,
+          -0.024,
+          -0.342
+        ],
+        [
+          0.408,
+          0.798,
+          0.228
+        ]
+      ]
+    }
+  },
+  {
+    "id": "CR16",
+    "name": "Goblin / Sword",
+    "clips": [
+      "idle",
+      "attack_bash",
+      "attack_slash",
+      "attack_stab",
+      "death",
+      "idle_combat",
+      "walking"
+    ],
+    "colourings": [
+      {
+        "aux": 0,
+        "name": "goblin (71)",
+        "texture": null
+      },
+      {
+        "aux": 1,
+        "name": "goblin (80)",
+        "texture": "CR16-1.png"
+      }
+    ],
+    "grounded": true,
+    "frames": {
+      "attack_bash": 5,
+      "attack_slash": 5,
+      "attack_stab": 5,
+      "death": 4,
+      "idle": 4,
+      "idle_combat": 4,
+      "walking": 4
+    },
+    "sequences": null,
+    "bounds": {
+      "attack_bash": [
+        [
+          -0.2325,
+          -0.12,
+          -0.09
+        ],
+        [
+          0.255,
+          0.6825,
+          0.4575
+        ]
+      ],
+      "attack_slash": [
+        [
+          -0.525,
+          -0.12,
+          -0.09
+        ],
+        [
+          0.2925,
+          0.6225,
+          0.48
+        ]
+      ],
+      "attack_stab": [
+        [
+          -0.255,
+          -0.12,
+          -0.09
+        ],
+        [
+          0.2625,
+          0.6225,
+          0.555
+        ]
+      ],
+      "death": [
+        [
+          -0.5475,
+          -0.12,
+          -0.36
+        ],
+        [
+          0.3525,
+          0.6225,
+          0.3975
+        ]
+      ],
+      "idle": [
+        [
+          -0.2025,
+          -0.12,
+          -0.09
+        ],
+        [
+          0.2025,
+          0.6225,
+          0.2175
+        ]
+      ],
+      "idle_combat": [
+        [
+          -0.21,
+          -0.12,
+          -0.09
+        ],
+        [
+          0.255,
+          0.6225,
+          0.165
+        ]
+      ],
+      "walking": [
+        [
+          -0.2175,
+          -0.12,
+          -0.18
+        ],
+        [
+          0.2175,
+          0.63,
+          0.255
+        ]
+      ]
+    }
+  },
+  {
+    "id": "CR17",
+    "name": "Reaper",
+    "clips": [
+      "idle",
+      "attack_bash",
+      "attack_slash",
+      "attack_stab",
+      "death",
+      "idle_combat",
+      "walking"
+    ],
+    "colourings": [
+      {
+        "aux": 0,
+        "name": "reaper (118)",
+        "texture": null
+      }
+    ],
+    "grounded": true,
+    "frames": {
+      "attack_bash": 5,
+      "attack_slash": 5,
+      "attack_stab": 5,
+      "death": 4,
+      "idle": 4,
+      "idle_combat": 4,
+      "walking": 4
+    },
+    "sequences": null,
+    "bounds": {
+      "attack_bash": [
+        [
+          -0.4875,
+          -0.12,
+          -0.2325
+        ],
+        [
+          0.42,
+          0.72,
+          0.2925
+        ]
+      ],
+      "attack_slash": [
+        [
+          -0.42,
+          -0.12,
+          -0.2325
+        ],
+        [
+          0.48,
+          0.72,
+          0.285
+        ]
+      ],
+      "attack_stab": [
+        [
+          -0.4875,
+          -0.12,
+          -0.2325
+        ],
+        [
+          0.42,
+          0.72,
+          0.2925
+        ]
+      ],
+      "death": [
+        [
+          -0.5025,
+          -0.12,
+          -0.2325
+        ],
+        [
+          0.495,
+          0.72,
+          0.2325
+        ]
+      ],
+      "idle": [
+        [
+          -0.3975,
+          -0.12,
+          -0.2325
+        ],
+        [
+          0.4125,
+          0.72,
+          0.2325
+        ]
+      ],
+      "idle_combat": [
+        [
+          -0.3975,
+          -0.12,
+          -0.2325
+        ],
+        [
+          0.4125,
+          0.72,
+          0.2325
+        ]
+      ],
+      "walking": [
+        [
+          -0.4425,
+          -0.12,
+          -0.2325
+        ],
+        [
+          0.4425,
+          0.75,
+          0.2325
+        ]
+      ]
+    }
+  },
+  {
+    "id": "CR20",
+    "name": "Giant Rat",
+    "clips": [
+      "idle",
+      "attack_bash",
+      "attack_slash",
+      "attack_stab",
+      "death",
+      "idle_combat",
+      "walking"
+    ],
+    "colourings": [
+      {
+        "aux": 0,
+        "name": "giant rat (67)",
+        "texture": null
+      },
+      {
+        "aux": 1,
+        "name": "giant rat (72)",
+        "texture": "CR20-1.png"
+      }
+    ],
+    "grounded": true,
+    "frames": {
+      "attack_bash": 5,
+      "attack_slash": 5,
+      "attack_stab": 5,
+      "death": 4,
+      "idle": 4,
+      "idle_combat": 4,
+      "walking": 4
+    },
+    "sequences": null,
+    "bounds": {
+      "attack_bash": [
+        [
+          -0.2405,
+          -0.12,
+          -0.4875
+        ],
+        [
+          0.3575,
+          0.27,
+          0.403
+        ]
+      ],
+      "attack_slash": [
+        [
+          -0.195,
+          -0.12,
+          -0.4875
+        ],
+        [
+          0.3575,
+          0.114,
+          0.4485
+        ]
+      ],
+      "attack_stab": [
+        [
+          -0.2405,
+          -0.12,
+          -0.4875
+        ],
+        [
+          0.3575,
+          0.27,
+          0.403
+        ]
+      ],
+      "death": [
+        [
+          -0.208,
+          -0.12,
+          -0.5005
+        ],
+        [
+          0.325,
+          0.231,
+          0.403
+        ]
+      ],
+      "idle": [
+        [
+          -0.195,
+          -0.12,
+          -0.4875
+        ],
+        [
+          0.3575,
+          0.114,
+          0.403
+        ]
+      ],
+      "idle_combat": [
+        [
+          -0.195,
+          -0.12,
+          -0.4875
+        ],
+        [
+          0.3575,
+          0.114,
+          0.403
+        ]
+      ],
+      "walking": [
+        [
+          -0.195,
+          -0.12,
+          -0.4875
+        ],
+        [
+          0.3575,
+          0.1205,
+          0.403
+        ]
+      ]
+    }
+  },
+  {
+    "id": "CR21",
+    "name": "Fighter",
+    "clips": [
+      "idle",
+      "attack_bash",
+      "attack_slash",
+      "attack_stab",
+      "cast",
+      "death",
+      "idle_combat",
+      "walking"
+    ],
+    "colourings": [
+      {
+        "aux": 0,
+        "name": "fighter (93)",
+        "texture": null
+      },
+      {
+        "aux": 1,
+        "name": "fighter (94)",
+        "texture": "CR21-1.png"
+      }
+    ],
+    "grounded": true,
+    "frames": {
+      "attack_bash": 5,
+      "attack_slash": 5,
+      "attack_stab": 5,
+      "cast": 4,
+      "death": 4,
+      "idle": 4,
+      "idle_combat": 4,
+      "walking": 4
+    },
+    "sequences": null,
+    "bounds": {
+      "attack_bash": [
+        [
+          -0.315,
+          -0.12,
+          -0.165
+        ],
+        [
+          0.2625,
+          0.63,
+          0.5625
+        ]
+      ],
+      "attack_slash": [
+        [
+          -0.5625,
+          -0.12,
+          -0.165
+        ],
+        [
+          0.285,
+          0.6375,
+          0.54
+        ]
+      ],
+      "attack_stab": [
+        [
+          -0.315,
+          -0.12,
+          -0.165
+        ],
+        [
+          0.2625,
+          0.63,
+          0.5625
+        ]
+      ],
+      "cast": [
+        [
+          -0.18,
+          -0.12,
+          -0.165
+        ],
+        [
+          0.2325,
+          0.63,
+          0.555
+        ]
+      ],
+      "death": [
+        [
+          -0.54,
+          -0.12,
+          -0.345
+        ],
+        [
+          0.36,
+          0.63,
+          0.5325
+        ]
+      ],
+      "idle": [
+        [
+          -0.18,
+          -0.12,
+          -0.165
+        ],
+        [
+          0.1575,
+          0.63,
+          0.165
+        ]
+      ],
+      "idle_combat": [
+        [
+          -0.2175,
+          -0.12,
+          -0.165
+        ],
+        [
+          0.24,
+          0.63,
+          0.18
+        ]
+      ],
+      "walking": [
+        [
+          -0.1875,
+          -0.12,
+          -0.1725
+        ],
+        [
+          0.165,
+          0.6375,
+          0.21
+        ]
+      ]
+    }
+  },
+  {
+    "id": "CR22",
+    "name": "Imp",
+    "clips": [
+      "idle",
+      "attack_bash",
+      "attack_slash",
+      "attack_stab",
+      "cast",
+      "death",
+      "idle_combat",
+      "walking"
+    ],
+    "colourings": [
+      {
+        "aux": 0,
+        "name": "imp (75)",
+        "texture": null
+      },
+      {
+        "aux": 1,
+        "name": "mongbat (81)",
+        "texture": "CR22-1.png"
+      }
+    ],
+    "grounded": false,
+    "frames": {
+      "attack_bash": 5,
+      "attack_slash": 5,
+      "attack_stab": 5,
+      "cast": 4,
+      "death": 4,
+      "idle": 4,
+      "idle_combat": 4,
+      "walking": 4
+    },
+    "sequences": null,
+    "bounds": {
+      "attack_bash": [
+        [
+          -0.3851,
+          0.0649,
+          -0.13413
+        ],
+        [
+          0.3851,
+          0.54952,
+          0.16442
+        ]
+      ],
+      "attack_slash": [
+        [
+          -0.3851,
+          0.06058,
+          -0.1601
+        ],
+        [
+          0.3851,
+          0.42837,
+          0.23798
+        ]
+      ],
+      "attack_stab": [
+        [
+          -0.3851,
+          0.0649,
+          -0.13413
+        ],
+        [
+          0.3851,
+          0.54952,
+          0.16442
+        ]
+      ],
+      "cast": [
+        [
+          -0.3851,
+          0.0649,
+          -0.13413
+        ],
+        [
+          0.3851,
+          0.54952,
+          0.16442
+        ]
+      ],
+      "death": [
+        [
+          -0.35913,
+          0.00433,
+          -0.1125
+        ],
+        [
+          0.35913,
+          0.51923,
+          0.23365
+        ]
+      ],
+      "idle": [
+        [
+          -0.3851,
+          0.07788,
+          -0.1601
+        ],
+        [
+          0.3851,
+          0.43269,
+          0.15144
+        ]
+      ],
+      "idle_combat": [
+        [
+          -0.3851,
+          0.07788,
+          -0.1601
+        ],
+        [
+          0.3851,
+          0.43269,
+          0.15144
+        ]
+      ],
+      "walking": [
+        [
+          -0.3851,
+          0.0649,
+          -0.18606
+        ],
+        [
+          0.38942,
+          0.43269,
+          0.15144
+        ]
+      ]
+    }
+  },
+  {
+    "id": "CR23",
+    "name": "Earth Golem",
+    "clips": [
+      "idle",
+      "attack_bash",
+      "attack_slash",
+      "attack_stab",
+      "death",
+      "idle_combat",
+      "walking"
+    ],
+    "colourings": [
+      {
+        "aux": 0,
+        "name": "earth golem (114)",
+        "texture": null
+      },
+      {
+        "aux": 1,
+        "name": "stone golem (119)",
+        "texture": "CR23-1.png"
+      },
+      {
+        "aux": 2,
+        "name": "metal golem (121)",
+        "texture": "CR23-2.png"
+      }
+    ],
+    "grounded": true,
+    "frames": {
+      "attack_bash": 5,
+      "attack_slash": 5,
+      "attack_stab": 5,
+      "death": 4,
+      "idle": 4,
+      "idle_combat": 4,
+      "walking": 4
+    },
+    "sequences": null,
+    "bounds": {
+      "attack_bash": [
+        [
+          -0.225,
+          -0.12,
+          -0.1125
+        ],
+        [
+          0.27,
+          0.705,
+          0.27
+        ]
+      ],
+      "attack_slash": [
+        [
+          -0.27,
+          -0.12,
+          -0.1125
+        ],
+        [
+          0.225,
+          0.705,
+          0.315
+        ]
+      ],
+      "attack_stab": [
+        [
+          -0.225,
+          -0.12,
+          -0.1125
+        ],
+        [
+          0.27,
+          0.705,
+          0.27
+        ]
+      ],
+      "death": [
+        [
+          -0.3075,
+          -0.12,
+          -0.1875
+        ],
+        [
+          0.3075,
+          0.7125,
+          0.27
+        ]
+      ],
+      "idle": [
+        [
+          -0.195,
+          -0.12,
+          -0.105
+        ],
+        [
+          0.195,
+          0.705,
+          0.1425
+        ]
+      ],
+      "idle_combat": [
+        [
+          -0.225,
+          -0.12,
+          -0.1125
+        ],
+        [
+          0.225,
+          0.7125,
+          0.1275
+        ]
+      ],
+      "walking": [
+        [
+          -0.195,
+          -0.12,
+          -0.195
+        ],
+        [
+          0.195,
+          0.72,
+          0.2175
+        ]
+      ]
+    }
+  },
+  {
+    "id": "CR24",
+    "name": "Headless",
+    "clips": [
+      "idle",
+      "attack_bash",
+      "attack_slash",
+      "attack_stab",
+      "death",
+      "idle_combat",
+      "walking"
+    ],
+    "colourings": [
+      {
+        "aux": 0,
+        "name": "headless (91)",
+        "texture": null
+      }
+    ],
+    "grounded": true,
+    "frames": {
+      "attack_bash": 5,
+      "attack_slash": 5,
+      "attack_stab": 5,
+      "death": 4,
+      "idle": 4,
+      "idle_combat": 4,
+      "walking": 4
+    },
+    "sequences": null,
+    "bounds": {
+      "attack_bash": [
+        [
+          -0.285,
+          -0.12,
+          -0.09
+        ],
+        [
+          0.285,
+          0.66,
+          0.36
+        ]
+      ],
+      "attack_slash": [
+        [
+          -0.285,
+          -0.12,
+          -0.09
+        ],
+        [
+          0.285,
+          0.66,
+          0.36
+        ]
+      ],
+      "attack_stab": [
+        [
+          -0.285,
+          -0.12,
+          -0.09
+        ],
+        [
+          0.285,
+          0.66,
+          0.36
+        ]
+      ],
+      "death": [
+        [
+          -0.33,
+          -0.12,
+          -0.0825
+        ],
+        [
+          0.33,
+          0.5475,
+          0.225
+        ]
+      ],
+      "idle": [
+        [
+          -0.2025,
+          -0.12,
+          -0.0825
+        ],
+        [
+          0.1875,
+          0.5475,
+          0.2175
+        ]
+      ],
+      "idle_combat": [
+        [
+          -0.21,
+          -0.12,
+          -0.0825
+        ],
+        [
+          0.21,
+          0.555,
+          0.3225
+        ]
+      ],
+      "walking": [
+        [
+          -0.21,
+          -0.12,
+          -0.1575
+        ],
+        [
+          0.2025,
+          0.555,
+          0.225
+        ]
+      ]
+    }
+  },
+  {
+    "id": "CR25",
+    "name": "Staff Mage",
+    "clips": [
+      "idle",
+      "attack_bash",
+      "attack_slash",
+      "attack_stab",
+      "cast",
+      "death",
+      "idle_combat",
+      "walking"
+    ],
+    "colourings": [
+      {
+        "aux": 0,
+        "name": "mage (106)",
+        "texture": null
+      },
+      {
+        "aux": 1,
+        "name": "mage (115)",
+        "texture": "CR25-1.png"
+      }
+    ],
+    "grounded": true,
+    "frames": {
+      "attack_bash": 5,
+      "attack_slash": 5,
+      "attack_stab": 5,
+      "cast": 5,
+      "death": 4,
+      "idle": 4,
+      "idle_combat": 4,
+      "walking": 4
+    },
+    "sequences": null,
+    "bounds": {
+      "attack_bash": [
+        [
+          -0.165,
+          -0.12,
+          -0.105
+        ],
+        [
+          0.195,
+          0.63,
+          0.315
+        ]
+      ],
+      "attack_slash": [
+        [
+          -0.165,
+          -0.12,
+          -0.105
+        ],
+        [
+          0.195,
+          0.63,
+          0.315
+        ]
+      ],
+      "attack_stab": [
+        [
+          -0.165,
+          -0.12,
+          -0.105
+        ],
+        [
+          0.195,
+          0.63,
+          0.315
+        ]
+      ],
+      "cast": [
+        [
+          -0.165,
+          -0.12,
+          -0.105
+        ],
+        [
+          0.195,
+          0.63,
+          0.315
+        ]
+      ],
+      "death": [
+        [
+          -0.345,
+          -0.12,
+          -0.3525
+        ],
+        [
+          0.375,
+          0.615,
+          0.375
+        ]
+      ],
+      "idle": [
+        [
+          -0.1275,
+          -0.12,
+          -0.105
+        ],
+        [
+          0.1275,
+          0.615,
+          0.1875
+        ]
+      ],
+      "idle_combat": [
+        [
+          -0.1875,
+          -0.12,
+          -0.105
+        ],
+        [
+          0.195,
+          0.615,
+          0.1425
+        ]
+      ],
+      "walking": [
+        [
+          -0.1425,
+          -0.12,
+          -0.1275
+        ],
+        [
+          0.1425,
+          0.615,
+          0.195
+        ]
+      ]
+    }
+  },
+  {
+    "id": "CR26",
+    "name": "Rotworm",
+    "clips": [
+      "idle",
+      "attack_bash",
+      "attack_slash",
+      "attack_stab",
+      "death",
+      "idle_combat",
+      "walking"
+    ],
+    "colourings": [
+      {
+        "aux": 0,
+        "name": "rotworm (64)",
+        "texture": null
+      },
+      {
+        "aux": 1,
+        "name": "bloodworm (82)",
+        "texture": "CR26-1.png"
+      }
+    ],
+    "grounded": true,
+    "frames": {
+      "attack_bash": 4,
+      "attack_slash": 5,
+      "attack_stab": 5,
+      "death": 4,
+      "idle": 4,
+      "idle_combat": 4,
+      "walking": 6
+    },
+    "sequences": null,
+    "bounds": {
+      "attack_bash": [
+        [
+          -0.1008,
+          -0.12,
+          -0.4176
+        ],
+        [
+          0.1056,
+          0.192,
+          0.144
+        ]
+      ],
+      "attack_slash": [
+        [
+          -0.1008,
+          -0.12,
+          -0.4176
+        ],
+        [
+          0.1056,
+          0.192,
+          0.144
+        ]
+      ],
+      "attack_stab": [
+        [
+          -0.1008,
+          -0.12,
+          -0.4176
+        ],
+        [
+          0.1056,
+          0.192,
+          0.144
+        ]
+      ],
+      "death": [
+        [
+          -0.2496,
+          -0.12,
+          -0.4176
+        ],
+        [
+          0.2352,
+          0.192,
+          0.1392
+        ]
+      ],
+      "idle": [
+        [
+          -0.1008,
+          -0.12,
+          -0.4176
+        ],
+        [
+          0.1056,
+          0.192,
+          0.0912
+        ]
+      ],
+      "idle_combat": [
+        [
+          -0.1392,
+          -0.12,
+          -0.4368
+        ],
+        [
+          0.144,
+          0.192,
+          0.0912
+        ]
+      ],
+      "walking": [
+        [
+          -0.1392,
+          -0.12,
+          -0.4368
+        ],
+        [
+          0.144,
+          0.192,
+          0.0912
+        ]
+      ]
+    }
+  },
+  {
+    "id": "CR27",
+    "name": "Wisp",
+    "clips": [
+      "idle",
+      "walking",
+      "idle_combat",
+      "attack_bash",
+      "attack_slash",
+      "attack_stab",
+      "cast",
+      "death"
+    ],
+    "colourings": [
+      {
+        "aux": 0,
+        "name": "wisp (122)",
+        "texture": null
+      }
+    ],
+    "grounded": false,
+    "frames": {
+      "idle": 4,
+      "walking": 4,
+      "idle_combat": 4,
+      "attack_bash": 5,
+      "attack_slash": 5,
+      "attack_stab": 5,
+      "cast": 4,
+      "death": 4
+    },
+    "sequences": {
+      "idle": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "walking": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "idle_combat": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "attack_bash": [
+        0,
+        1,
+        2,
+        3,
+        2
+      ],
+      "attack_slash": [
+        0,
+        1,
+        2,
+        3,
+        2
+      ],
+      "attack_stab": [
+        0,
+        1,
+        2,
+        3,
+        2
+      ],
+      "cast": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "death": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "bounds": {
+      "idle": [
+        [
+          -0.187,
+          0.238,
+          -0.034
+        ],
+        [
+          0.204,
+          0.561,
+          0.068
+        ]
+      ],
+      "walking": [
+        [
+          -0.187,
+          0.238,
+          -0.034
+        ],
+        [
+          0.204,
+          0.561,
+          0.068
+        ]
+      ],
+      "idle_combat": [
+        [
+          -0.187,
+          0.238,
+          -0.017
+        ],
+        [
+          0.204,
+          0.561,
+          0.068
+        ]
+      ],
+      "attack_bash": [
+        [
+          -0.187,
+          0.238,
+          -0.017
+        ],
+        [
+          0.204,
+          0.561,
+          0.068
+        ]
+      ],
+      "attack_slash": [
+        [
+          -0.187,
+          0.238,
+          -0.017
+        ],
+        [
+          0.204,
+          0.561,
+          0.068
+        ]
+      ],
+      "attack_stab": [
+        [
+          -0.187,
+          0.238,
+          -0.017
+        ],
+        [
+          0.204,
+          0.561,
+          0.068
+        ]
+      ],
+      "cast": [
+        [
+          -0.187,
+          0.238,
+          -0.017
+        ],
+        [
+          0.204,
+          0.561,
+          0.068
+        ]
+      ],
+      "death": [
+        [
+          -0.187,
+          0.238,
+          -0.017
+        ],
+        [
+          0.204,
+          0.561,
+          0.068
+        ]
+      ]
+    }
+  },
+  {
+    "id": "CR30",
+    "name": "Void / Four apparitions",
+    "clips": [
+      "idle",
+      "jaws",
+      "spiral",
+      "walking"
+    ],
+    "colourings": [
+      {
+        "aux": 0,
+        "name": "Void / Four apparitions (79)",
+        "texture": null
+      }
+    ],
+    "grounded": false,
+    "frames": {
+      "idle": 4,
+      "jaws": 4,
+      "spiral": 4,
+      "walking": 4
+    },
+    "sequences": {
+      "idle": [
+        0,
+        1,
+        2,
+        1
+      ],
+      "jaws": [
+        3,
+        4,
+        5,
+        4
+      ],
+      "spiral": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "walking": [
+        10,
+        11,
+        12,
+        13
+      ]
+    },
+    "bounds": {
+      "idle": [
+        [
+          -0.432,
+          0.072,
+          0.009
+        ],
+        [
+          0.405,
+          0.531,
+          0.045
+        ]
+      ],
+      "jaws": [
+        [
+          -0.369,
+          -0.045,
+          0.009
+        ],
+        [
+          0.36,
+          0.585,
+          0.036
+        ]
+      ],
+      "spiral": [
+        [
+          -0.306,
+          -0.198,
+          0.009
+        ],
+        [
+          0.315,
+          0.423,
+          0.018
+        ]
+      ],
+      "walking": [
+        [
+          -0.306,
+          0.099,
+          0.009
+        ],
+        [
+          0.396,
+          0.756,
+          0.108
+        ]
+      ]
+    }
+  },
+  {
+    "id": "CR31",
+    "name": "Lurker",
+    "clips": [
+      "idle",
+      "attack_bash",
+      "attack_slash",
+      "attack_stab",
+      "death",
+      "idle_combat",
+      "walking"
+    ],
+    "colourings": [
+      {
+        "aux": 0,
+        "name": "lurker (87)",
+        "texture": null
+      },
+      {
+        "aux": 1,
+        "name": "deep lurker (116)",
+        "texture": "CR31-1.png"
+      }
+    ],
+    "grounded": false,
+    "frames": {
+      "attack_bash": 5,
+      "attack_slash": 5,
+      "attack_stab": 5,
+      "death": 4,
+      "idle": 4,
+      "idle_combat": 4,
+      "walking": 4
+    },
+    "sequences": null,
+    "bounds": {
+      "attack_bash": [
+        [
+          -0.5525,
+          0.0,
+          -0.13
+        ],
+        [
+          0.5525,
+          0.26,
+          0.208
+        ]
+      ],
+      "attack_slash": [
+        [
+          -0.5525,
+          0.0,
+          -0.1105
+        ],
+        [
+          0.767,
+          0.39,
+          0.5395
+        ]
+      ],
+      "attack_stab": [
+        [
+          -0.767,
+          0.0,
+          -0.1105
+        ],
+        [
+          0.5525,
+          0.39,
+          0.5395
+        ]
+      ],
+      "death": [
+        [
+          -0.169,
+          0.0,
+          -0.0975
+        ],
+        [
+          0.169,
+          0.13,
+          0.1365
+        ]
+      ],
+      "idle": [
+        [
+          -0.1755,
+          0.0,
+          -0.104
+        ],
+        [
+          0.1755,
+          0.1365,
+          0.1365
+        ]
+      ],
+      "idle_combat": [
+        [
+          -0.5525,
+          0.0,
+          -0.1105
+        ],
+        [
+          0.5525,
+          0.143,
+          0.195
+        ]
+      ],
+      "walking": [
+        [
+          -0.1755,
+          0.0,
+          -0.104
+        ],
+        [
+          0.1755,
+          0.1365,
+          0.1365
+        ]
+      ]
+    }
+  },
+  {
+    "id": "CR32",
+    "name": "Outcast",
+    "clips": [
+      "idle",
+      "attack_bash",
+      "attack_slash",
+      "attack_stab",
+      "cast",
+      "death",
+      "idle_combat",
+      "walking"
+    ],
+    "colourings": [
+      {
+        "aux": 0,
+        "name": "outcast / adventurer (90, 127)",
+        "texture": null
+      },
+      {
+        "aux": 3,
+        "name": "fighter (95)",
+        "texture": "CR32-3.png"
+      },
+      {
+        "aux": 1,
+        "name": "fighter (98)",
+        "texture": "CR32-1.png"
+      },
+      {
+        "aux": 2,
+        "name": "fighter (104)",
+        "texture": "CR32-2.png"
+      }
+    ],
+    "grounded": true,
+    "frames": {
+      "attack_bash": 5,
+      "attack_slash": 5,
+      "attack_stab": 5,
+      "cast": 4,
+      "death": 4,
+      "idle": 4,
+      "idle_combat": 4,
+      "walking": 4
+    },
+    "sequences": null,
+    "bounds": {
+      "attack_bash": [
+        [
+          -0.3075,
+          -0.12,
+          -0.165
+        ],
+        [
+          0.255,
+          0.6225,
+          0.5475
+        ]
+      ],
+      "attack_slash": [
+        [
+          -0.555,
+          -0.12,
+          -0.165
+        ],
+        [
+          0.285,
+          0.6225,
+          0.525
+        ]
+      ],
+      "attack_stab": [
+        [
+          -0.3075,
+          -0.12,
+          -0.165
+        ],
+        [
+          0.255,
+          0.6225,
+          0.5475
+        ]
+      ],
+      "cast": [
+        [
+          -0.1725,
+          -0.12,
+          -0.165
+        ],
+        [
+          0.225,
+          0.6225,
+          0.5175
+        ]
+      ],
+      "death": [
+        [
+          -0.525,
+          -0.12,
+          -0.3375
+        ],
+        [
+          0.3525,
+          0.6225,
+          0.525
+        ]
+      ],
+      "idle": [
+        [
+          -0.1725,
+          -0.12,
+          -0.165
+        ],
+        [
+          0.1575,
+          0.6225,
+          0.1575
+        ]
+      ],
+      "idle_combat": [
+        [
+          -0.2175,
+          -0.12,
+          -0.165
+        ],
+        [
+          0.2325,
+          0.6225,
+          0.1725
+        ]
+      ],
+      "walking": [
+        [
+          -0.18,
+          -0.12,
+          -0.1725
+        ],
+        [
+          0.1575,
+          0.63,
+          0.21
+        ]
+      ]
+    }
+  },
+  {
+    "id": "CR33",
+    "name": "Mountainman",
+    "clips": [
+      "idle",
+      "attack_bash",
+      "attack_slash",
+      "attack_stab",
+      "cast",
+      "death",
+      "idle_combat",
+      "walking"
+    ],
+    "colourings": [
+      {
+        "aux": 0,
+        "name": "mountainman (84)",
+        "texture": null
+      },
+      {
+        "aux": 1,
+        "name": "mountainman (86)",
+        "texture": "CR33-1.png"
+      }
+    ],
+    "grounded": true,
+    "frames": {
+      "attack_bash": 5,
+      "attack_slash": 5,
+      "attack_stab": 5,
+      "cast": 4,
+      "death": 4,
+      "idle": 4,
+      "idle_combat": 4,
+      "walking": 4
+    },
+    "sequences": null,
+    "bounds": {
+      "attack_bash": [
+        [
+          -0.27,
+          -0.12,
+          -0.105
+        ],
+        [
+          0.2175,
+          0.6825,
+          0.3825
+        ]
+      ],
+      "attack_slash": [
+        [
+          -0.45,
+          -0.12,
+          -0.105
+        ],
+        [
+          0.24,
+          0.54,
+          0.3975
+        ]
+      ],
+      "attack_stab": [
+        [
+          -0.3225,
+          -0.12,
+          -0.105
+        ],
+        [
+          0.225,
+          0.525,
+          0.4425
+        ]
+      ],
+      "cast": [
+        [
+          -0.285,
+          -0.12,
+          -0.105
+        ],
+        [
+          0.24,
+          0.5175,
+          0.4425
+        ]
+      ],
+      "death": [
+        [
+          -0.3825,
+          -0.12,
+          -0.315
+        ],
+        [
+          0.195,
+          0.5175,
+          0.4575
+        ]
+      ],
+      "idle": [
+        [
+          -0.285,
+          -0.12,
+          -0.105
+        ],
+        [
+          0.195,
+          0.5175,
+          0.1875
+        ]
+      ],
+      "idle_combat": [
+        [
+          -0.2925,
+          -0.12,
+          -0.105
+        ],
+        [
+          0.2175,
+          0.5175,
+          0.165
+        ]
+      ],
+      "walking": [
+        [
+          -0.2925,
+          -0.12,
+          -0.1425
+        ],
+        [
+          0.195,
+          0.525,
+          0.2025
+        ]
+      ]
+    }
+  },
+  {
+    "id": "CR34",
+    "name": "Shadow Beast",
+    "clips": [
+      "walking",
+      "attack_bash",
+      "attack_slash",
+      "attack_stab",
+      "death",
+      "idle",
+      "idle_combat"
+    ],
+    "colourings": [
+      {
+        "aux": 0,
+        "name": "shadow beast (117)",
+        "texture": null
+      }
+    ],
+    "grounded": true,
+    "frames": {
+      "attack_bash": 5,
+      "attack_slash": 5,
+      "attack_stab": 5,
+      "death": 4,
+      "idle": 4,
+      "idle_combat": 4,
+      "walking": 4
+    },
+    "sequences": {
+      "idle": [
+        13,
+        13,
+        13,
+        13
+      ],
+      "walking": [
+        22,
+        23,
+        24,
+        25
+      ],
+      "idle_combat": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "attack_bash": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "attack_slash": [
+        0,
+        5,
+        6,
+        7,
+        8
+      ],
+      "attack_stab": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "death": [
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    "bounds": {
+      "attack_bash": [
+        [
+          -0.4655,
+          -0.12,
+          -0.171
+        ],
+        [
+          0.475,
+          0.659,
+          0.19
+        ]
+      ],
+      "attack_slash": [
+        [
+          -0.475,
+          -0.12,
+          -0.171
+        ],
+        [
+          0.4655,
+          0.659,
+          0.19
+        ]
+      ],
+      "attack_stab": [
+        [
+          -0.4655,
+          -0.12,
+          -0.171
+        ],
+        [
+          0.475,
+          0.659,
+          0.19
+        ]
+      ],
+      "death": [
+        [
+          -0.4845,
+          -0.12,
+          -0.1615
+        ],
+        [
+          0.4845,
+          0.659,
+          0.152
+        ]
+      ],
+      "idle": [
+        [
+          -0.4655,
+          -0.12,
+          -0.1615
+        ],
+        [
+          0.4655,
+          0.659,
+          0.152
+        ]
+      ],
+      "idle_combat": [
+        [
+          -0.4655,
+          -0.12,
+          -0.1615
+        ],
+        [
+          0.4655,
+          0.659,
+          0.152
+        ]
+      ],
+      "walking": [
+        [
+          -0.4655,
+          -0.12,
+          -0.2565
+        ],
+        [
+          0.475,
+          0.659,
+          0.2375
+        ]
+      ]
+    }
+  },
+  {
+    "id": "CR35",
+    "name": "Red Mage",
+    "clips": [
+      "idle",
+      "attack_bash",
+      "attack_slash",
+      "attack_stab",
+      "cast",
+      "death",
+      "idle_combat",
+      "walking"
+    ],
+    "colourings": [
+      {
+        "aux": 0,
+        "name": "Red Mage (123)",
+        "texture": null
+      }
+    ],
+    "grounded": false,
+    "frames": {
+      "attack_bash": 5,
+      "attack_slash": 5,
+      "attack_stab": 5,
+      "cast": 5,
+      "death": 4,
+      "idle": 4,
+      "idle_combat": 4,
+      "walking": 4
+    },
+    "sequences": null,
+    "bounds": {
+      "attack_bash": [
+        [
+          -0.1725,
+          0.0,
+          -0.12
+        ],
+        [
+          0.15,
+          0.735,
+          0.3225
+        ]
+      ],
+      "attack_slash": [
+        [
+          -0.2175,
+          0.0,
+          -0.12
+        ],
+        [
+          0.2175,
+          0.8325,
+          0.2025
+        ]
+      ],
+      "attack_stab": [
+        [
+          -0.165,
+          0.0,
+          -0.12
+        ],
+        [
+          0.1425,
+          0.735,
+          0.33
+        ]
+      ],
+      "cast": [
+        [
+          -0.21,
+          0.0,
+          -0.12
+        ],
+        [
+          0.2025,
+          0.735,
+          0.27
+        ]
+      ],
+      "death": [
+        [
+          -0.3825,
+          0.0,
+          -0.12
+        ],
+        [
+          0.3525,
+          0.735,
+          0.1575
+        ]
+      ],
+      "idle": [
+        [
+          -0.15,
+          0.0,
+          -0.12
+        ],
+        [
+          0.1425,
+          0.735,
+          0.1575
+        ]
+      ],
+      "idle_combat": [
+        [
+          -0.15,
+          0.0,
+          -0.12
+        ],
+        [
+          0.1425,
+          0.735,
+          0.1575
+        ]
+      ],
+      "walking": [
+        [
+          -0.1575,
+          0.0,
+          -0.1425
+        ],
+        [
+          0.15,
+          0.7425,
+          0.165
+        ]
+      ]
+    }
+  },
+  {
+    "id": "CR36",
+    "name": "Void / Eye and skull",
+    "clips": [
+      "idle",
+      "skull"
+    ],
+    "colourings": [
+      {
+        "aux": 0,
+        "name": "Void / Eye and skull (126)",
+        "texture": null
+      }
+    ],
+    "grounded": false,
+    "frames": {
+      "idle": 4,
+      "skull": 4
+    },
+    "sequences": {
+      "idle": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "skull": [
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "bounds": {
+      "idle": [
+        [
+          -0.225,
+          0.018,
+          0.009
+        ],
+        [
+          0.252,
+          0.612,
+          0.126
+        ]
+      ],
+      "skull": [
+        [
+          -0.261,
+          0.198,
+          0.009
+        ],
+        [
+          0.252,
+          0.855,
+          0.135
+        ]
+      ]
+    }
+  },
+  {
+    "id": "CR37",
+    "name": "Void / Lightning and fish",
+    "clips": [
+      "idle",
+      "fish"
+    ],
+    "colourings": [
+      {
+        "aux": 0,
+        "name": "Void / Lightning and fish (125)",
+        "texture": null
+      }
+    ],
+    "grounded": false,
+    "frames": {
+      "idle": 4,
+      "fish": 4
+    },
+    "sequences": {
+      "idle": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "fish": [
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "bounds": {
+      "idle": [
+        [
+          -0.369,
+          0.117,
+          0.009
+        ],
+        [
+          0.369,
+          0.828,
+          0.036
+        ]
+      ],
+      "fish": [
+        [
+          -0.477,
+          0.09,
+          0.009
+        ],
+        [
+          0.333,
+          0.567,
+          0.045
+        ]
+      ]
+    }
+  }
+]

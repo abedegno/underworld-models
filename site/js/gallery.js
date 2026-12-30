@@ -14,12 +14,16 @@
   }
   const params = new URLSearchParams(location.search);   // kind=item, q=search
   let kind = tabs.find(t => t.dataset.kind === params.get("kind"))?.dataset.kind || "creature";
+  let version = params.get("version") === "1" ? "1" : "2";
+  const versions = document.querySelectorAll("[data-version]");
   const packOnly = document.getElementById("packOnly");
   packOnly.checked = params.get("pack") === "1";
   search.value = params.get("q") || "";
 
   async function show() {
     document.getElementById("packFilter").hidden = kind !== "item";
+    document.getElementById("versions").hidden = kind !== "creature";
+    versions.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.version === version)));
     const q = search.value.trim().toLowerCase();
     tabs.forEach(t => t.setAttribute("aria-selected", String(t.dataset.kind === kind)));
     if (kind === "uw2") {
@@ -34,7 +38,11 @@
       }
       if (kind !== "uw2") return;
     }
-    const list = models.filter(m => m.kind === kind && (kind !== "item" || !packOnly.checked || m.pack) && (!q || m.name.toLowerCase().includes(q) || m.id.toLowerCase().includes(q)));
+    const list = models.filter(m => m.kind === kind)
+      .map(m => version === "1" && m.version === 2 ? m.v1 : m)
+      .filter(m => m && (kind !== "item" || !packOnly.checked || m.pack) && (!q || m.name.toLowerCase().includes(q) || m.id.toLowerCase().includes(q) ||
+        m.colourings?.some(c => c.name.toLowerCase().includes(q))));
+    if (kind === "creature" && version === "1") list.sort((a,b) => a.name.localeCompare(b.name));
     grid.replaceChildren(...list.map(tile));
     count.textContent = `${list.length} ${kind === "item" || kind === "uw2item" ? "items" : "creatures"}${q ? " found" : ""}`;
   }
@@ -42,7 +50,7 @@
   function tile(m) {
     const li = document.createElement("li");
     const a = document.createElement("a");
-    a.href = `model.html?id=${encodeURIComponent(m.key)}`;
+    a.href = `model.html?id=${encodeURIComponent(m.key)}` + (kind === "creature" && version === "1" ? "&version=1" : "");
     const img = document.createElement("img");
     img.src = m.thumb;
     img.alt = "";
@@ -64,9 +72,13 @@
   }
 
   function navigate() {
-    history.replaceState(null, "", kind === "creature" ? "./" : `?kind=${kind}` + (kind === "item" && packOnly.checked ? "&pack=1" : ""));
+    history.replaceState(null, "", kind === "creature" ? (version === "1" ? "?version=1" : "./") : `?kind=${kind}` + (kind === "item" && packOnly.checked ? "&pack=1" : ""));
     show();
   }
+  versions.forEach(b => b.addEventListener("click", () => {
+    version = b.dataset.version;
+    navigate();
+  }));
   packOnly.addEventListener("change", navigate);
   tabs.forEach(t => t.addEventListener("click", () => {
     kind = t.dataset.kind;

@@ -23,6 +23,8 @@ export class SpritePanel {
                                bounds: [[0, 0, img.width, img.height]] }, "", img, true);
     }
     const info = await (await get(m.sprite.json)).json();
+    info.centered = m.version === 2;
+    if (m.sequences) { info.sequences = m.sequences; info.body = m.id; }
     const base = m.sprite.json.slice(0, m.sprite.json.lastIndexOf("/") + 1);
     const first = info.colourings[aux] ? aux : Object.keys(info.colourings)[0];
     return new SpritePanel(info, base, await image(base + info.colourings[first]), false);
@@ -57,6 +59,12 @@ export class SpritePanel {
   current(angle) {
     if (this.still) return (this.shown = { name: "", frontOnly: false, view: 4, index: 0 });
     const view = this.separate ? this.view : viewFor(angle);
+    if (this.info.sequences?.[this.clip] && (view === 4 || !this.info.anims[`idle_${VIEWS[view]}`]?.length || ["CR30","CR36","CR37"].includes(this.info.body))) {
+      const frames = this.info.sequences[this.clip];
+      this.length = frames.length;
+      return this.shown = {index: frames[Math.floor(this.time * FPS) % frames.length] ?? null,
+                           name: this.clip, view, direct: true};
+    }
     this.shown = pick(this.info.anims, this.clip, view, this.time);
     this.length = (this.info.anims[this.shown.name] || [0]).length;
     return this.shown;
@@ -76,6 +84,13 @@ export class SpritePanel {
     if (i === null) return;   // the game draws nothing for an animation the body lacks
     const [cw, ch] = this.info.cell, [ax, ay] = this.info.anchor, cols = this.info.columns;
     const box = this.box();
+    if (this.info.centered) {
+      const [x, y, right, bottom] = box;
+      const px = Math.max(1, Math.floor(Math.min(.82*w/Math.max(1, right-x), .76*h/Math.max(1, bottom-y))));
+      g.drawImage(this.sheet, (i % cols)*cw, Math.floor(i/cols)*ch, cw, ch,
+                  Math.round((w-(x+right)*px)/2), Math.round((h-(y+bottom)*px)/2), cw*px, ch*px);
+      return;
+    }
     const px = fitScale(pxPerUnit * dpr * this.info.scale, box, this.info.anchor, w, h, feetY);
     g.drawImage(this.sheet, (i % cols) * cw, Math.floor(i / cols) * ch, cw, ch,
                 Math.round(offsetX(w, box, this.info.anchor, px)), Math.round(h * feetY - ay * px), cw * px, ch * px);
@@ -83,7 +98,7 @@ export class SpritePanel {
 
   // The bounds of all the frames of the animation shown, so its size stays the same from frame to frame.
   box() {
-    const frames = this.still ? [0] : this.info.anims[this.shown.name] || [this.shown.index];
+    const frames = this.still ? [0] : this.shown.direct ? this.info.sequences[this.clip] : this.info.anims[this.shown.name] || [this.shown.index];
     const b = frames.map(k => this.info.bounds[k]);
     return [Math.min(...b.map(x => x[0])), Math.min(...b.map(x => x[1])),
             Math.max(...b.map(x => x[2])), Math.max(...b.map(x => x[3]))];

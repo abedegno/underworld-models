@@ -158,6 +158,40 @@ def build_uw2(repo: Path, out: Path, pages_commit=None):
     (out / "data/uw2.json").write_text(json.dumps(entries, separators=(",", ":")))
 
 
+def versioned_creatures(repo, out, entries, pages_commit):
+    """Keep stable creature keys. The original page remains selectable under v1."""
+    folder = "models/uw1/v2/"
+    index = repo / folder / "index.json"
+    if not index.exists():
+        return entries
+    base = folder
+    if pages_commit:
+        base = f"https://raw.githubusercontent.com/abedegno/underworld-models/{pages_commit}/" + folder
+    else:
+        shutil.copytree(repo / folder, out / folder)
+
+    def asset(name):
+        if not (repo / folder / name).is_file():
+            raise FileNotFoundError(name)
+        return base + name
+
+    by_key = {entry["key"]: entry for entry in entries}
+    for row in json.loads(index.read_text()):
+        mid = row["id"]
+        old = by_key.get(mid)
+        for colour in row["colourings"]:
+            if colour["texture"]:
+                colour["texture"] = asset(colour["texture"])
+        glb = asset(mid + ".glb.gz")
+        by_key[mid] = dict(row, key=mid, kind="creature", version=2, v1=old,
+                           thumb=f"thumbs/uw1/{mid}-v2.png", shot=old and old["shot"],
+                           smooth=glb, voxels=asset(mid + ".uwvc.gz"), download=glb,
+                           github=GITHUB + folder + mid + ".glb.gz",
+                           howto="https://github.com/abedegno/underworld-models/releases/tag/uw1-creatures-v2",
+                           sprite=dict(json=f"sprites/uw1/{mid}.json"))
+    return list(by_key.values())
+
+
 def object_pages(repo):
     index = repo / "site/data/objects/index.json"
     if not index.exists():
@@ -198,6 +232,7 @@ def build(repo: Path, out: Path, pages_commit=None) -> list:
         dst.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(repo / v["smooth"], dst)
     (out / "data").mkdir(exist_ok=True)
+    entries = versioned_creatures(repo, out, entries, pages_commit)
     order = sorted(entries + object_pages(repo), key=lambda e: e["name"].lower())
     with_variants = []
     for e in order:

@@ -1,0 +1,208 @@
+{
+ "cell": [
+  23,
+  19
+ ],
+ "anchor": [
+  11,
+  15
+ ],
+ "columns": 16,
+ "scale": 0.015,
+ "bounds": [
+  [
+   2,
+   1,
+   21,
+   18
+  ],
+  [
+   0,
+   0,
+   22,
+   17
+  ],
+  [
+   0,
+   1,
+   23,
+   16
+  ],
+  [
+   2,
+   2,
+   22,
+   19
+  ],
+  [
+   2,
+   1,
+   21,
+   18
+  ],
+  [
+   0,
+   0,
+   22,
+   17
+  ],
+  [
+   0,
+   1,
+   23,
+   16
+  ],
+  [
+   2,
+   2,
+   22,
+   19
+  ]
+ ],
+ "anims": {
+  "idle_combat": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "attack_bash": [
+   0,
+   1,
+   2,
+   3,
+   2
+  ],
+  "attack_slash": [
+   0,
+   1,
+   2,
+   3,
+   2
+  ],
+  "attack_stab": [
+   0,
+   1,
+   2,
+   3,
+   2
+  ],
+  "walking_towards": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "death": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "cast": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "idle_rear": [
+   4,
+   5,
+   6,
+   7
+  ],
+  "idle_rear_right": [
+   4,
+   5,
+   6,
+   7
+  ],
+  "idle_right": [
+   4,
+   5,
+   6,
+   7
+  ],
+  "idle_front_right": [
+   4,
+   5,
+   6,
+   7
+  ],
+  "idle_front": [
+   4,
+   5,
+   6,
+   7
+  ],
+  "idle_front_left": [
+   4,
+   5,
+   6,
+   7
+  ],
+  "idle_left": [
+   4,
+   5,
+   6,
+   7
+  ],
+  "idle_rear_left": [
+   4,
+   5,
+   6,
+   7
+  ],
+  "walking_rear": [
+   4,
+   5,
+   6,
+   7
+  ],
+  "walking_rear_right": [
+   4,
+   5,
+   6,
+   7
+  ],
+  "walking_right": [
+   4,
+   5,
+   6,
+   7
+  ],
+  "walking_front_right": [
+   4,
+   5,
+   6,
+   7
+  ],
+  "walking_front": [
+   4,
+   5,
+   6,
+   7
+  ],
+  "walking_front_left": [
+   4,
+   5,
+   6,
+   7
+  ],
+  "walking_left": [
+   4,
+   5,
+   6,
+   7
+  ],
+  "walking_rear_left": [
+   4,
+   5,
+   6,
+   7
+  ]
+ },
+ "colourings": {
+  "0": "CR27-0.png"
+ }
+}

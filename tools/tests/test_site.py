@@ -217,3 +217,39 @@ def test_published_object_packs():
         assert (ROOT / f"site/sprites/uw2/items/{mid}.png").exists()
     for ext in ("glb", "uwvc"):
         assert (ROOT / f"site/data/objects/uw2/flame.{ext}").exists()
+
+
+def test_uw1_versioned_gallery(tmp_path):
+    import gzip
+    import struct
+    from uwmodels.uwvc import read_uwvc
+
+    originals = [build.faithful(ROOT, row) for row in json.loads(
+        (ROOT / "models/uw1/manifest.json").read_text()) if row["kind"] == "creature"]
+    commit = "a" * 40
+    pages = build.versioned_creatures(ROOT, tmp_path, originals, commit)
+    assert len(pages) == 32
+    assert [m["v1"] for m in pages if m["v1"]] == originals
+    assert len(originals) == 26
+    assert sum(sum(m["frames"].values()) for m in pages) == 1010
+    for m in pages:
+        assert m["version"] == 2 and m["key"] == m["id"]
+        assert (ROOT / "site" / m["thumb"]).is_file()
+        ref = ROOT / "site" / m["sprite"]["json"]
+        sprites = json.loads(ref.read_text())
+        for c in m["colourings"]:
+            assert (ref.parent / sprites["colourings"][str(c["aux"])]).is_file()
+        for seq in (m["sequences"] or {}).values():
+            assert all(0 <= i < len(sprites["bounds"]) for i in seq)
+        assert commit in m["smooth"] and commit in m["voxels"]
+        src = ROOT / "models/uw1/v2"
+        data = gzip.decompress((src / (m["id"] + ".glb.gz")).read_bytes())
+        assert data[:4] == b"glTF" and len(data) == struct.unpack_from("<I", data, 8)[0]
+        size = struct.unpack_from("<I", data, 12)[0]
+        glb = json.loads(data[20:20+size])
+        assert {a["name"] for a in glb["animations"]} == set(m["clips"])
+        path = tmp_path / "frames.uwvc"
+        path.write_bytes(gzip.decompress((src / (m["id"] + ".uwvc.gz")).read_bytes()))
+        model, colors = read_uwvc(path)
+        assert {k: len(v) for k, v in model.clips.items()} == m["frames"]
+        assert len(colors) == len(m["colourings"])
