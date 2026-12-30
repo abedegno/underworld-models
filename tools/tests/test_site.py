@@ -246,7 +246,10 @@ def test_uw1_versioned_gallery(tmp_path):
     assert len(pages) == 32
     assert [m["v1"] for m in pages if m["v1"]] == originals
     assert len(originals) == 26
-    assert sum(sum(m["frames"].values()) for m in pages) == 1010
+    assert sum(sum(m["frames"].values()) for m in pages) == 1040
+    fighter = next(m for m in pages if m["id"] == "CR21")
+    assert fighter["frames"]["draw"] == fighter["frames"]["sheathe"] == 15
+    assert "draw" not in fighter["v1"]["clips"]
     for m in pages:
         assert m["version"] == 2 and m["key"] == m["id"]
         assert (ROOT / "site" / m["thumb"]).is_file()
