@@ -26,6 +26,18 @@ $("download").href = m.download;
 $("howto").href = m.howto;
 $("github").href = m.github;
 
+if (m.pack) {
+  $("meta").textContent = m.pack.toUpperCase() + " · " + m.id;
+  $("back").textContent = "← " + m.pack.toUpperCase() + " items";
+  $("download").textContent = "Download GLB";
+  $("howto").textContent = "Object packs and video";
+  const link = $("download").cloneNode(false);
+  link.id = "downloadVoxel";
+  link.href = m.voxels;
+  link.textContent = "Download UWVC";
+  $("download").after(link);
+}
+
 if (m.kind === "uw2") {
   $("back").textContent = "← UW2 creatures";
   $("howto").textContent = "Collection notes";
@@ -112,8 +124,10 @@ function fit(object) {
   const size = box.getSize(new THREE.Vector3()), centre = box.getCenter(new THREE.Vector3());
   const r = Math.max(size.x, size.y, size.z) || 1;
   controls.target.copy(centre);
-  const yaw = params.has("yaw") ? (Number(params.get("yaw")) * Math.PI) / 180 : Math.atan2(0.55, 1);
-  camera.position.copy(centre).add(new THREE.Vector3(Math.sin(yaw), 0.3, Math.cos(yaw)).normalize().multiplyScalar(r * 2.9));
+  const yaw = params.has("yaw") ? (Number(params.get("yaw")) * Math.PI) / 180 : Math.atan2(m.flat ? -0.7 : 0.55, 1);
+  const direction = new THREE.Vector3(Math.sin(yaw), m.pack === "uw2" && m.id === "OBJ12a" ? .65 : m.flat ? 1.8 : 0.3, Math.cos(yaw)).normalize();
+  const distance = m.pack ? box.getBoundingSphere(new THREE.Sphere()).radius * 5 / Math.min(1, camera.aspect) : r * 2.9;
+  camera.position.copy(centre).addScaledVector(direction, distance);
   camera.near = r / 100;
   camera.far = r * 100;
   camera.updateProjectionMatrix();
@@ -129,6 +143,43 @@ function resize() {
 new ResizeObserver(resize).observe(view);
 
 // --- voxels -----------------------------------------------------------------------------------------------
+// Static items can share one surface mesh across frames and flame instances.
+// The packed items use a 64-cube grid with one empty cell of padding here.
+function itemSurface(data, cells, box) {
+  const filled = new Uint8Array(66 ** 3);
+  const offset = (x, y, z) => x + 1 + 66 * (y + 1 + 66 * (z + 1));
+  for (let i = 0; i < cells.length; i += 4)
+    filled[offset(cells[i], cells[i+1], cells[i+2])] = 1;
+  const positions = [], normals = [], colors = [], indices = [];
+  const {position, normal} = box.attributes;
+  const color = new THREE.Color();
+  for (let i = 0; i < cells.length; i += 4) {
+    const x = cells[i], y = cells[i+1], z = cells[i+2];
+    const rgb = data.colourings[0].get(cells[i+3]);
+    color.setRGB(rgb[0]/255, rgb[1]/255, rgb[2]/255, THREE.SRGBColorSpace);
+    for (const {start} of box.groups) {
+      const j = box.index.getX(start);
+      const dx = normal.getX(j), dy = normal.getY(j), dz = normal.getZ(j);
+      if (filled[offset(x+dx, y+dy, z+dz)]) continue;
+      const base = positions.length / 3;
+      for (let k = j; k < j+4; k++) {
+        positions.push(position.getX(k) + (x + data.origin[0] + .5)*data.size,
+                       position.getY(k) + (y + data.origin[1] + .5)*data.size,
+                       position.getZ(k) + (z + data.origin[2] + .5)*data.size);
+        normals.push(dx, dy, dz);
+        colors.push(color.r, color.g, color.b);
+      }
+      for (let k = start; k < start+6; k++) indices.push(base + box.index.getX(k) - j);
+    }
+  }
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+  geometry.setAttribute("normal", new THREE.Float32BufferAttribute(normals, 3));
+  geometry.setAttribute("color", new THREE.Float32BufferAttribute(colors, 3));
+  geometry.setIndex(indices);
+  return new THREE.Mesh(geometry, new THREE.MeshLambertMaterial({vertexColors: true}));
+}
+
 class Voxels {
   constructor(data) {
     this.data = data;
@@ -146,6 +197,11 @@ class Voxels {
     const k = `${clip}/${f}/${this.colouring}`;
     if (!this.meshes.has(k)) {
       const v = this.data.clips.get(clip)[f], n = v.length / 4, s = this.data.size, o = this.data.origin;
+      if (m.pack) {
+        const surface = itemSurface(this.data, v, this.box);
+        this.meshes.set(k, surface);
+        return surface;
+      }
       const mesh = new THREE.InstancedMesh(this.box, this.material, Math.max(n, 1));
       mesh.count = n;
       const mat = new THREE.Matrix4(), col = new THREE.Color(), table = this.data.colourings[this.colouring];
@@ -267,6 +323,36 @@ async function setColouring(i) {
   }
 }
 
+// Use the same shared flame and attachment points as the Godot item patch.
+const fire = m.pack === "uw2" && {
+  OBJ091: {pos: [0, .066, -.177], height: .155, count: 3, lit: "OBJ095"},
+  OBJ092: {pos: [.002, .174, .002], height: .055, count: 1, lit: "OBJ096"},
+  OBJ12a: {pos: [0, .093, 0], height: .29, count: 7}
+}[m.id];
+const flames = [];
+let lit = Boolean(fire && !fire.lit);
+
+async function attachFire(object, mode) {
+  if (!fire || object.getObjectByName("fire")) return;
+  const path = "data/objects/uw2/flame";
+  const source = mode === "smooth" ? (await new GLTFLoader().loadAsync(path + ".glb")).scene
+    : new Voxels(readUwvc(await modelBytes(path + ".uwvc"))).mesh("still", 0);
+  const group = new THREE.Group();
+  group.name = "fire";
+  group.position.set(...fire.pos);
+  group.visible = lit;
+  for (let i = 0; i < fire.count; i++) {
+    const part = source.clone(), angle = i * 2.4;
+    const radius = i ? fire.height * (fire.count === 3 ? .15 : .29) : 0;
+    part.position.set(Math.cos(angle)*radius, 0, Math.sin(angle)*radius);
+    part.rotation.y = angle;
+    part.scale.setScalar(fire.height * (i ? .52 + .19*Math.sin(angle) : 1));
+    flames.push(part);
+    group.add(part);
+  }
+  object.add(group);
+}
+
 async function showMode(mode) {
   const previous = showing;
   showing = mode;
@@ -276,6 +362,7 @@ async function showMode(mode) {
   $("error").hidden = true;
   try {
     object = mode === "smooth" ? await loadSmooth() : (await loadVoxels()).group;
+    await attachFire(object, mode);
   } catch (error) {
     if (showing !== mode) return;
     showing = previous;
@@ -366,12 +453,25 @@ function drawDOS() {
 }
 
 const colourAux = () => (m.colourings.length ? String(m.colourings[Number($("colour").value || 0)].aux) : "");
-SpritePanel.load(m, colourAux()).then(panel => {
+SpritePanel.load(m, colourAux()).then(async panel => {
   if (!panel) return;
   sprite = panel;
   sprite.setClip($("clip").value || "idle");
   $("spritePanel").hidden = false;
   $("spriteControls").hidden = sprite.still;
+  if (fire?.lit) {
+    const on = await SpritePanel.load({...m, sprite: {image: "sprites/uw2/items/" + fire.lit + ".png"}});
+    const toggle = document.createElement("button");
+    toggle.textContent = "Lit";
+    toggle.setAttribute("aria-pressed", "false");
+    toggle.onclick = () => {
+      lit = !lit;
+      toggle.setAttribute("aria-pressed", String(lit));
+      sprite = lit ? on : panel;
+      for (const flame of flames) flame.parent.visible = lit;
+    };
+    document.querySelector(".controls").append(toggle);
+  }
   $("separate").addEventListener("change", () => {
     sprite.separate = $("separate").checked;
     sprite.view = sprite.shown.view;
@@ -391,8 +491,26 @@ try {
 // The sprite at the model's size: screen pixels per port unit at the camera's distance, and the feet (the model's
 // origin, y = 0) at the height the 3D view shows them.
 const feet = new THREE.Vector3();
+let drawnSheet;
 function drawSprite() {
   const canvas = $("sprite");
+  if (m.pack) {
+    const w = canvas.width, h = canvas.height;
+    const width = Math.round(canvas.clientWidth * renderer.getPixelRatio());
+    const height = Math.round(canvas.clientHeight * renderer.getPixelRatio());
+    if (w !== width || h !== height || drawnSheet !== sprite.sheet) {
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext("2d");
+      ctx.imageSmoothingEnabled = false;
+      const image = sprite.sheet;
+      const px = Math.max(1, Math.floor(.8 * Math.min(width / image.width, height / image.height)));
+      ctx.drawImage(image, Math.round((width-image.width*px)/2), Math.round((height-image.height*px)/2),
+                    image.width*px, image.height*px);
+      drawnSheet = image;
+    }
+    return;
+  }
   const d = camera.position.distanceTo(controls.target);
   const pxPerUnit = view.clientHeight / (2 * d * Math.tan((camera.fov * Math.PI) / 360));
   feet.set(controls.target.x, 0, controls.target.z).project(camera);
@@ -405,6 +523,10 @@ function drawSprite() {
 
 renderer.setAnimationLoop(() => {
   const dt = clock.getDelta();
+  if (lit) flames.forEach((part, i) => {
+    const pulse = (i % fire.count);
+    part.scale.y = part.scale.x * (.91 + .20 * Math.sin(clock.elapsedTime * 6.28 / (.343 + pulse * .031)));
+  });
   if (playing) {
     if (mixer && showing === "smooth") mixer.update(dt);
     if (voxels && showing === "voxels") voxels.step(dt);

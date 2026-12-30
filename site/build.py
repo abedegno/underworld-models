@@ -158,6 +158,28 @@ def build_uw2(repo: Path, out: Path, pages_commit=None):
     (out / "data/uw2.json").write_text(json.dumps(entries, separators=(",", ":")))
 
 
+def object_pages(repo):
+    index = repo / "site/data/objects/index.json"
+    if not index.exists():
+        return []
+    pages = []
+    for row in json.loads(index.read_text()):
+        game, mid = row["game"], row["id"]
+        stem = f"data/objects/{game}/{mid}"
+        sprite = f"sprites/{game}/items/{mid}.png"
+        for file in [stem + ext for ext in (".png", ".uwvc", ".glb")] + [sprite]:
+            if not (repo / "site" / file).is_file():
+                raise ValueError(f"Missing object comparison file: {file}")
+        pages.append(dict(
+            key=f"pack-{game}-{mid}", kind="item" if game == "uw1" else "uw2item",
+            id=mid, name=row["name"], pack=game, flat=row["flat"], clips=[], colourings=[],
+            thumb=stem + ".png", smooth=stem + ".glb", voxels=stem + ".uwvc",
+            sprite=dict(image=sprite, scale=.02), download=stem + ".glb",
+            github=GITHUB + "site/" + stem + ".glb",
+            howto="https://github.com/abedegno/underworld-models/releases/tag/uw-items-v1"))
+    return pages
+
+
 def build(repo: Path, out: Path, pages_commit=None) -> list:
     repo, out = Path(repo), Path(out)
     report = []
@@ -176,11 +198,12 @@ def build(repo: Path, out: Path, pages_commit=None) -> list:
         dst.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(repo / v["smooth"], dst)
     (out / "data").mkdir(exist_ok=True)
-    order = sorted(entries, key=lambda e: e["name"].lower())
+    order = sorted(entries + object_pages(repo), key=lambda e: e["name"].lower())
     with_variants = []
     for e in order:
         with_variants.append(e)
-        with_variants += [v for v in vs if v["id"] == e["id"]]
+        if not e.get("pack"):
+            with_variants += [v for v in vs if v["id"] == e["id"]]
     (out / "data/models.json").write_text(json.dumps(with_variants, separators=(",", ":")))
     build_uw2(repo, out, pages_commit)
     (out / ".nojekyll").write_text("")

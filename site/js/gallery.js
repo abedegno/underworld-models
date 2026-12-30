@@ -14,9 +14,12 @@
   }
   const params = new URLSearchParams(location.search);   // kind=item, q=search
   let kind = tabs.find(t => t.dataset.kind === params.get("kind"))?.dataset.kind || "creature";
+  const packOnly = document.getElementById("packOnly");
+  packOnly.checked = params.get("pack") === "1";
   search.value = params.get("q") || "";
 
   async function show() {
+    document.getElementById("packFilter").hidden = kind !== "item";
     const q = search.value.trim().toLowerCase();
     tabs.forEach(t => t.setAttribute("aria-selected", String(t.dataset.kind === kind)));
     if (kind === "uw2") {
@@ -31,9 +34,9 @@
       }
       if (kind !== "uw2") return;
     }
-    const list = models.filter(m => m.kind === kind && (!q || m.name.toLowerCase().includes(q) || m.id.toLowerCase().includes(q)));
+    const list = models.filter(m => m.kind === kind && (kind !== "item" || !packOnly.checked || m.pack) && (!q || m.name.toLowerCase().includes(q) || m.id.toLowerCase().includes(q)));
     grid.replaceChildren(...list.map(tile));
-    count.textContent = `${list.length} ${kind === "item" ? "items" : "creatures"}${q ? " found" : ""}`;
+    count.textContent = `${list.length} ${kind === "item" || kind === "uw2item" ? "items" : "creatures"}${q ? " found" : ""}`;
   }
 
   function tile(m) {
@@ -50,20 +53,24 @@
     name.className = "name";
     name.textContent = m.name;
     a.append(img, name);
-    if (m.variant_of) {
+    if (m.variant_of || m.pack === "uw1") {
       const badge = document.createElement("span");
       badge.className = "badge";
-      badge.textContent = "variant";
+      badge.textContent = m.pack ? "New pack" : "variant";
       a.append(badge);
     }
     li.append(a);
     return li;
   }
 
+  function navigate() {
+    history.replaceState(null, "", kind === "creature" ? "./" : `?kind=${kind}` + (kind === "item" && packOnly.checked ? "&pack=1" : ""));
+    show();
+  }
+  packOnly.addEventListener("change", navigate);
   tabs.forEach(t => t.addEventListener("click", () => {
     kind = t.dataset.kind;
-    history.replaceState(null, "", kind === "creature" ? "./" : `?kind=${kind}`);
-    show();
+    navigate();
   }));
   search.addEventListener("input", show);
   show();

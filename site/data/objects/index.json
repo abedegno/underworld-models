@@ -1,0 +1,872 @@
+[
+  {
+    "game": "uw1",
+    "id": "OBJ00a",
+    "name": "Shiny sword",
+    "flat": true
+  },
+  {
+    "game": "uw1",
+    "id": "OBJ093",
+    "name": "Taper",
+    "flat": false
+  },
+  {
+    "game": "uw1",
+    "id": "OBJ0a8",
+    "name": "Amulet",
+    "flat": true
+  },
+  {
+    "game": "uw1",
+    "id": "OBJ0ab",
+    "name": "Gold chain",
+    "flat": true
+  },
+  {
+    "game": "uw1",
+    "id": "OBJ0ad",
+    "name": "Ankh pendant",
+    "flat": true
+  },
+  {
+    "game": "uw1",
+    "id": "OBJ0ae",
+    "name": "Shiny cup",
+    "flat": false
+  },
+  {
+    "game": "uw1",
+    "id": "OBJ0af",
+    "name": "Large gold nugget",
+    "flat": true
+  },
+  {
+    "game": "uw1",
+    "id": "OBJ0c7",
+    "name": "Vines",
+    "flat": true
+  },
+  {
+    "game": "uw1",
+    "id": "OBJ0e7",
+    "name": "Key of Infinity",
+    "flat": true
+  },
+  {
+    "game": "uw1",
+    "id": "OBJ113",
+    "name": "Gem Cutter of Coulnes",
+    "flat": true
+  },
+  {
+    "game": "uw1",
+    "id": "OBJ116",
+    "name": "Block of incense",
+    "flat": false
+  },
+  {
+    "game": "uw1",
+    "id": "OBJ119",
+    "name": "Broken hilt",
+    "flat": true
+  },
+  {
+    "game": "uw1",
+    "id": "OBJ11a",
+    "name": "Figurine",
+    "flat": false
+  },
+  {
+    "game": "uw1",
+    "id": "OBJ11b",
+    "name": "Rotworm stew",
+    "flat": true
+  },
+  {
+    "game": "uw1",
+    "id": "OBJ11d",
+    "name": "Dragon scales",
+    "flat": true
+  },
+  {
+    "game": "uw1",
+    "id": "OBJ12c",
+    "name": "Medallion",
+    "flat": true
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ006",
+    "name": "Broadsword",
+    "flat": true
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ001",
+    "name": "Battle axe",
+    "flat": true
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ03c",
+    "name": "Wooden shield",
+    "flat": true
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ02e",
+    "name": "Helmet",
+    "flat": false
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ009",
+    "name": "Mace",
+    "flat": true
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ03b",
+    "name": "Tower shield",
+    "flat": true
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ0a9",
+    "name": "Goblet",
+    "flat": false
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ0d7",
+    "name": "Anvil",
+    "flat": false
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ123",
+    "name": "Mandolin",
+    "flat": true
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ031",
+    "name": "Crown",
+    "flat": true
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ03d",
+    "name": "Small shield",
+    "flat": true
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ03e",
+    "name": "Buckler",
+    "flat": true
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ03f",
+    "name": "Jeweled shield",
+    "flat": true
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ000",
+    "name": "Hand axe",
+    "flat": true
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ002",
+    "name": "Axe",
+    "flat": true
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ003",
+    "name": "Dagger",
+    "flat": true
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ004",
+    "name": "Shortsword",
+    "flat": true
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ005",
+    "name": "Longsword",
+    "flat": true
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ007",
+    "name": "Cudgel",
+    "flat": true
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ008",
+    "name": "Light mace",
+    "flat": true
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ00a",
+    "name": "Jewelled dagger",
+    "flat": true
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ00b",
+    "name": "Jeweled axe",
+    "flat": true
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ00c",
+    "name": "Black sword",
+    "flat": true
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ00d",
+    "name": "Jeweled sword",
+    "flat": true
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ018",
+    "name": "Sling",
+    "flat": true
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ019",
+    "name": "Bow",
+    "flat": true
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ01f",
+    "name": "Jeweled bow",
+    "flat": true
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ020",
+    "name": "Leather vest",
+    "flat": false
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ021",
+    "name": "Mail shirt",
+    "flat": false
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ022",
+    "name": "Breastplate",
+    "flat": false
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ023",
+    "name": "Leather leggings",
+    "flat": true
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ024",
+    "name": "Mail leggings",
+    "flat": true
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ025",
+    "name": "Plate leggings",
+    "flat": true
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ026",
+    "name": "Leather gloves",
+    "flat": true
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ027",
+    "name": "Chain gauntlets",
+    "flat": true
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ028",
+    "name": "Plate gauntlets",
+    "flat": true
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ029",
+    "name": "Leather boots",
+    "flat": false
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ02a",
+    "name": "Chain boots",
+    "flat": false
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ02b",
+    "name": "Plate boots",
+    "flat": false
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ02c",
+    "name": "Leather cap",
+    "flat": false
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ02d",
+    "name": "Chain cowl",
+    "flat": false
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ02f",
+    "name": "Pair of swamp boots",
+    "flat": false
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ033",
+    "name": "Fraznium gauntlets",
+    "flat": true
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ036",
+    "name": "Strange artifact",
+    "flat": false
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ080",
+    "name": "Sack",
+    "flat": false
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ081",
+    "name": "Open sack",
+    "flat": false
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ082",
+    "name": "Pack",
+    "flat": false
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ083",
+    "name": "Open pack",
+    "flat": false
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ084",
+    "name": "Box",
+    "flat": false
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ085",
+    "name": "Open box",
+    "flat": false
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ086",
+    "name": "Pouch",
+    "flat": false
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ087",
+    "name": "Open pouch",
+    "flat": false
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ088",
+    "name": "Map case",
+    "flat": true
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ089",
+    "name": "Open map case",
+    "flat": true
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ08c",
+    "name": "Key ring",
+    "flat": true
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ08d",
+    "name": "Quiver",
+    "flat": true
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ08e",
+    "name": "Bowl",
+    "flat": true
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ08f",
+    "name": "Rune bag",
+    "flat": false
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ091",
+    "name": "Torch",
+    "flat": true
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ092",
+    "name": "Candle",
+    "flat": false
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ098",
+    "name": "Wand",
+    "flat": true
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ099",
+    "name": "Wand",
+    "flat": true
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ09a",
+    "name": "Wand",
+    "flat": true
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ0a0",
+    "name": "Coin",
+    "flat": true
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ0a1",
+    "name": "Storage crystal",
+    "flat": false
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ0a2",
+    "name": "Ruby",
+    "flat": true
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ0aa",
+    "name": "Sceptre",
+    "flat": true
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ0ae",
+    "name": "Delgnigzator",
+    "flat": false
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ0af",
+    "name": "Pocketwatch",
+    "flat": true
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ0b0",
+    "name": "Piece of meat",
+    "flat": true
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ0b2",
+    "name": "Piece of cheese",
+    "flat": true
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ0b3",
+    "name": "Apple",
+    "flat": false
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ0b4",
+    "name": "Ear of corn",
+    "flat": true
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ0b5",
+    "name": "Loaf of bread",
+    "flat": true
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ0b6",
+    "name": "Fish",
+    "flat": true
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ0b8",
+    "name": "Pastry",
+    "flat": false
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ0b9",
+    "name": "Mushroom",
+    "flat": false
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ0ba",
+    "name": "Honeycomb",
+    "flat": true
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ0bb",
+    "name": "Bottle of ale",
+    "flat": false
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ0be",
+    "name": "Meat-on-a-stick",
+    "flat": true
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ0c0",
+    "name": "Plant",
+    "flat": false
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ0c2",
+    "name": "Skull",
+    "flat": false
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ0c4",
+    "name": "Bone",
+    "flat": true
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ0c6",
+    "name": "Pile of bones",
+    "flat": true
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ0c7",
+    "name": "Broken dagger",
+    "flat": true
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ0c8",
+    "name": "Broken sword",
+    "flat": true
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ0c9",
+    "name": "Broken axe",
+    "flat": true
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ0ca",
+    "name": "Broken mace",
+    "flat": true
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ0cb",
+    "name": "Broken shield",
+    "flat": true
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ0cc",
+    "name": "Piece of wood",
+    "flat": true
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ0ce",
+    "name": "Plant",
+    "flat": true
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ0cf",
+    "name": "Plant",
+    "flat": false
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ0d2",
+    "name": "Lump of wax",
+    "flat": true
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ0d3",
+    "name": "Stalactite",
+    "flat": false
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ0d4",
+    "name": "Plant",
+    "flat": false
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ0d5",
+    "name": "Icicle",
+    "flat": false
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ0d9",
+    "name": "Plant",
+    "flat": false
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ0da",
+    "name": "Plant",
+    "flat": false
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ0db",
+    "name": "Rubble",
+    "flat": true
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ0dd",
+    "name": "Pile of bones",
+    "flat": true
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ0e0",
+    "name": "Runestone",
+    "flat": true
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ0e1",
+    "name": "Black potion",
+    "flat": false
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ100",
+    "name": "Curious implement",
+    "flat": true
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ102",
+    "name": "Key",
+    "flat": true
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ110",
+    "name": "Eyeball",
+    "flat": true
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ111",
+    "name": "Horn",
+    "flat": true
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ112",
+    "name": "Pearl-tipped rod",
+    "flat": true
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ113",
+    "name": "Black eggshell",
+    "flat": false
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ114",
+    "name": "Plant",
+    "flat": false
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ115",
+    "name": "Serpent statue",
+    "flat": false
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ116",
+    "name": "Bottle",
+    "flat": false
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ117",
+    "name": "Amethyst rod",
+    "flat": true
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ11a",
+    "name": "Blackrock gem",
+    "flat": false
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ11d",
+    "name": "Blackrock gem",
+    "flat": true
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ11f",
+    "name": "Blackrock gem",
+    "flat": true
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ121",
+    "name": "Bedroll",
+    "flat": true
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ122",
+    "name": "Orb",
+    "flat": false
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ124",
+    "name": "Flute",
+    "flat": true
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ128",
+    "name": "Rock hammer",
+    "flat": true
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ12a",
+    "name": "Campfire",
+    "flat": true
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ12b",
+    "name": "Fishing pole",
+    "flat": true
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ12c",
+    "name": "Thread",
+    "flat": true
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ12d",
+    "name": "Oil flask",
+    "flat": false
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ12e",
+    "name": "Fountain",
+    "flat": false
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ12f",
+    "name": "Banner",
+    "flat": true
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ130",
+    "name": "Book",
+    "flat": true
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ134",
+    "name": "Scroll",
+    "flat": true
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ13b",
+    "name": "Dead plant",
+    "flat": false
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ13d",
+    "name": "Bottle",
+    "flat": false
+  }
+]

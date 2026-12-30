@@ -197,3 +197,23 @@ def test_uw2_archived_voxels(repo, tmp_path):
     (root / "sample.glb").unlink()
     with pytest.raises(FileNotFoundError):
         build.build(repo, out, pages_commit=commit)
+
+
+def test_published_object_packs():
+    from collections import Counter
+    from uwmodels import uwvc
+
+    pages = build.object_pages(ROOT)
+    assert Counter(m["pack"] for m in pages) == {"uw1": 16, "uw2": 129}
+    assert len({m["key"] for m in pages}) == 145
+    for m in pages:
+        assert m["key"] == f'pack-{m["pack"]}-{m["id"]}'
+        assert m["sprite"]["image"] == f'sprites/{m["pack"]}/items/{m["id"]}.png'
+        model, colors = uwvc.read_uwvc(ROOT / "site" / m["voxels"])
+        cells = model.clips["still"][0]
+        assert len(cells) and cells[:, :3].max() < 64
+        assert set(uwvc.used_slots(model)) == set(colors[0])
+    for mid in ("OBJ095", "OBJ096"):
+        assert (ROOT / f"site/sprites/uw2/items/{mid}.png").exists()
+    for ext in ("glb", "uwvc"):
+        assert (ROOT / f"site/data/objects/uw2/flame.{ext}").exists()

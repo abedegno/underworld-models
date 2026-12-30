@@ -4,6 +4,8 @@ Fan-made 3D models of the creatures and objects of Ultima Underworld (1992), mad
 
 Browse the [UW2 gallery](https://abedegno.github.io/underworld-models/?kind=uw2) to turn the models and play their animations. The [Ultima Underworld II collection](models/uw2/) includes smooth and voxel creatures, individual NPCs and a standalone Godot viewer for Lethe.
 
+Compare the [129 UW2 items](https://abedegno.github.io/underworld-models/?kind=uw2item) and [16 UW1 items](https://abedegno.github.io/underworld-models/?kind=item&pack=1) with their DOS sprites. Switch between smooth and voxel views, or try the light toggle on the torch and candle. The [Godot packs and comparison video](https://github.com/abedegno/underworld-models/releases/tag/uw-items-v1) are available separately.
+
 Open a UW2 model to see its original DOS sprite alongside it. Rotate the model or turn the sprite separately. The sprite follows the model's playback progress even when frame counts differ. To use your own artwork and see available conversation portraits, choose your UW2 folder containing CRIT and DATA. The browser remembers those files locally. **Forget folder** returns to the gallery sprites.
 
 You can see the first game’s models in your browser at **https://abedegno.github.io/underworld-models/**. There you can turn each model, play a creature's animations, switch between the voxel version and the smooth model, and compare it with a picture of the original in the game. The [PlayStation preview pane](https://abedegno.github.io/underworld-models/ps1.html) lets you browse the creatures and objects by appearance, name or number.
