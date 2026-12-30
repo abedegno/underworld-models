@@ -4,7 +4,7 @@ Fan-made 3D models of the creatures and objects of Ultima Underworld (1992), mad
 
 Browse the [UW2 gallery](https://abedegno.github.io/underworld-models/?kind=uw2) to turn the models and play their animations. The [Ultima Underworld II collection](models/uw2/) includes smooth and voxel creatures, individual NPCs and a standalone Godot viewer for Lethe.
 
-For DOS comparisons, open a UW2 model and choose your installed UW2 folder containing CRIT and DATA. The browser remembers the display files locally. Use **Forget folder** to clear them. Rotate the model to change the DOS view, or turn the sprite separately. Named models also show their conversation portraits when CHARHEAD.GR is present. The DOS sequence follows the fraction of the animation played, so poses may differ where the frame counts differ.
+Open a UW2 model to see its original DOS sprite alongside it. Rotate the model or turn the sprite separately. The sprite follows the model's playback progress even when frame counts differ. To use your own artwork and see available conversation portraits, choose your UW2 folder containing CRIT and DATA. The browser remembers those files locally. **Forget folder** returns to the gallery sprites.
 
 You can see the first game’s models in your browser at **https://abedegno.github.io/underworld-models/**. There you can turn each model, play a creature's animations, switch between the voxel version and the smooth model, and compare it with a picture of the original in the game. The [PlayStation preview pane](https://abedegno.github.io/underworld-models/ps1.html) lets you browse the creatures and objects by appearance, name or number.
 
@@ -17,6 +17,7 @@ The first game’s collection holds 26 creature bodies with their animations and
 - `port/uw1/` has the files the UnderworldGodot port loads (see [docs/port.md](docs/port.md)).
 - `variants/uw1/` is for more detailed or reimagined versions (see below).
 - `ps1/uw1/` has the PlayStation version's 3D creatures and objects, converted to glTF (see the licence section).
+- `site/sprites/uw2/` contains the UW2 creature comparison sheets. To regenerate them, run `node tools/uw2-sprites.mjs /path/to/UW2` from the repository root with Node 22 and Python 3 with Pillow on your PATH.
 - `site/sprites/uw1/` has the original sprites: every view and animation frame of each creature, in each creature's colours, and each object's icon. The site shows them beside the models (see the licence section).
 - `shots/uw1/` has a picture of each original sprite, taken in the game, to judge the models against.
 - `tools/` has the scripts that turn the editable models into port files and back, and the ones that read the PlayStation version's creatures from your own disc (see [docs/ps1.md](docs/ps1.md)).

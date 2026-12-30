@@ -70,3 +70,23 @@ test("The Listener uses the Imp palette and his own portrait index", () => {
   assert.deepEqual(spriteIdentity({id: "CR04-listener"}), [144, 0]);
   assert.deepEqual(spriteIdentity({id: "CR04", slot: 1}), [null, 1]);
 });
+
+import {readFileSync} from "node:fs";
+import {sheetPath} from "./uw2.js";
+
+test("each UW2 appearance has a published sheet with a front view and valid animation frames", () => {
+  const manifest = JSON.parse(readFileSync(new URL("../../models/uw2/manifest.json", import.meta.url)));
+  for (const [id, group] of Object.entries(manifest)) {
+    for (const [slot] of Object.keys(group.smooth).entries()) {
+      const path = new URL("../" + sheetPath({id, slot}), import.meta.url);
+      const png = readFileSync(new URL(path + ".png"));
+      const {frames, sequences} = JSON.parse(readFileSync(new URL(path + ".json")));
+      assert.ok(sequences.idle[4].length, id);
+      for (const index of Object.values(sequences).flat(2)) {
+        const f = frames[index];
+        assert.ok(f && f.w && f.h && f.sx + f.w <= png.readUInt32BE(16) &&
+                  f.sy + f.h <= png.readUInt32BE(20), id);
+      }
+    }
+  }
+});

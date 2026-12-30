@@ -1,4 +1,4 @@
-// Read the player's DOS art locally. Only the display files are retained.
+// The gallery sheets and optional local files use the same DOS frame and view logic.
 import { VIEWS, viewFor } from "./spritelogic.js";
 
 const clips = ["idle", "walking", "idle_combat", "attack_bash", "attack_slash", "attack_stab", "attack_secondary", "death"];
@@ -111,10 +111,10 @@ export function portraitFrame(heads, head) {
     return {w, h, pixels: heads.subarray(p+5, end)};
 }
 
-export function comparison(model, files) {
+export function decodeBody(model, files) {
   const code = model.id.slice(0, 4), body = parseInt(code.slice(2), 8);
-  const [head, slot, archive = "CHARHEAD"] = spriteIdentity(model);
-  const palette = files["DATA/PALS.DAT"], heads = files[`DATA/${archive}.GR`];
+  const [, slot] = spriteIdentity(model);
+
   const anim = files["CRIT/CR.AN"], pages = files["CRIT/PG.MP"];
   const frames = [];
   for (let i = 0; i < 8; i++) {
@@ -128,13 +128,43 @@ export function comparison(model, files) {
     }
     if (frames.length !== last + 1) throw new Error("Invalid " + code + " frame table");
   }
-  const frame = portraitFrame(heads, head);
+  const sequences = {};
+  for (const [k, clip] of clips.entries()) {
+    sequences[clip] = VIEWS.map((_, view) => {
+      const p = 512*body + 64*k + 8*view;
+      return Array.from(anim.subarray(p, p + Math.min(7, anim[p+7]))).filter(i => frames[i]);
+    });
+  }
+  return {frames, sequences};
+}
+
+export function sheetPath(model) {
+  return "sprites/uw2/" + model.id.slice(0, 4) + "-" + spriteIdentity(model)[1];
+}
+
+async function published(model) {
+  const path = sheetPath(model);
+  const image = new Image();
+  image.src = path + ".png";
+  const [response] = await Promise.all([fetch(path + ".json"), image.decode()]);
+  if (!response.ok) throw new Error("Missing DOS sheet");
+  const {frames, sequences} = await response.json();
+  for (const frame of frames) frame.image = image;
+  return panel(model, frames, sequences);
+}
+
+export function comparison(model, files) {
+  const [head, , archive = "CHARHEAD"] = spriteIdentity(model);
+  const palette = files["DATA/PALS.DAT"];
+  const frame = portraitFrame(files[`DATA/${archive}.GR`], head);
   const portrait = frame && paint(frame, palette, false);
+  const {frames, sequences} = decodeBody(model, files);
+  return panel(model, frames, sequences, palette, portrait);
+}
+
+function panel(model, frames, sequences, palette, portrait) {
   function sequence(clip, view) {
-    const k = clips.indexOf(clip);
-    if (k < 0) return [];
-    const p = 512*body + 64*k + 8*view;
-    return Array.from(anim.subarray(p, p + Math.min(7, anim[p+7])), i => frames[i]).filter(Boolean);
+    return (sequences[clip]?.[view] ?? []).map(i => frames[i]);
   }
   return {
     portrait, separate: false, view: 4, shown: {view: 4}, still: false,
@@ -162,7 +192,8 @@ export function comparison(model, files) {
       const scale = Math.max(1, Math.floor(Math.min(.88*w/width, .78*h/height)));
       frame.image ??= paint(frame, palette, true);
       ctx.imageSmoothingEnabled = false;
-      ctx.drawImage(frame.image, Math.round((w-width*scale)/2)+(left-frame.x)*scale,
+      ctx.drawImage(frame.image, frame.sx ?? 0, frame.sy ?? 0, frame.w, frame.h,
+        Math.round((w-width*scale)/2)+(left-frame.x)*scale,
         Math.round((h-height*scale)/2)+(top-frame.y)*scale, frame.w*scale, frame.h*scale);
       return viewLabel(model.id, view, clip, fallback);
     }
@@ -197,12 +228,23 @@ function database(value) {
 export async function setupDOS(model, display) {
   const input = document.getElementById("dosFiles"), message = document.getElementById("dosMessage");
   const remove = document.getElementById("dosRemove");
-  document.getElementById("dos").hidden = false;
+  let standard;
+  async function showDefault() {
+    try {
+      standard ??= await published(model);
+    } catch {
+      message.textContent = "Sprite unavailable. Choose a UW2 folder containing CRIT and DATA to load it locally.";
+      display(null);
+      remove.hidden = true;
+      return;
+    }
+    show(null);
+  }
   function show(files) {
-    const panel = files ? comparison(model, files) : null;
+    const panel = files ? comparison(model, files) : standard;
     display(panel);
     remove.hidden = !files;
-    message.textContent = files ? "DOS art loaded from this browser." : "Choose the UW2 folder containing CRIT and DATA. Art stays in this browser.";
+    message.textContent = files ? "DOS art loaded from this browser." : "Showing the original DOS sprite. Optionally choose your UW2 folder for local artwork and available portraits.";
   }
   input.onchange = async () => {
     const files = {};
@@ -220,8 +262,15 @@ export async function setupDOS(model, display) {
     input.value = "";
   };
   remove.onclick = async () => {
-    show(null);
+    await showDefault();
     try { await database(null); } catch { message.textContent = "Could not clear browser storage."; }
   };
-  try { show(await database()); } catch { show(null); }
+  try {
+    const files = await database();
+    if (files) show(files);
+    else await showDefault();
+  } catch {
+    await showDefault();
+  }
+  document.getElementById("dos").hidden = false;
 }
