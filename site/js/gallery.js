@@ -6,6 +6,9 @@
   const count = document.getElementById("count");
   const tabs = [...document.querySelectorAll(".tabs button")];
   const models = await (await fetch("data/models.json")).json();
+  const availability = document.getElementById("availability");
+  const missing = await (await fetch("data/missing.json")).json();
+  models.push(...missing);
   let uw2;
   async function loadUW2() {
     const response = await fetch("data/uw2.json");
@@ -18,6 +21,7 @@
   const versions = document.querySelectorAll("[data-version]");
   const packOnly = document.getElementById("packOnly");
   packOnly.checked = params.get("pack") === "1";
+  if (["missing", "ready"].includes(params.get("status"))) availability.value = params.get("status");
   search.value = params.get("q") || "";
 
   async function show() {
@@ -39,16 +43,61 @@
       if (kind !== "uw2") return;
     }
     const list = models.filter(m => m.kind === kind)
-      .map(m => version === "1" && m.version === 2 ? m.v1 : m)
+      .map(m => version === "1" && m.version === 2 ?
+        (m.v1 || { ...m, missing: true, legacy: true }) : m)
+      .filter(m => availability.value === "all" || Boolean(m.missing) === (availability.value === "missing"))
       .filter(m => m && (kind !== "item" || !packOnly.checked || m.pack) && (!q || m.name.toLowerCase().includes(q) || m.id.toLowerCase().includes(q) ||
         m.colourings?.some(c => c.name.toLowerCase().includes(q))));
     if (kind === "creature" && version === "1") list.sort((a,b) => a.name.localeCompare(b.name));
     grid.replaceChildren(...list.map(tile));
-    count.textContent = `${list.length} ${kind === "item" || kind === "uw2item" ? "items" : "creatures"}${q ? " found" : ""}`;
+    const absent = list.filter(m => m.missing).length;
+    count.textContent = `${list.length} ${kind === "item" || kind === "uw2item" ? "items" : "creatures"}${q ? " found" : ""} · ${list.length - absent} available · ${absent} missing`;
   }
 
   function tile(m) {
     const li = document.createElement("li");
+    if (m.missing) {
+      li.className = "placeholder";
+      const label = document.createElement("span");
+      label.className = "name";
+      label.textContent = m.name;
+      const status = document.createElement("small");
+      status.textContent = m.id + (m.legacy ? " · No V1 model" : " · No 3D model");
+      if (m.frame) {
+        const canvas = document.createElement("canvas");
+        canvas.width = canvas.height = 160;
+        const image = new Image();
+        image.onload = () => {
+          const ctx = canvas.getContext("2d");
+          ctx.imageSmoothingEnabled = false;
+          ctx.drawImage(image, ...m.frame, Math.floor((160-m.frame[2])/2),
+            Math.floor((160-m.frame[3])/2), m.frame[2], m.frame[3]);
+        };
+        image.src = m.thumb;
+        status.textContent = m.id + (m.source ? " · Preview pending" : " · Godot effect");
+        li.append(canvas);
+        if (m.source) {
+          const link = document.createElement("a");
+          link.href = m.source;
+          link.textContent = "Model files ↗";
+          li.append(label, status, link);
+          return li;
+        }
+      } else if (m.legacy) {
+        const link = document.createElement("a");
+        link.href = "model.html?id=" + encodeURIComponent(m.key);
+        link.textContent = "View V2 →";
+        li.append(link);
+      } else {
+        const img = document.createElement("img");
+        img.src = m.thumb;
+        img.alt = "DOS sprite";
+        img.loading = "lazy";
+        li.append(img);
+      }
+      li.append(label, status);
+      return li;
+    }
     const a = document.createElement("a");
     a.href = `model.html?id=${encodeURIComponent(m.key)}` + (kind === "creature" && version === "1" ? "&version=1" : "");
     const img = document.createElement("img");
@@ -72,7 +121,14 @@
   }
 
   function navigate() {
-    history.replaceState(null, "", kind === "creature" ? (version === "1" ? "?version=1" : "./") : `?kind=${kind}` + (kind === "item" && packOnly.checked ? "&pack=1" : ""));
+    const url = new URL(location.href);
+    url.search = "";
+    if (kind !== "creature") url.searchParams.set("kind", kind);
+    if (kind === "creature" && version === "1") url.searchParams.set("version", version);
+    if (kind === "item" && packOnly.checked) url.searchParams.set("pack", "1");
+    if (availability.value !== "all") url.searchParams.set("status", availability.value);
+    if (search.value) url.searchParams.set("q", search.value);
+    history.replaceState(null, "", url);
     show();
   }
   versions.forEach(b => b.addEventListener("click", () => {
@@ -84,6 +140,7 @@
     kind = t.dataset.kind;
     navigate();
   }));
-  search.addEventListener("input", show);
+  availability.addEventListener("change", navigate);
+  search.addEventListener("input", navigate);
   show();
 })();

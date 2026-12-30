@@ -868,5 +868,33 @@
     "id": "OBJ13d",
     "name": "Bottle",
     "flat": false
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ08a",
+    "name": "Gold coffer",
+    "flat": false,
+    "prop": true
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ08b",
+    "name": "Open gold coffer",
+    "flat": false,
+    "prop": true
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ090",
+    "name": "Lantern",
+    "flat": false,
+    "prop": true
+  },
+  {
+    "game": "uw2",
+    "id": "OBJ094",
+    "name": "Lit lantern",
+    "flat": false,
+    "prop": true
   }
 ]

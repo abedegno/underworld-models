@@ -97,3 +97,11 @@ input[type=search] { min-width: 0; flex: 1 1 200px; max-width: 320px; }
 .versions .switch { display: flex; gap: 4px; }
 .panel .versions .switch { width: 100%; }
 .versions button:disabled { opacity: .55; }
+
+.availability { display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; }
+.grid .placeholder { padding: 8px; border: 1px dashed var(--line); border-radius: 8px; }
+.placeholder small { color: var(--muted); }
+.grid .placeholder img { image-rendering: pixelated; padding: 18%; box-sizing: border-box; }
+.grid .placeholder a { display: grid; place-items: center; aspect-ratio: 1; height: auto; color: var(--accent); }
+.grid .placeholder canvas { display: block; width: 100%; image-rendering: pixelated; }
+.grid .placeholder small + a { display: block; aspect-ratio: auto; background: none; border: none; padding: 4px 0; font-size: .85rem; }

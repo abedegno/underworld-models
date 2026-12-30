@@ -204,14 +204,14 @@ def test_published_object_packs():
     from uwmodels import uwvc
 
     pages = build.object_pages(ROOT)
-    assert Counter(m["pack"] for m in pages) == {"uw1": 16, "uw2": 129}
-    assert len({m["key"] for m in pages}) == 145
+    assert Counter(m["pack"] for m in pages) == {"uw1": 16, "uw2": 133}
+    assert len({m["key"] for m in pages}) == 149
     for m in pages:
         assert m["key"] == f'pack-{m["pack"]}-{m["id"]}'
         assert m["sprite"]["image"] == f'sprites/{m["pack"]}/items/{m["id"]}.png'
         model, colors = uwvc.read_uwvc(ROOT / "site" / m["voxels"])
         cells = model.clips["still"][0]
-        assert len(cells) and cells[:, :3].max() < 64
+        assert len(cells) and cells[:, :3].max() < (80 if m.get("prop") else 64)
         assert set(uwvc.used_slots(model)) == set(colors[0])
     for mid in ("OBJ095", "OBJ096"):
         assert (ROOT / f"site/sprites/uw2/items/{mid}.png").exists()
@@ -253,3 +253,19 @@ def test_uw1_versioned_gallery(tmp_path):
         model, colors = read_uwvc(path)
         assert {k: len(v) for k, v in model.clips.items()} == m["frames"]
         assert len(colors) == len(m["colourings"])
+
+
+def test_missing_gallery_coverage():
+    originals = json.loads((ROOT / "models/uw1/manifest.json").read_text())
+    entries = originals + build.object_pages(ROOT)
+    missing = build.missing_items(ROOT, entries)
+    keys = {(m["kind"], m["id"]) for m in missing}
+    assert len(keys) == len(missing)
+    assert keys.isdisjoint((m["kind"], m["id"]) for m in entries)
+    assert ("item", "OBJ08b") in keys
+    assert ("uw2item", "OBJ095") not in keys
+    assert sum(m["kind"] == "uw2" for m in missing) == 7
+    assert all((ROOT / "site" / m["thumb"]).is_file() for m in missing)
+    for part in ("body", "lid"):
+        for ext in ("glb", "uwvc"):
+            assert (ROOT / f"site/data/objects/uw2/OBJ08a-{part}.{ext}").is_file()

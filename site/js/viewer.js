@@ -57,7 +57,7 @@ if (m.pack) {
   $("meta").textContent = m.pack.toUpperCase() + " · " + m.id;
   $("back").textContent = "← " + m.pack.toUpperCase() + " items";
   $("download").textContent = "Download GLB";
-  $("howto").textContent = "Object packs and video";
+  $("howto").textContent = m.prop ? "Blender sources and preview" : "Object packs and video";
   const link = $("download").cloneNode(false);
   link.id = "downloadVoxel";
   link.href = m.voxels;
@@ -157,7 +157,7 @@ function fit(object) {
 
   controls.target.copy(centre);
   const yaw = params.has("yaw") ? (Number(params.get("yaw")) * Math.PI) / 180 : v2 ? 0 : Math.atan2(m.flat ? -0.7 : 0.55, 1);
-  const direction = new THREE.Vector3(Math.sin(yaw), m.pack === "uw2" && m.id === "OBJ12a" ? .65 : m.flat ? 1.8 : v2 ? .06 : 0.3, Math.cos(yaw)).normalize();
+  const direction = new THREE.Vector3(Math.sin(yaw), coffer ? .75 : m.pack === "uw2" && m.id === "OBJ12a" ? .65 : m.flat ? 1.8 : v2 ? .06 : 0.3, Math.cos(yaw)).normalize();
   const distance = v2 ? Math.max(size.y, size.x / camera.aspect, size.z * .65) * (m.id === "CR31" ? 3.4 : 2.6) + size.z * .38 : m.pack ? box.getBoundingSphere(new THREE.Sphere()).radius * 5 / Math.min(1, camera.aspect) : r * 2.9;
   camera.position.copy(centre).addScaledVector(direction, distance);
   camera.near = r / 100;
@@ -176,10 +176,11 @@ new ResizeObserver(resize).observe(view);
 
 // --- voxels -----------------------------------------------------------------------------------------------
 // Static items can share one surface mesh across frames and flame instances.
-// The packed items use a 64-cube grid with one empty cell of padding here.
+// The packed items use a 64- or 80-cube grid with one empty cell of padding here.
 function itemSurface(data, cells, box) {
-  const filled = new Uint8Array(66 ** 3);
-  const offset = (x, y, z) => x + 1 + 66 * (y + 1 + 66 * (z + 1));
+  const stride = m.prop ? 82 : 66;
+  const filled = new Uint8Array(stride ** 3);
+  const offset = (x, y, z) => x + 1 + stride * (y + 1 + stride * (z + 1));
   for (let i = 0; i < cells.length; i += 4)
     filled[offset(cells[i], cells[i+1], cells[i+2])] = 1;
   const positions = [], normals = [], colors = [], indices = [];
@@ -429,6 +430,35 @@ async function attachFire(object, mode) {
   object.add(group);
 }
 
+// The UW2 lid folds over the rear edge through 270 degrees in 0.84 seconds.
+const coffer = m.pack === "uw2" && ["OBJ08a", "OBJ08b"].includes(m.id);
+let openLid = m.id === "OBJ08b", progress = Number(openLid);
+const hinges = new Map();
+
+async function assembleCoffer(mode) {
+  if (hinges.has(mode)) return hinges.get(mode).parent;
+  const smoothMode = mode === "smooth";
+  const parts = await Promise.all(["body", "lid"].map(async part => {
+    const path = "data/objects/uw2/OBJ08a-" + part;
+    if (smoothMode) return (await new GLTFLoader().loadAsync(path + ".glb")).scene;
+    return new Voxels(readUwvc(await modelBytes(path + ".uwvc"))).mesh("still", 0);
+  }));
+  const group = new THREE.Group(), hinge = new THREE.Group();
+  hinge.position.set(0, smoothMode ? .164 : .1675, smoothMode ? -.084 : -.0875);
+  parts[1].position.copy(hinge.position).negate();
+  hinge.add(parts[1]);
+  group.add(parts[0], hinge);
+  hinges.set(mode, hinge);
+  updateLid(0);
+  return group;
+}
+
+function updateLid(dt) {
+  progress = THREE.MathUtils.clamp(progress + (openLid ? dt : -dt) / .84, 0, 1);
+  for (const hinge of hinges.values())
+    hinge.rotation.x = -.75 * Math.PI * (1 - Math.cos(progress * Math.PI));
+}
+
 async function showMode(mode) {
   const previous = showing;
   showing = mode;
@@ -437,7 +467,7 @@ async function showMode(mode) {
   let object;
   $("error").hidden = true;
   try {
-    object = mode === "smooth" ? await loadSmooth() : (await loadVoxels()).group;
+    object = coffer ? await assembleCoffer(mode) : mode === "smooth" ? await loadSmooth() : (await loadVoxels()).group;
     await attachFire(object, mode);
   } catch (error) {
     if (showing !== mode) return;
@@ -476,7 +506,7 @@ if (clipNames.length > 1 || m.kind === "creature" || (m.kind === "uw2" && clipNa
   })[m.id]?.[n]) || n.replaceAll("_", " "), n)));
   $("clip").addEventListener("change", () => {
     playClip($("clip").value);
-    const object = showing === "smooth" ? smooth : voxels?.group;
+    const object = coffer ? hinges.get(showing)?.parent : showing === "smooth" ? smooth : voxels?.group;
     if (v2 && object) fit(object);
   });
   if (clipNames.includes(params.get("clip"))) $("clip").value = params.get("clip");
@@ -550,6 +580,18 @@ SpritePanel.load(m, colourAux()).then(async panel => {
   sprite.setClip($("clip").value || "idle");
   $("spritePanel").hidden = false;
   $("spriteControls").hidden = sprite.still;
+  if (coffer) {
+    const other = openLid ? "OBJ08a" : "OBJ08b";
+    const alternate = await SpritePanel.load({...m, sprite: {image: "sprites/uw2/items/" + other + ".png"}});
+    const toggle = document.createElement("button");
+    const refresh = () => {
+      toggle.textContent = openLid ? "Close lid" : "Open lid";
+      sprite = openLid === (m.id === "OBJ08b") ? panel : alternate;
+    };
+    toggle.onclick = () => { openLid = !openLid; refresh(); };
+    refresh();
+    document.querySelector(".controls").append(toggle);
+  }
   if (fire?.lit) {
     const on = await SpritePanel.load({...m, sprite: {image: "sprites/uw2/items/" + fire.lit + ".png"}});
     const toggle = document.createElement("button");
@@ -614,6 +656,7 @@ function drawSprite() {
 
 renderer.setAnimationLoop(() => {
   const dt = clock.getDelta();
+  if (coffer) updateLid(dt);
   if (lit) flames.forEach((part, i) => {
     const pulse = (i % fire.count);
     part.scale.y = part.scale.x * (.91 + .20 * Math.sin(clock.elapsedTime * 6.28 / (.343 + pulse * .031)));

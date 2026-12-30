@@ -154,6 +154,9 @@ def build_uw2(repo: Path, out: Path, pages_commit=None):
                 thumb=thumb, clips=sorted(clips, key=lambda c: c != "idle"), colourings=[],
                 download=smooth, github=GITHUB + "models/uw2/" + model["file"],
                 howto=GITHUB + "models/uw2/README.md"))
+    for entry in entries:
+        if entry["id"] in ("CR37-0", "CR37-1"):
+            entry["name"] = "Red winged skull" if entry["id"] == "CR37-0" else "Green winged skull"
     entries.sort(key=lambda e: e["name"].lower())
     (out / "data/uw2.json").write_text(json.dumps(entries, separators=(",", ":")))
 
@@ -211,7 +214,49 @@ def object_pages(repo):
             sprite=dict(image=sprite, scale=.02), download=stem + ".glb",
             github=GITHUB + "site/" + stem + ".glb",
             howto="https://github.com/abedegno/underworld-models/releases/tag/uw-items-v1"))
+        if row.get("prop"):
+            pages[-1]["howto"] = GITHUB + "models/uw2/props/README.md"
+            pages[-1]["prop"] = True
     return pages
+
+
+def missing_items(repo, entries):
+    inventory = repo / "site/data/objects/inventory.json"
+    if not inventory.exists():
+        return []
+    missing = []
+    for game, names in json.loads(inventory.read_text()).items():
+        kind = "item" if game == "uw1" else "uw2item"
+        available = {m["id"] for m in entries if m["kind"] == kind}
+        if game == "uw2":
+            # Torch and candle have an interactive Lit switch.
+            for base, lit in (("OBJ091", "OBJ095"), ("OBJ092", "OBJ096")):
+                if base in available:
+                    available.add(lit)
+        for mid, name in names.items():
+            if mid in available:
+                continue
+            thumb = f"sprites/{game}/items/{mid}.png"
+            if not (repo / "site" / thumb).is_file():
+                raise FileNotFoundError(thumb)
+            missing.append(dict(kind=kind, id=mid, name=name, thumb=thumb, missing=True))
+    # CR37 has eight encounter sequences. Both gallery meshes are sequence 0.
+    sheet = repo / "site/sprites/uw2/CR37-0.json"
+    if sheet.exists():
+        frames = json.loads(sheet.read_text())["frames"]
+        branch = "https://github.com/abedegno/underworld-models/tree/b754f3adaa229d568a51431987a7cbb5a955a4e9/port/uw2/CR37/"
+        for sequence, (name, frame, folder) in enumerate([
+            ("Red hound", 3, "hound"), ("Fanged mouth", 7, "mouth"),
+            ("Spiral", 10, None), ("Flying fish", 14, "fish"),
+            ("Lightning", 18, None), ("Bare skull", 22, "bare"),
+            ("Floating eye", 26, "eye"),
+        ], 1):
+            f = frames[frame]
+            missing.append(dict(kind="uw2", id=f"CR37 seq {sequence}", name=name,
+                                missing=True, thumb="sprites/uw2/CR37-0.png",
+                                frame=[f[k] for k in ("sx", "sy", "w", "h")],
+                                source=branch + folder if folder else None))
+    return sorted(missing, key=lambda m: m["name"].lower())
 
 
 def build(repo: Path, out: Path, pages_commit=None) -> list:
@@ -240,6 +285,7 @@ def build(repo: Path, out: Path, pages_commit=None) -> list:
         if not e.get("pack"):
             with_variants += [v for v in vs if v["id"] == e["id"]]
     (out / "data/models.json").write_text(json.dumps(with_variants, separators=(",", ":")))
+    (out / "data/missing.json").write_text(json.dumps(missing_items(repo, order)))
     build_uw2(repo, out, pages_commit)
     (out / ".nojekyll").write_text("")
     return report
